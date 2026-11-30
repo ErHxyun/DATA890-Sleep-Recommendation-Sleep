@@ -1,0 +1,84 @@
+id,topic,aspect,step,list_type,kind,text,node_id,recommendation_id,confirmed,notes
+circ_1,Circadian rhythms / sleep-wake cycles,general,1,options,tip,consistent bedtime/wake-up times,circadian_rhythm,r01,,
+circ_2,Circadian rhythms / sleep-wake cycles,general,2,options,tip,early morning sunlight or bright light to set morning,circadian_rhythm,r10,,
+circ_3,Circadian rhythms / sleep-wake cycles,general,3,options,tip,darkness while sleeping (/dim light for hour before bed),circadian_rhythm,r07; r10,,
+circ_4,Circadian rhythms / sleep-wake cycles,general,4,options,tip,regular meal times & healthy balanced diet,circadian_rhythm,r13,,
+circ_adv_1,Circadian rhythms / sleep-wake cycles,general,,,advanced,chronotypes and shift work,individual_factors,,,Learn topic candidate
+drive_1,Sleep drive / sleep pressure,general,1,options,tip,regular exercise and activity throughout day,sleep_drive,r12,,
+drive_2,Sleep drive / sleep pressure,general,2,options,tip,limit caffeine and naps,sleep_drive,r09; r05,,
+drive_3,Sleep drive / sleep pressure,general,3,options,tip,consistent bedtime routine,sleep_drive,r02,,
+caf_dose_1,Caffeine,dose,1,stepped,tip,try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink),caffeine,r17,,
+caf_dose_2,Caffeine,dose,2,stepped,tip,try no more than 1 regular cup of coffee (or 100mg),caffeine,r17,,
+caf_dose_3,Caffeine,dose,3,stepped,tip,"try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)",caffeine,r17,,
+caf_dose_4,Caffeine,dose,4,options,tip,consider low-caffeine pre-workout (or not using pre-workout if later in the day),caffeine,r17,,Not stricter than step 3; reads as an extra option
+caf_dose_5,Caffeine,dose,5,options,tip,track all sources of caffeine to keep under recommended limits,caffeine,r17,,Not stricter than step 3; reads as an extra option
+caf_time_1,Caffeine,timing,1,stepped,tip,stop at least 6-8 hours prior to intended bedtime,caffeine,r09,,App currently says 'before 2 PM'
+caf_time_2,Caffeine,timing,2,stepped,tip,try no caffeine after lunchtime,caffeine,r09,,
+caf_time_3,Caffeine,timing,3,stepped,tip,try no later than 10am,caffeine,r09,,
+nap_dose_1,Naps,dose,1,stepped,tip,less than or equal to 20 minutes.,naps,r05,,Matches the app's current 20-minute rule
+nap_dose_2,Naps,dose,2,stepped,tip,10-15 minutes,naps,r05,,
+nap_dose_3,Naps,dose,3,stepped,tip,try 30 minutes,naps,r05,,"Longer than steps 1-2, so out of order for a stricter-each-step list; confirm"
+nap_dose_4,Naps,dose,4,stepped,tip,no naps,naps,r05,,
+nap_time_1,Naps,timing,1,stepped,tip,try no later than 3pm,naps,r05,,
+nap_time_2,Naps,timing,2,stepped,tip,try no later than 12pm,naps,r05,,
+nap_time_3,Naps,timing,3,stepped,tip,try no naps,naps,r05,,
+nap_flag_1,Naps,general,,,flag,"If your doctor recommends longer naps, or you believe you need them - please consult with your doctor and follow their guidance.",naps,r05,,Show with any nap tip
+nap_adv_1,Naps,general,,,advanced,sleep inertia,naps,,,Learn topic candidate
+nap_adv_2,Naps,general,,,advanced,"strategic napping, ""caffeine naps""",naps,,,Learn topic candidate
+ex_dose_1,Exercise,dose,1,options,tip,get regular moderate exercise (3-6 days / week),exercise,r12,,
+ex_dose_2,Exercise,dose,2,options,tip,stop strenuous exercise at least 3 hours prior to bedtime.,exercise,r12,,Timing rather than dose; overlaps ex_time_1
+ex_dose_3,Exercise,dose,3,options,tip,stop Light to moderate exercise at least 1 hour prior to bedtime,exercise,r12,,Timing rather than dose; overlaps ex_time_1
+ex_time_1,Exercise,timing,1,stepped,tip,stop all exercise at least 2-3 hours prior to bedtime,exercise,r12,,
+ex_time_2,Exercise,timing,2,stepped,tip,try exercising no later than lunchtime,exercise,r12,,
+ex_time_3,Exercise,timing,3,stepped,tip,try exercising in the morning only,exercise,r12,,
+ex_flag_1,Exercise,general,,,flag,consult with your doctor before beginning new exercise routines. Additional questions about proper exercise deferred to your primary care doctor.,exercise,r12,,Show with any exercise tip
+ex_adv_1,Exercise,general,,,advanced,chronotypes and scheduling,individual_factors,,,Learn topic candidate
+meal_1,Metabolism,general,1,options,tip,limit heavy meals at least 2 to 3 hours prior to bedtime,meals_diet,r13,,
+meal_2,Metabolism,general,2,options,tip,eat a healthy balanced diet,meals_diet,r13,,
+meal_3,Metabolism,general,3,options,tip,eat regular meals at consistent times each day,meals_diet,r13,,
+meal_4,Metabolism,general,4,options,tip,pay attention to how you feel upon waking and energy levels throughout the day,meals_diet,r13,,
+meal_flag_1,Metabolism,general,,,flag,if you experience persistent nighttime symptoms you should have them evaluated by your doctor rather than just managing by timing alone.,meals_diet,r13,,
+alc_1,Alcohol,general,1,stepped,tip,limit drinking to at least 1 hour prior to bedtime (no more than 1-2 drinks/day),alcohol,r06,,
+alc_2,Alcohol,general,2,stepped,tip,"limit to no more than 1 drink/day, and no later than 3 hours prior to bedtime",alcohol,r06,,App currently starts here ('3-hour buffer')
+alc_3,Alcohol,general,3,stepped,tip,try no drinking at all,alcohol,r06,,
+nic_1,Nicotine / smoking / vaping,general,1,options,tip,Reduce nicotine use,nicotine_substances,r14,,
+nic_2,Nicotine / smoking / vaping,general,2,options,tip,Consult with your doctor/pharmacist for medications to help quit nicotine use,nicotine_substances,r14,,
+nic_3,Nicotine / smoking / vaping,general,3,options,tip,Do not smoke/vape in your bedroom,nicotine_substances,r14,,
+nic_flag_1,Nicotine / smoking / vaping,general,,,flag,speak with your doctor if using/dependent on other non-prescribed mood/behavior altering substances,nicotine_substances,r14,,
+stress_1,Stress management,general,1,options,tip,try a calming bedtime routine - including meditation or breathing exercises,stress_mood,r15,,
+stress_2,Stress management,general,2,options,tip,"try a daily ""gratitude"" journaling practice including 3-5 small and specific things you appreciated each day",stress_mood,r15,,
+stress_3,Stress management,general,3,options,tip,try reaching out to loved ones and/or connecting with others through enjoyable hobbies,stress_mood,r15,,
+stress_4,Stress management,general,4,options,tip,read about more tips for managing stress at https://www.cdc.gov/mental-health/living-with/index.html,stress_mood,r15,,
+stress_5,Stress management,general,5,options,tip,"If you are experiencing significant distress or have not been able to effectively manage your stress or mental health issues on your own, reach out to your doctor or community counseling center for assistance.",stress_mood,r15,,
+stress_flag_1,Stress management,general,,,flag,speak with your doctor if you are experiencing ongoing mental health symptoms or call 988 or 911 if you are experiencing suicidal thoughts and need immediate assistance.,stress_mood,r15,,Urgent level; matches the crisis check in src/data/safety.ts
+routine_1,Bedtime routine,general,1,options,tip,limit exposure to light and electronics during the hour before bed,routine_consistency,r02; r10,,App currently says 30-60 minutes
+routine_2,Bedtime routine,general,2,options,tip,"create a ""bedtime"" routine of quiet/peaceful activities which can include drinking a cup of tea, taking a warm shower/bath, coloring/drawing, setting out clothes for the next day, brushing your teeth, washing your face etc",routine_consistency,r02,,
+routine_3,Bedtime routine,general,3,options,tip,creating a quiet/peaceful music playlist can help accompany and enhance your bedtime routine,routine_consistency,r02,,
+cool_1,Cool environment,general,1,stepped,tip,try setting temperature to no higher than 72 F,environment,r07,,
+cool_2,Cool environment,general,2,stepped,tip,try setting temp to no higher than 68,environment,r07,,°F assumed
+cool_3,Cool environment,general,3,stepped,tip,try setting temp to no higher than 65,environment,r07,,°F assumed
+dark_1,Dark environment,general,1,options,tip,ensure all lights are out in the bedroom/adjoining rooms (including night lights),environment,r07,,
+dark_2,Dark environment,general,2,options,tip,use black-out curtains/cover windows if outside light enters the room,environment,r07,,
+dark_3,Dark environment,general,3,options,tip,remove or cover any electronic light sources (use blackout stickers for LEDs on appliances etc),environment,r07,,
+quiet_1,Quiet environment,general,1,options,tip,do not keep the television or other noisy appliances on in the room,environment,r07,,
+quiet_2,Quiet environment,general,2,options,tip,try using earplugs,environment,r07,,
+quiet_3,Quiet environment,general,3,options,tip,"try using a fan / air purifier on low-setting, or white/pink/calm nature noise machine on very quietly in the background if significant background noise is present without",environment,r07,,
+quiet_4,Quiet environment,general,4,options,tip,ensure phones/devices are silenced or in do-not-disturb mode or removed from the bedroom,environment,r07,,
+calm_1,Distraction-free / calm environment,general,1,options,tip,"do not use laptops in bed or keep work material nearby; keeping the bedroom as a ""sleep sanctuary"" and removing other activities to another room (or at least a separate space as far from the bed as possible) is helpful",sleep_sanctuary,r11,,
+calm_2,Distraction-free / calm environment,general,2,options,tip,if possible and safe - have pets/children sleep in another room,sleep_sanctuary,r11,,
+calm_3,Distraction-free / calm environment,general,3,options,tip,"move televisions, video-gaming consoles and any other non-sleep related activities out of the bedroom",sleep_sanctuary,r11,,
+comfort_1,Comfortable environment,general,1,options,tip,ensure you have a comfortable and supportive mattress and pillow (a memory-foam mattress topper or pillow can be a fairly inexpensive upgrade to try),sleep_sanctuary,r11,,
+comfort_2,Comfortable environment,general,2,options,tip,"use clean, high-quality material sheets and blankets",sleep_sanctuary,r11,,
+comfort_3,Comfortable environment,general,3,options,tip,remove laundry or any other sources of unpleasant/overstimulating odors,sleep_sanctuary,r11,,
+clock_1,Clock-watching,general,1,options,tip,get an alarm clock with only dim red or amber numbers instead of checking your phone,additional_habits,r16,,
+clock_2,Clock-watching,general,2,options,tip,try removing your phone from your bedroom while you sleep,additional_habits,r16,,
+clock_3,Clock-watching,general,3,options,tip,avoid constantly checking the clock; if you are getting frustrated with being unable to sleep - get out of bed and do a boring activity in low light until you feel tired again and trying returning to bed,additional_habits,r16,,
+clock_adv_1,Clock-watching,general,,,advanced,"""stimulus control"" for limiting time in bed not sleeping to only 20min",bed_association,r03,,Learn topic candidate
+other_1,Other patterns & environmental factors,general,1,options,tip,use the bed/bedroom for sleep and sex only (all other activities move to another room),bed_association,r03,,
+other_2,Other patterns & environmental factors,general,2,options,tip,keep the same schedule on weeknights as well as weekends,routine_consistency,r01,,
+other_3,Other patterns & environmental factors,general,3,options,tip,"follow a consistent sleep/wake schedule, including a 1 hour ""bedtime routine"" wind down at night",routine_consistency,r01; r02,,
+other_4,Other patterns & environmental factors,general,4,options,tip,"if you wake up in the middle of night, do not turn on your phone to check the time or start texting/gaming/scrolling",additional_habits,r16,,
+other_5,Other patterns & environmental factors,general,5,options,tip,if you are having trouble falling asleep/back to sleep and are starting to get frustrated - get out of bed and do a boring activity in low light until you feel tired again and trying returning to bed,bed_association,r03,,
+other_flag_1,Other patterns & environmental factors,general,,,flag,"waking repeatedly at night, struggling to fall back asleep, needing to urinate more than once during the night (nocturia), or waking up due to snoring or choking/gasping for air warrants further clinical evaluation",sleep,,,Used by the night-symptoms safety check (src/data/safety.ts)
+other_flag_2,Other patterns & environmental factors,general,,,flag,nighttime shiftwork and other significant day/night shifts (for example due to caring for others on different schedules) has been shown to have detrimental impacts on sleep and health outcomes.,circadian_rhythm,r01; r04,,"Shown with the schedule rules; the morning check-in now asks about night shifts / overnight caregiving"
+other_adv_1,Other patterns & environmental factors,general,,,advanced,"if you are trying to wake up or go to bed earlier, it can be helpful to work on gradually shifting bedtime by 15 to 60 minutes on any single day",circadian_rhythm,r04,,Matches the app's 60-minute rule for r04

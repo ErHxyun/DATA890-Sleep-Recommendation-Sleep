@@ -1,17 +1,25 @@
 id,label,type,properties,measurable,data_sources,status,notes
 sleep,Sleep,outcome,,yes,"PMData sleep.json; LifeSnaps daily CSV; morning check-in",from_draft,Central node
-hypnogram,Hypnogram,measurement,"sleep stages; linked to cortisol and melatonin rhythms; 1-2 awakenings per night is normal",yes,"PMData sleep.json (stages); LifeSnaps stage ratios",from_draft,
-sleep_drive,Sleep drive (adenosine),mechanism,builds with time awake,no,,from_draft,Explanatory only; not measured
-atp,ATP,mechanism,breaks down to adenosine during wakefulness,no,,from_draft,Explanatory only; thick line to sleep drive in draft
+sleep_stages,Sleep stages,measurement,"follows the cortisol / melatonin rhythm; 1-2 awake periods per night is normal",yes,"PMData sleep.json (stages); LifeSnaps stage ratios; HealthKit sleep analysis",new_in_v2,"v2: new node. Properties moved here from hypnogram. Red note: same recommendations as sleep (cool, dark, quiet, etc.)"
+hypnogram,Hypnogram,visualization,"chart of sleep stages; impacted by light / environment, exercise, alcohol, melatonin / cortisol, other circadian rhythm entrainment",yes,Derived from sleep stages,from_draft,"v2: now the visualization of sleep stages, not a measurement. Its 'impacted by' list is in edges.csv as edges into sleep_stages"
+sleep_drive,Sleep drive,mechanism,builds with time awake,no,,from_draft,"Explanatory only; not measured. v2: adenosine drawn as its own node feeding sleep drive"
+adenosine,Adenosine,mechanism,"builds up while awake from ATP use; caffeine has a similar structure",no,,new_in_v2,Explanatory only; thick (strong) line to sleep drive
+atp,ATP,mechanism,breaks down to adenosine during wakefulness,no,,from_draft,"Explanatory only. v2: ATP now points to adenosine (was directly to sleep drive)"
 circadian_rhythm,Circadian rhythm,mechanism,~24 h cycle,partly,"Baigutanova MEQ (chronotype); bed/wake timing",from_draft,
-melatonin,Melatonin,mechanism,,no,,from_draft,"Draft note: same as sleep recs (cool, dark, quiet)"
+individual_factors,Individual factors (non-modifiable),trait,"age; sex; chronotype",partly,"Profile (age, sex); HealthKit date of birth and biological sex; Baigutanova MEQ (chronotype)",new_in_v2,Cannot be changed; used to personalize rather than as a recommendation target
+melatonin,Melatonin,mechanism,,no,,from_draft,
 caffeine,Caffeine,behavior,"dose; timing; structurally similar to adenosine",yes,"Evening check-in (timing, cups)",from_draft,No daily caffeine in public datasets
-naps,Naps,behavior,"timing; duration",yes,Evening check-in (nap minutes),from_draft,
+naps,Naps,behavior,"timing; duration (20 min or less)",yes,Evening check-in (nap minutes),from_draft,
 alcohol,Alcohol,behavior,central nervous system depressant,yes,"PMData reporting.csv alcohol_consumed; evening check-in",from_draft,
-exercise,Exercise,behavior,,yes,"PMData srpe.csv; LifeSnaps active minutes; evening check-in",from_draft,
-sunlight_blue_light,Sunlight / blue light,behavior,,partly,"Evening check-in (screens); Baigutanova ambient light; LifeSnaps OUTDOORS EMA",from_draft,
-environment,Environment,behavior,"cool; dark; quiet",partly,"Morning check-in (disturbances); Baigutanova ambient light",from_draft,
-routine_consistency,Routine / consistency,behavior,,yes,"Watch bed/wake times (day-to-day variation); evening check-in routine",from_draft,
-medications,Medications,behavior,timing,partly,Evening check-in (free text),from_draft,Route to clinician rather than coach
-stress_mood,Stress / mood,state,,yes,"PMData wellness.csv; LifeSnaps EMA; Baigutanova PHQ-9 / GAD-7",proposed,Not in draft; proposed for review
-screens,Screens before bed,behavior,,yes,Evening check-in,proposed,"Not in draft; could be part of sunlight / blue light"
+exercise,Exercise,behavior,,yes,"PMData srpe.csv; LifeSnaps active minutes; evening check-in; HealthKit workouts",from_draft,
+sunlight_blue_light,Sunlight / blue light,behavior,,partly,"Evening check-in (screens); Baigutanova ambient light; LifeSnaps OUTDOORS EMA; HealthKit time in daylight",from_draft,
+environment,Environment,behavior,"cool; dark; quiet; comfortable; distraction-free",partly,"Morning check-in (disturbances); Baigutanova ambient light",from_draft,v2: comfortable and distraction-free added (see sleep_sanctuary)
+sleep_sanctuary,Sleep sanctuary,concept,"cool; dark; quiet; comfortable; distraction-free",partly,Morning check-in (disturbances),new_in_v2,Groups the bedroom recommendations (r07; r11); same items as environment's properties
+routine_consistency,Routine / consistency,behavior,"same sleep / wake times; bedtime routine; shifts under 1 h",yes,"Watch bed/wake times (day-to-day variation); evening check-in routine",from_draft,
+bed_association,Bed associations,behavior,bed for sleep and sex only,no,New journal question needed,new_in_v2,"v1 had this only as a recommendation (r03); v2 draws it as an item. Id matches the Learn topic in src/data/learn.ts"
+additional_habits,Additional habits (e.g. clock watching),behavior,clock watching,no,New journal question needed,new_in_v2,
+medications,Medications,behavior,"timing; effect depends on drug and timing (can help or harm)",partly,Evening check-in (free text),from_draft,Route to clinician rather than coach
+meals_diet,Meals / diet,behavior,"timing; heavy vs healthy meals; macros / nutrients",no,New evening check-in question needed,new_in_v2,
+stress_mood,Stress,state,,yes,"PMData wellness.csv; LifeSnaps EMA; Baigutanova PHQ-9 / GAD-7; HealthKit State of Mind",new_in_v2,"v1 proposed it as 'Stress / mood'; v2 draws 'Stress'. Id kept"
+nicotine_substances,Nicotine / other substances,behavior,,no,New evening check-in question needed,new_in_v2,
+screens,Screens before bed,behavior,,yes,Evening check-in,proposed,"Not in v1 or v2 draft; could be part of sunlight / blue light or sleep sanctuary (distraction-free)"

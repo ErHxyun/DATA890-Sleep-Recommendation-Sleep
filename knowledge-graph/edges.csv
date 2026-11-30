@@ -1,26 +1,45 @@
-id,source,target,suggested_relation,relation,condition,suggested_mechanism,evidence,in_draft,confirmed,notes
-e01,atp,sleep_drive,increases,,during wakefulness,ATP use produces adenosine that builds sleep pressure,,yes,,Thick line in draft
-e02,sleep_drive,sleep,increases,,,Higher sleep pressure makes it easier to fall and stay asleep,,yes,,
-e03,caffeine,sleep_drive,decreases,,dose and timing (e.g. afternoon / evening),Blocks adenosine receptors (structurally similar to adenosine),,yes,,
-e04,caffeine,sleep,disrupts,,dose and timing,Longer time to fall asleep; less deep sleep,,yes,,
-e05,naps,sleep_drive,decreases,,long or late naps,Releases sleep pressure before bedtime,,yes,,
-e06,naps,sleep,disrupts,,duration > 20 min or late in the day,,,yes,,
-e07,alcohol,sleep,disrupts,,near bedtime,Sedating at first; fragments sleep and suppresses REM later in the night,"Strüven et al. 2025; De Rosa et al. 2025",yes,,
-e08,alcohol,hypnogram,disrupts,,near bedtime,More awakenings and less REM in the second half of the night,,inferred,,
-e09,exercise,sleep,supports,,regular; timing may matter,,,yes,,
-e10,exercise,sleep_drive,increases,,,,,inferred,,
-e11,sunlight_blue_light,circadian_rhythm,regulates,,morning light vs evening light,Morning light anchors the clock; evening light delays it,,yes,,
-e12,sunlight_blue_light,melatonin,decreases,,evening / night exposure,Light suppresses melatonin release,,yes,,
-e13,circadian_rhythm,sleep,regulates,,,Sets the timing of sleep and wake,,yes,,
-e14,circadian_rhythm,melatonin,regulates,,,Melatonin rises in the evening on the body clock,,inferred,,
-e15,melatonin,sleep,supports,,,Signals night to the body,,yes,,
-e16,environment,melatonin,supports,,dark room,"Draft note: same as sleep recs (cool, dark, quiet)",,yes,,
-e17,environment,sleep,supports,,"cool, dark, quiet",,,yes,,
-e18,environment,hypnogram,disrupts,,"noise, light, heat",,,yes,,Red line in draft
-e19,routine_consistency,circadian_rhythm,supports,,same sleep / wake times,,,yes,,
-e20,routine_consistency,sleep,supports,,,,,yes,,
-e21,medications,sleep,associated_with,,depends on drug and timing,Can help or disrupt; needs prescriber input,,yes,,
-e22,sleep,hypnogram,measured_by,,,Watch estimates sleep stages,,yes,,
-e23,stress_mood,sleep,disrupts,,,Bidirectional with poor sleep,Sutton 2014,proposed,,Not in draft
-e24,sleep,stress_mood,associated_with,,,Poor sleep can worsen mood,Sutton 2014,proposed,,Not in draft
-e25,screens,sunlight_blue_light,increases,,last hour before bed,Screens add evening light exposure,,proposed,,Not in draft
+id,source,target,suggested_relation,relation,condition,suggested_mechanism,evidence,in_draft,strength,confirmed,notes
+e01,atp,adenosine,increases,,during wakefulness,ATP use produces adenosine,,yes,normal,,v2: was ATP → sleep drive
+e26,adenosine,sleep_drive,increases,,during wakefulness,Adenosine builds sleep pressure,,yes,strong,,v2: new; thick line
+e02,sleep_drive,sleep,increases,,,Higher sleep pressure makes it easier to fall and stay asleep,,yes,normal,,
+e03,caffeine,sleep_drive,decreases,,dose and timing (e.g. afternoon / evening),Masks sleep pressure,,yes,normal,,
+e27,caffeine,adenosine,decreases,,dose and timing,Blocks adenosine receptors (similar structure),,yes,uncertain,,"v2: new; dashed line labelled 'similar structure'"
+e04,caffeine,sleep,disrupts,,dose and timing,Longer time to fall asleep; less deep sleep,,yes,normal,,
+e05,naps,sleep_drive,decreases,,long or late naps,Releases sleep pressure before bedtime,,yes,normal,,
+e06,naps,sleep,disrupts,,duration > 20 min or late in the day,,,yes,normal,,
+e07,alcohol,sleep,disrupts,,near bedtime,Sedating at first; fragments sleep and suppresses REM later in the night,"Strüven et al. 2025; De Rosa et al. 2025",yes,normal,,v2 draws arrowheads at both ends; confirm whether sleep → alcohol is meant
+e28,alcohol,sleep_drive,increases,,near bedtime,Sedative effect early in the night,,yes,normal,,v2: new line; mechanism to confirm
+e08,alcohol,sleep_stages,disrupts,,near bedtime,More awakenings and less REM in the second half of the night,,yes,normal,,"v2: target changed from hypnogram; listed under hypnogram 'impacted by'"
+e09,exercise,sleep,supports,,regular; timing may matter,,,yes,normal,,
+e10,exercise,sleep_drive,increases,,,,,inferred,normal,,
+e29,exercise,adenosine,increases,,,Energy use (ATP) raises adenosine,,yes,normal,,v2: reading of the line labelled 'ATP' near exercise; confirm
+e30,exercise,sleep_stages,associated_with,,,,,yes,normal,,v2: listed under hypnogram 'impacted by'
+e31,exercise,environment,associated_with,,,,,yes,normal,,v2: short two-way arrow between exercise and environment; meaning to confirm
+e11,sunlight_blue_light,circadian_rhythm,regulates,,morning light vs evening light,Morning light anchors the clock; evening light delays it,,yes,normal,,
+e12,sunlight_blue_light,melatonin,decreases,,evening / night exposure,Light suppresses melatonin release,,yes,normal,,
+e32,sunlight_blue_light,sleep,associated_with,,timing of exposure,,,yes,normal,,v2: new arrow
+e33,sunlight_blue_light,environment,associated_with,,evening / night light in the bedroom,Light in the bedroom is part of the environment,,yes,normal,,v2: new arrow; red line also links light to the 'dark' recommendation
+e34,sunlight_blue_light,sleep_stages,associated_with,,,,,yes,normal,,v2: listed under hypnogram 'impacted by' (light / environment)
+e13,circadian_rhythm,sleep,regulates,,,Sets the timing of sleep and wake,,yes,normal,,v2 draws arrowheads at both ends
+e14,circadian_rhythm,melatonin,regulates,,,Melatonin rises in the evening on the body clock,,inferred,normal,,
+e35,circadian_rhythm,sleep_stages,regulates,,,Circadian entrainment shapes stage timing,,yes,normal,,v2: listed under hypnogram 'impacted by' (other circadian rhythm entrainment)
+e36,individual_factors,circadian_rhythm,associated_with,,"age, sex, chronotype",Chronotype and age shift preferred sleep timing,,yes,normal,,v2: new
+e37,individual_factors,sleep,associated_with,,"age, sex, chronotype",,,yes,normal,,v2: new
+e15,melatonin,sleep,supports,,,Signals night to the body,,yes,normal,,
+e38,melatonin,sleep_stages,regulates,,,Melatonin / cortisol rhythm shapes the night,,yes,normal,,v2: green link to sleep stages' cortisol / melatonin note
+e16,environment,melatonin,supports,,dark room,,,yes,strong,,v2: thick line
+e17,environment,sleep,supports,,"cool, dark, quiet, comfortable, distraction-free",,,yes,normal,,
+e18,environment,sleep_stages,disrupts,,"noise, light, heat",More awakenings and lighter sleep,,yes,normal,,"v2: target changed from hypnogram; red line (same recommendations as sleep)"
+e39,sleep_sanctuary,environment,supports,,,The sanctuary items describe a sleep-friendly environment,,yes,normal,,v2: new
+e19,routine_consistency,circadian_rhythm,supports,,same sleep / wake times; shifts under 1 h,,,yes,normal,,
+e20,routine_consistency,sleep,supports,,,,,yes,normal,,
+e40,bed_association,routine_consistency,supports,,bed for sleep and sex only,Stimulus control: the bed becomes a cue for sleep,,yes,normal,,v2: new
+e41,additional_habits,sleep,disrupts,,e.g. clock watching,Raises arousal when trying to sleep,,yes,normal,,v2: new; confirm the target (sleep or bed associations)
+e21,medications,sleep,associated_with,,depends on drug and timing,Can help or disrupt; needs prescriber input,,yes,normal,,v2 labels this line 'depends on'
+e42,meals_diet,sleep,associated_with,,"timing; heavy vs healthy meals; macros / nutrients",,,yes,normal,,v2: new
+e23,stress_mood,sleep,disrupts,,,Bidirectional with poor sleep,Sutton 2014,yes,normal,,v2: now drawn (was proposed)
+e24,sleep,stress_mood,associated_with,,,Poor sleep can worsen mood,Sutton 2014,proposed,normal,,Not drawn in v2
+e43,nicotine_substances,sleep,disrupts,,,Nicotine is a stimulant,,yes,normal,,v2: new
+e22,sleep,sleep_stages,measured_by,,,Watch estimates sleep stages,,yes,normal,,v2: target changed from hypnogram
+e44,sleep_stages,hypnogram,visualized_by,,,The hypnogram charts the stages through the night,,yes,normal,,v2: new; line labelled 'visualization'
+e25,screens,sunlight_blue_light,increases,,last hour before bed,Screens add evening light exposure,,proposed,normal,,Not in draft
