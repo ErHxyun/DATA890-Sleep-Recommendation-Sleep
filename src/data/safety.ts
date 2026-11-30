@@ -7,6 +7,7 @@
 import type { NightRecord } from './history';
 import type { Answer } from './journal-questions';
 import { usualRange } from './sleep-math';
+import { tipById, tipText } from './tips';
 
 export type SafetyLevel = 'clear' | 'clinician' | 'urgent';
 
@@ -99,6 +100,35 @@ function journalNotes(morning: Record<string, Answer> | undefined): SafetyCheck 
   };
 }
 
+const SYMPTOM_LABELS: Record<string, string> = {
+  snoring: 'waking from snoring',
+  gasping: 'waking up choking or gasping for air',
+  nocturia: 'getting up to urinate more than once',
+};
+
+/** Tips list flag: snoring, choking / gasping or nocturia warrant clinical evaluation. */
+function nightSymptoms(morning: Record<string, Answer> | undefined): SafetyCheck {
+  const reported = Array.isArray(morning?.nightSymptoms)
+    ? (morning.nightSymptoms as string[]).filter((s) => s in SYMPTOM_LABELS)
+    : [];
+  const base = { id: 'nightSymptoms', label: 'Night-time symptoms', level: 'clinician' as const };
+  if (!morning) {
+    return {
+      ...base,
+      status: 'pending',
+      detail: 'The morning check-in asks about snoring, gasping and getting up to urinate.',
+    };
+  }
+  if (reported.length === 0) {
+    return { ...base, status: 'ok', detail: 'None reported last night.' };
+  }
+  return {
+    ...base,
+    status: 'flag',
+    detail: `You reported ${reported.map((s) => SYMPTOM_LABELS[s]).join(', ')}. ${tipText(tipById('other_flag_1'))}`,
+  };
+}
+
 const QUESTIONNAIRES: SafetyCheck = {
   id: 'questionnaires',
   label: 'Insomnia, mood and anxiety screening',
@@ -114,6 +144,7 @@ export function evaluateSafety(
 ): SafetyResult {
   const checks = [
     journalNotes(morning),
+    nightSymptoms(morning),
     shortSleep(nights),
     breathing(nights),
     restingHeartRate(nights),

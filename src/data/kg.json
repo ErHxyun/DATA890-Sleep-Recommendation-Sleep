@@ -1,0 +1,608 @@
+{
+  "nodes": [
+    {
+      "id": "sleep",
+      "label": "Sleep",
+      "type": "outcome"
+    },
+    {
+      "id": "sleep_stages",
+      "label": "Sleep stages",
+      "type": "measurement"
+    },
+    {
+      "id": "hypnogram",
+      "label": "Hypnogram",
+      "type": "visualization"
+    },
+    {
+      "id": "sleep_drive",
+      "label": "Sleep drive",
+      "type": "mechanism"
+    },
+    {
+      "id": "adenosine",
+      "label": "Adenosine",
+      "type": "mechanism"
+    },
+    {
+      "id": "atp",
+      "label": "ATP",
+      "type": "mechanism"
+    },
+    {
+      "id": "circadian_rhythm",
+      "label": "Circadian rhythm",
+      "type": "mechanism"
+    },
+    {
+      "id": "individual_factors",
+      "label": "Individual factors (non-modifiable)",
+      "type": "trait"
+    },
+    {
+      "id": "melatonin",
+      "label": "Melatonin",
+      "type": "mechanism"
+    },
+    {
+      "id": "caffeine",
+      "label": "Caffeine",
+      "type": "behavior"
+    },
+    {
+      "id": "naps",
+      "label": "Naps",
+      "type": "behavior"
+    },
+    {
+      "id": "alcohol",
+      "label": "Alcohol",
+      "type": "behavior"
+    },
+    {
+      "id": "exercise",
+      "label": "Exercise",
+      "type": "behavior"
+    },
+    {
+      "id": "sunlight_blue_light",
+      "label": "Sunlight / blue light",
+      "type": "behavior"
+    },
+    {
+      "id": "environment",
+      "label": "Environment",
+      "type": "behavior"
+    },
+    {
+      "id": "sleep_sanctuary",
+      "label": "Sleep sanctuary",
+      "type": "concept"
+    },
+    {
+      "id": "routine_consistency",
+      "label": "Routine / consistency",
+      "type": "behavior"
+    },
+    {
+      "id": "bed_association",
+      "label": "Bed associations",
+      "type": "behavior"
+    },
+    {
+      "id": "additional_habits",
+      "label": "Additional habits (e.g. clock watching)",
+      "type": "behavior"
+    },
+    {
+      "id": "medications",
+      "label": "Medications",
+      "type": "behavior"
+    },
+    {
+      "id": "meals_diet",
+      "label": "Meals / diet",
+      "type": "behavior"
+    },
+    {
+      "id": "stress_mood",
+      "label": "Stress",
+      "type": "state"
+    },
+    {
+      "id": "nicotine_substances",
+      "label": "Nicotine / other substances",
+      "type": "behavior"
+    },
+    {
+      "id": "screens",
+      "label": "Screens before bed",
+      "type": "behavior"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "source": "atp",
+      "target": "adenosine",
+      "relation": "increases",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e26",
+      "source": "adenosine",
+      "target": "sleep_drive",
+      "relation": "increases",
+      "confirmed": false,
+      "strength": "strong"
+    },
+    {
+      "id": "e02",
+      "source": "sleep_drive",
+      "target": "sleep",
+      "relation": "increases",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e03",
+      "source": "caffeine",
+      "target": "sleep_drive",
+      "relation": "decreases",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e27",
+      "source": "caffeine",
+      "target": "adenosine",
+      "relation": "decreases",
+      "confirmed": false,
+      "strength": "uncertain"
+    },
+    {
+      "id": "e04",
+      "source": "caffeine",
+      "target": "sleep",
+      "relation": "disrupts",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e05",
+      "source": "naps",
+      "target": "sleep_drive",
+      "relation": "decreases",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e06",
+      "source": "naps",
+      "target": "sleep",
+      "relation": "disrupts",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e07",
+      "source": "alcohol",
+      "target": "sleep",
+      "relation": "disrupts",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e28",
+      "source": "alcohol",
+      "target": "sleep_drive",
+      "relation": "increases",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e08",
+      "source": "alcohol",
+      "target": "sleep_stages",
+      "relation": "disrupts",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e09",
+      "source": "exercise",
+      "target": "sleep",
+      "relation": "supports",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e10",
+      "source": "exercise",
+      "target": "sleep_drive",
+      "relation": "increases",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e29",
+      "source": "exercise",
+      "target": "adenosine",
+      "relation": "increases",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e30",
+      "source": "exercise",
+      "target": "sleep_stages",
+      "relation": "associated_with",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e31",
+      "source": "exercise",
+      "target": "environment",
+      "relation": "associated_with",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e11",
+      "source": "sunlight_blue_light",
+      "target": "circadian_rhythm",
+      "relation": "regulates",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e12",
+      "source": "sunlight_blue_light",
+      "target": "melatonin",
+      "relation": "decreases",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e32",
+      "source": "sunlight_blue_light",
+      "target": "sleep",
+      "relation": "associated_with",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e33",
+      "source": "sunlight_blue_light",
+      "target": "environment",
+      "relation": "associated_with",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e34",
+      "source": "sunlight_blue_light",
+      "target": "sleep_stages",
+      "relation": "associated_with",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e13",
+      "source": "circadian_rhythm",
+      "target": "sleep",
+      "relation": "regulates",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e14",
+      "source": "circadian_rhythm",
+      "target": "melatonin",
+      "relation": "regulates",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e35",
+      "source": "circadian_rhythm",
+      "target": "sleep_stages",
+      "relation": "regulates",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e36",
+      "source": "individual_factors",
+      "target": "circadian_rhythm",
+      "relation": "associated_with",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e37",
+      "source": "individual_factors",
+      "target": "sleep",
+      "relation": "associated_with",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e15",
+      "source": "melatonin",
+      "target": "sleep",
+      "relation": "supports",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e38",
+      "source": "melatonin",
+      "target": "sleep_stages",
+      "relation": "regulates",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e16",
+      "source": "environment",
+      "target": "melatonin",
+      "relation": "supports",
+      "confirmed": false,
+      "strength": "strong"
+    },
+    {
+      "id": "e17",
+      "source": "environment",
+      "target": "sleep",
+      "relation": "supports",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e18",
+      "source": "environment",
+      "target": "sleep_stages",
+      "relation": "disrupts",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e39",
+      "source": "sleep_sanctuary",
+      "target": "environment",
+      "relation": "supports",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e19",
+      "source": "routine_consistency",
+      "target": "circadian_rhythm",
+      "relation": "supports",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e20",
+      "source": "routine_consistency",
+      "target": "sleep",
+      "relation": "supports",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e40",
+      "source": "bed_association",
+      "target": "routine_consistency",
+      "relation": "supports",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e41",
+      "source": "additional_habits",
+      "target": "sleep",
+      "relation": "disrupts",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e21",
+      "source": "medications",
+      "target": "sleep",
+      "relation": "associated_with",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e42",
+      "source": "meals_diet",
+      "target": "sleep",
+      "relation": "associated_with",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e23",
+      "source": "stress_mood",
+      "target": "sleep",
+      "relation": "disrupts",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e43",
+      "source": "nicotine_substances",
+      "target": "sleep",
+      "relation": "disrupts",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e22",
+      "source": "sleep",
+      "target": "sleep_stages",
+      "relation": "measured_by",
+      "confirmed": false,
+      "strength": "normal"
+    },
+    {
+      "id": "e44",
+      "source": "sleep_stages",
+      "target": "hypnogram",
+      "relation": "visualized_by",
+      "confirmed": false,
+      "strength": "normal"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "r01",
+      "recommendation": "Keep the same sleep and wake times every day",
+      "level": "coach",
+      "targetNodes": [
+        "routine_consistency",
+        "circadian_rhythm"
+      ]
+    },
+    {
+      "id": "r02",
+      "recommendation": "Build a relaxing bedtime routine",
+      "level": "coach",
+      "targetNodes": [
+        "routine_consistency"
+      ]
+    },
+    {
+      "id": "r03",
+      "recommendation": "Use the bed only for sleep and sex",
+      "level": "coach",
+      "targetNodes": [
+        "bed_association",
+        "routine_consistency"
+      ]
+    },
+    {
+      "id": "r04",
+      "recommendation": "Shift your schedule by less than 1 hour at a time",
+      "level": "coach",
+      "targetNodes": [
+        "circadian_rhythm"
+      ]
+    },
+    {
+      "id": "r05",
+      "recommendation": "Keep naps to 20 minutes or less",
+      "level": "coach",
+      "targetNodes": [
+        "naps"
+      ]
+    },
+    {
+      "id": "r06",
+      "recommendation": "Avoid alcohol near bedtime",
+      "level": "coach",
+      "targetNodes": [
+        "alcohol"
+      ]
+    },
+    {
+      "id": "r07",
+      "recommendation": "Make the bedroom a sleep sanctuary: cool, dark, and quiet",
+      "level": "coach",
+      "targetNodes": [
+        "sleep_sanctuary",
+        "environment",
+        "melatonin",
+        "sleep_stages"
+      ]
+    },
+    {
+      "id": "r11",
+      "recommendation": "Keep the bed comfortable and the bedroom free of distractions",
+      "level": "coach",
+      "targetNodes": [
+        "sleep_sanctuary",
+        "environment"
+      ]
+    },
+    {
+      "id": "r08",
+      "recommendation": "Check medication timing (+/-) with your primary care provider / prescriber",
+      "level": "clinician",
+      "targetNodes": [
+        "medications"
+      ]
+    },
+    {
+      "id": "r09",
+      "recommendation": "Limit caffeine later in the day",
+      "level": "coach",
+      "targetNodes": [
+        "caffeine"
+      ]
+    },
+    {
+      "id": "r10",
+      "recommendation": "Get daylight in the morning; dim screens in the evening",
+      "level": "coach",
+      "targetNodes": [
+        "sunlight_blue_light",
+        "screens",
+        "environment"
+      ]
+    },
+    {
+      "id": "r12",
+      "recommendation": "Get regular exercise, and finish it well before bed",
+      "level": "coach",
+      "targetNodes": [
+        "exercise"
+      ]
+    },
+    {
+      "id": "r13",
+      "recommendation": "Keep meals regular, and avoid heavy meals before bed",
+      "level": "coach",
+      "targetNodes": [
+        "meals_diet"
+      ]
+    },
+    {
+      "id": "r14",
+      "recommendation": "Cut down on nicotine",
+      "level": "coach",
+      "targetNodes": [
+        "nicotine_substances"
+      ]
+    },
+    {
+      "id": "r15",
+      "recommendation": "Wind down stress before bed",
+      "level": "coach",
+      "targetNodes": [
+        "stress_mood"
+      ]
+    },
+    {
+      "id": "r16",
+      "recommendation": "Stop clock-watching at night",
+      "level": "coach",
+      "targetNodes": [
+        "additional_habits"
+      ]
+    },
+    {
+      "id": "r17",
+      "recommendation": "Keep caffeine within a daily limit",
+      "level": "coach",
+      "targetNodes": [
+        "caffeine"
+      ]
+    }
+  ]
+}

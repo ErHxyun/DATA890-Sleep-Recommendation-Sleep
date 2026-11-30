@@ -19,11 +19,10 @@ import { hasSeenTour, TourTarget, useTour } from '@/components/tour/tour-context
 import { VitalTrend } from '@/components/vital-trend';
 import { FontFamily, Palette, Spacing } from '@/constants/theme';
 import { alignMorningCheckIn } from '@/data/alignment';
-import { buildHistory, type WatchNight } from '@/data/history';
+import { type WatchNight } from '@/data/history';
 import { interpretVital, type VitalId } from '@/data/interpretation';
 import { useCheckIns } from '@/data/journal-store';
 import { DEMO_NOTE, DEMO_PERSONA, HRV_METRIC, lastNight } from '@/data/demo';
-import { todaysRecommendation } from '@/data/recommend';
 import { evaluateSafety } from '@/data/safety';
 import {
   asleepMinutes,
@@ -36,6 +35,7 @@ import {
 } from '@/data/sleep-math';
 import type { SleepStage } from '@/data/types';
 import { useStageColors } from '@/hooks/use-stage-colors';
+import { useRecommendationPlan } from '@/hooks/use-recommendation-plan';
 import { useTheme } from '@/hooks/use-theme';
 
 /** Nights shown in each vital's trend. */
@@ -77,8 +77,7 @@ export default function TodayScreen() {
     const timer = setTimeout(startTour, 900);
     return () => clearTimeout(timer);
   }, [startTour]);
-  const history = buildHistory(checkIns.morning?.answers);
-  const answers = { morning: checkIns.morning?.answers, evening: checkIns.evening?.answers };
+  const { history, answers, plan } = useRecommendationPlan();
   const safety = evaluateSafety(history, answers.morning);
   const trendNights = history.slice(-TREND_NIGHTS);
 
@@ -295,7 +294,7 @@ export default function TodayScreen() {
 
       {safety.level !== 'urgent' && (
         <TourTarget id="focus">
-          <RecommendationCard recommendation={todaysRecommendation(history, answers)} />
+          <RecommendationCard recommendation={plan.focus} selectorReason={plan.explanation} />
         </TourTarget>
       )}
 

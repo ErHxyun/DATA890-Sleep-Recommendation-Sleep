@@ -5,12 +5,14 @@ import { Card } from '@/components/card';
 import { IconCircle } from '@/components/icon-circle';
 import { Subpage } from '@/components/subpage';
 import { ThemedText } from '@/components/themed-text';
+import { FlagNotes, TipList } from '@/components/tip-list';
 import { VideoPlaceholder } from '@/components/video-placeholder';
 import { Palette, Spacing } from '@/constants/theme';
 import { buildHistory } from '@/data/history';
 import { useCheckIns } from '@/data/journal-store';
 import { LEARN_TOPICS } from '@/data/learn';
 import { evaluateRules } from '@/data/recommend';
+import { tipsForNodes } from '@/data/tips';
 import { useTheme } from '@/hooks/use-theme';
 
 /** One Learn topic: video slot, short explanation, things to try, and how it applies to you. */
@@ -19,6 +21,8 @@ export default function TopicScreen() {
   const topic = LEARN_TOPICS.find((t) => t.id === id) ?? LEARN_TOPICS[0];
   const theme = useTheme();
   const checkIns = useCheckIns();
+  const library = tipsForNodes(topic.nodes);
+  const hasLibrary = library.groups.length > 0 || library.advanced.length > 0;
   const related = evaluateRules(buildHistory(checkIns.morning?.answers), {
     morning: checkIns.morning?.answers,
     evening: checkIns.evening?.answers,
@@ -64,7 +68,15 @@ export default function TopicScreen() {
         ))}
       </View>
 
-      {topic.tips.length > 0 && (
+      {hasLibrary && (
+        <Card>
+          <ThemedText type="heading">Try this</ThemedText>
+          <FlagNotes flags={library.flags} />
+          <TipList set={library} showAdvanced />
+        </Card>
+      )}
+
+      {!hasLibrary && topic.tips.length > 0 && (
         <Card>
           <ThemedText type="heading">Try this</ThemedText>
           {topic.tips.map((tip) => (

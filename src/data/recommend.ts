@@ -3,12 +3,16 @@
  * knowledge-graph/recommendations.csv is evaluated against the user's nights and today's
  * check-ins, and each one reports whether it fired and why. The "why" is always computed
  * from the data, never written in. Thresholds are placeholders pending clinical review.
+ *
+ * Each recommendation's action is step 1 of its topic in the clinical tips list
+ * (knowledge-graph/tips.csv); the card shows the full list of steps and doctor flags.
  */
 
 import type { NightRecord } from './history';
 import { behaviorPatterns, MIN_EFFECT, OUTCOMES } from './insights';
 import type { Answer } from './journal-questions';
 import { clockMinutes, formatClock, formatDuration } from './sleep-math';
+import { tipById, type Tip } from './tips';
 import type { Evidence, Recommendation } from './types';
 
 /** fired: the data supports it; notNeeded: data says no; needsData: nothing to judge by yet. */
@@ -36,12 +40,32 @@ const IRREGULAR_SD_MINUTES = 45;
 const MAX_SHIFT_MINUTES = 60;
 const MAX_NAP_MINUTES = 20;
 const RECENT_NIGHTS = 7;
+/** Tips: about 2 regular cups of coffee a day is the first limit. */
+const MAX_CAFFEINE_DRINKS = 2;
+/** Tips: stop caffeine at least 6–8 hours before bed; the cut-off uses the 8-hour end. */
+const CAFFEINE_CUTOFF_HOURS = 8;
+/** Tips: regular moderate exercise on 3–6 days a week. */
+const MIN_EXERCISE_DAYS = 3;
 
 const minutesFromMidnight = (night: NightRecord) => clockMinutes(night.watch.bedtime, night.date);
 
 function sd(values: number[]) {
   const mean = values.reduce((a, b) => a + b, 0) / values.length;
   return Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length);
+}
+
+function median(values: number[]) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+/** Clock label for minutes from midnight (negative = the evening before), e.g. -540 -> 3:00 PM. */
+function clockLabel(minutes: number) {
+  const date = new Date();
+  const normalized = ((Math.round(minutes) % 1440) + 1440) % 1440;
+  date.setHours(0, normalized, 0, 0);
+  return formatClock(date);
 }
 
 const picked = (answers: Record<string, Answer> | undefined, id: string) =>
@@ -195,8 +219,9 @@ function alcohol(nights: NightRecord[]): RuleEvaluation {
     reason,
     recommendation: recommendation({
       id: 'r06',
-      title: 'Give alcohol a 3-hour buffer before bed',
-      action: 'If you drink tonight, try to finish your last drink at least 3 hours before bed.',
+      title: 'Give alcohol a buffer before bed',
+      action:
+        'If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.',
       why: reason,
       sources: ['journal', 'watch'],
       evidence: [
@@ -215,6 +240,13 @@ function alcohol(nights: NightRecord[]): RuleEvaluation {
     }),
   };
 }
+
+/** Step 1 of the cool / dark / quiet tips, for the first disturbance reported. */
+const ENVIRONMENT_ACTIONS: Record<string, string> = {
+  noise: 'Tonight, turn off the TV and other noisy appliances in the bedroom.',
+  light: 'Tonight, make sure all lights are out in and next to the bedroom, night lights too.',
+  temperature: 'Tonight, try setting the thermostat no higher than 72 °F.',
+};
 
 /** r07: noise, light or temperature disturbed last night's sleep. */
 function environment(answers: CheckInAnswers): RuleEvaluation {
@@ -251,9 +283,7 @@ function environment(answers: CheckInAnswers): RuleEvaluation {
     recommendation: recommendation({
       id: 'r07',
       title: 'Make your bedroom cooler, darker and quieter',
-      action: hits.includes('noise')
-        ? 'Try earplugs or a fan for steady background sound tonight.'
-        : 'Try blackout curtains or an eye mask, and a slightly cooler room.',
+      action: ENVIRONMENT_ACTIONS[hits[0]],
       why: reason,
       sources: ['journal'],
       learnTopic: 'environment',
@@ -261,8 +291,8 @@ function environment(answers: CheckInAnswers): RuleEvaluation {
   };
 }
 
-/** r09: caffeine in the afternoon or evening. */
-function caffeine(answers: CheckInAnswers): RuleEvaluation {
+/** r09: caffeine in the afternoon or evening. The cut-off is set from the usual bedtime. */
+function caffeine(nights: NightRecord[], answers: CheckInAnswers): RuleEvaluation {
   const base = { id: 'r09', name: 'Limit caffeine later in the day', level: 'coach' as const };
   if (!answers.evening) {
     return {
@@ -282,17 +312,21 @@ function caffeine(answers: CheckInAnswers): RuleEvaluation {
     };
   }
   const reason = 'You had caffeine in the afternoon or evening today.';
+  const bedtime = median(nights.slice(-RECENT_NIGHTS).map(minutesFromMidnight));
+  // Rounded down to the quarter hour so the cut-off is a time people can remember.
+  const cutoff = clockLabel(Math.floor((bedtime - CAFFEINE_CUTOFF_HOURS * 60) / 15) * 15);
   return {
     ...base,
     status: 'fired',
     reason,
     recommendation: recommendation({
       id: 'r09',
-      title: 'Stop caffeine by early afternoon',
-      action: 'Tomorrow, try having your last coffee or tea before 2 PM.',
+      title: 'Stop caffeine 6–8 hours before bed',
+      action: `Tomorrow, have your last caffeine by about ${cutoff}, at least 8 hours before your usual ${clockLabel(bedtime)} bedtime.`,
       why: `${reason} Caffeine blocks the “sleep pressure” signal for hours after you drink it.`,
-      sources: ['journal'],
+      sources: ['journal', 'watch'],
       learnTopic: 'caffeine',
+      tipAspect: 'timing',
     }),
   };
 }
@@ -326,7 +360,7 @@ function screens(answers: CheckInAnswers): RuleEvaluation {
     recommendation: recommendation({
       id: 'r10',
       title: 'Dim screens in the last hour',
-      action: 'Tonight, put the phone away 30–60 minutes before bed, or turn on night mode.',
+      action: 'Tonight, limit light and screens during the hour before bed.',
       why: `${reason} Evening light can push back the time your body starts releasing melatonin.`,
       sources: ['journal'],
       learnTopic: 'sunlight_blue_light',
@@ -360,7 +394,7 @@ function naps(answers: CheckInAnswers): RuleEvaluation {
     recommendation: recommendation({
       id: 'r05',
       title: 'Keep naps short',
-      action: 'If you nap, set an alarm for 20 minutes and nap before mid-afternoon.',
+      action: 'If you nap, set an alarm for 20 minutes or less, and nap no later than 3 PM.',
       why: `${reason} Long naps use up the sleep pressure you need at night.`,
       sources: ['journal'],
       learnTopic: 'naps',
@@ -432,6 +466,283 @@ function bedAssociation(answers: CheckInAnswers): RuleEvaluation {
   };
 }
 
+/** r17: more caffeinated drinks today than the first limit in the tips. */
+function caffeineDose(answers: CheckInAnswers): RuleEvaluation {
+  const base = { id: 'r17', name: 'Keep caffeine within a daily limit', level: 'coach' as const };
+  const drinks = (answers.evening?.caffeineAmount as Record<string, number> | undefined)?.drinks;
+  if (drinks === undefined) {
+    return {
+      ...base,
+      status: 'needsData',
+      reason: 'The evening check-in asks how many caffeinated drinks you had.',
+    };
+  }
+  if (drinks <= MAX_CAFFEINE_DRINKS) {
+    return {
+      ...base,
+      status: 'notNeeded',
+      reason: `${drinks} caffeinated drink${drinks === 1 ? '' : 's'} today, within the first limit of ${MAX_CAFFEINE_DRINKS}.`,
+    };
+  }
+  const reason = `You had ${drinks} caffeinated drinks today.`;
+  return {
+    ...base,
+    status: 'fired',
+    reason,
+    recommendation: recommendation({
+      id: 'r17',
+      title: 'Cut back on caffeine',
+      action: 'Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.',
+      why: `${reason} The more caffeine, the longer it keeps blocking sleep pressure.`,
+      sources: ['journal'],
+      learnTopic: 'caffeine',
+      tipAspect: 'dose',
+    }),
+  };
+}
+
+/** r11: an uncomfortable bed or devices in the bedroom disturbed last night's sleep. */
+function sanctuary(answers: CheckInAnswers): RuleEvaluation {
+  const base = {
+    id: 'r11',
+    name: 'Keep the bed comfortable and the bedroom free of distractions',
+    level: 'coach' as const,
+  };
+  if (!answers.morning) {
+    return {
+      ...base,
+      status: 'needsData',
+      reason: 'Do the morning check-in to tell us what disturbed your sleep.',
+    };
+  }
+  const hits = picked(answers.morning, 'disturbances');
+  const bed = hits.includes('bed');
+  const devices = hits.includes('devices');
+  if (!bed && !devices) {
+    return {
+      ...base,
+      status: 'notNeeded',
+      reason: 'You didn’t report your bed or devices disturbing you.',
+    };
+  }
+  const reason = `You said ${[bed && 'an uncomfortable bed or pillow', devices && 'phones, TV or other devices'].filter(Boolean).join(' and ')} disturbed your sleep last night.`;
+  return {
+    ...base,
+    status: 'fired',
+    reason,
+    recommendation: recommendation({
+      id: 'r11',
+      title: 'Make your bedroom a sleep sanctuary',
+      action: devices
+        ? 'Move the TV, laptop and other non-sleep activities out of the bedroom, or as far from the bed as you can.'
+        : 'Check that your mattress and pillow are comfortable and supportive; a memory-foam topper or pillow is an inexpensive upgrade.',
+      why: reason,
+      sources: ['journal'],
+      learnTopic: 'environment',
+    }),
+  };
+}
+
+/** r12: hard exercise close to bed tonight, or fewer than 3 exercise days this week. */
+function exercise(nights: NightRecord[], answers: CheckInAnswers): RuleEvaluation {
+  const base = {
+    id: 'r12',
+    name: 'Get regular exercise, and finish it well before bed',
+    level: 'coach' as const,
+  };
+  if (picked(answers.evening, 'beforeBed').includes('exercise')) {
+    const reason = 'You did hard exercise in the 2–3 hours before bed.';
+    return {
+      ...base,
+      status: 'fired',
+      reason,
+      recommendation: recommendation({
+        id: 'r12',
+        title: 'Finish workouts earlier',
+        action:
+          'Next time, stop strenuous exercise at least 3 hours before bed, and light exercise at least 1 hour before.',
+        why: `${reason} Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.`,
+        sources: ['journal'],
+        learnTopic: 'exercise',
+        tipAspect: 'timing',
+      }),
+    };
+  }
+  const logged = nights.slice(-RECENT_NIGHTS).filter((n) => n.behaviors?.exercise !== undefined);
+  if (logged.length < 5) {
+    return {
+      ...base,
+      status: 'needsData',
+      reason: 'Not enough days with exercise logged this week to judge.',
+    };
+  }
+  const days = logged.filter((n) => n.behaviors?.exercise).length;
+  if (days >= MIN_EXERCISE_DAYS) {
+    return {
+      ...base,
+      status: 'notNeeded',
+      reason: `You exercised on ${days} of the last ${logged.length} days logged.`,
+    };
+  }
+  const reason = `You exercised on ${days} of the last ${logged.length} days logged.`;
+  return {
+    ...base,
+    status: 'fired',
+    reason,
+    recommendation: recommendation({
+      id: 'r12',
+      title: 'Move more during the day',
+      action: 'Aim for regular moderate exercise on 3–6 days a week.',
+      why: `${reason} Daytime activity builds sleep pressure for the night.`,
+      sources: ['journal'],
+      learnTopic: 'exercise',
+      tipAspect: 'dose',
+    }),
+  };
+}
+
+/** r13: a heavy meal close to bed, or meals at irregular times today. */
+function meals(answers: CheckInAnswers): RuleEvaluation {
+  const base = {
+    id: 'r13',
+    name: 'Keep meals regular, and avoid heavy meals before bed',
+    level: 'coach' as const,
+  };
+  if (!answers.evening) {
+    return { ...base, status: 'needsData', reason: 'The evening check-in asks about meals.' };
+  }
+  const heavy = picked(answers.evening, 'beforeBed').includes('heavyMeal');
+  const irregular = answers.evening.mealTimes === 'irregular';
+  if (!heavy && !irregular) {
+    return {
+      ...base,
+      status: 'notNeeded',
+      reason: 'Meals at your usual times, and no heavy meal close to bed.',
+    };
+  }
+  const reason = heavy
+    ? 'You had a heavy meal in the 2–3 hours before bed.'
+    : 'You ate at irregular times or skipped meals today.';
+  return {
+    ...base,
+    status: 'fired',
+    reason,
+    recommendation: recommendation({
+      id: 'r13',
+      title: heavy ? 'Finish heavy meals earlier' : 'Eat at regular times',
+      action: heavy
+        ? 'Tomorrow, finish heavy meals at least 2 to 3 hours before bed.'
+        : 'Try to eat regular meals at about the same times each day.',
+      why: `${reason} Meal timing is one of the signals your body clock follows.`,
+      sources: ['journal'],
+      learnTopic: 'meals_diet',
+    }),
+  };
+}
+
+/** r14: nicotine used today. */
+function nicotine(answers: CheckInAnswers): RuleEvaluation {
+  const base = { id: 'r14', name: 'Cut down on nicotine', level: 'coach' as const };
+  const answer = answers.evening?.nicotine;
+  if (answer === undefined) {
+    return { ...base, status: 'needsData', reason: 'The evening check-in asks about nicotine.' };
+  }
+  if (answer === 'no') {
+    return { ...base, status: 'notNeeded', reason: 'No nicotine logged today.' };
+  }
+  const reason =
+    answer === 'evening'
+      ? 'You used nicotine in the evening today.'
+      : 'You used nicotine earlier today.';
+  return {
+    ...base,
+    status: 'fired',
+    reason,
+    recommendation: recommendation({
+      id: 'r14',
+      title: 'Cut down on nicotine',
+      action:
+        'Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.',
+      why: `${reason} Nicotine is a stimulant and can make it harder to fall and stay asleep.`,
+      sources: ['journal'],
+      learnTopic: 'nicotine_substances',
+    }),
+  };
+}
+
+/** r15: a stressful day, or stress kept the user up last night. */
+function stress(answers: CheckInAnswers): RuleEvaluation {
+  const base = { id: 'r15', name: 'Wind down stress before bed', level: 'coach' as const };
+  if (!answers.evening && !answers.morning) {
+    return { ...base, status: 'needsData', reason: 'The check-ins ask about stress.' };
+  }
+  const level = answers.evening?.stress;
+  const stressedDay = level === 'quite' || level === 'very';
+  const stressedNight = picked(answers.morning, 'disturbances').includes('stress');
+  if (!stressedDay && !stressedNight) {
+    return { ...base, status: 'notNeeded', reason: 'No high stress logged today.' };
+  }
+  const reason = stressedDay
+    ? `You said you felt ${level === 'very' ? 'very' : 'quite'} stressed today.`
+    : 'You said stress or worry disturbed your sleep last night.';
+  return {
+    ...base,
+    status: 'fired',
+    reason,
+    recommendation: recommendation({
+      id: 'r15',
+      title: 'Calm your mind before bed',
+      action:
+        'Tonight, try a calming bedtime routine with a few minutes of meditation or slow breathing.',
+      why: `${reason} Stress keeps the body alert, which makes it harder to fall asleep.`,
+      sources: ['journal'],
+      learnTopic: 'stress_mood',
+    }),
+  };
+}
+
+/** r16: checked the clock or phone while awake in the night. */
+function clockWatching(answers: CheckInAnswers): RuleEvaluation {
+  const base = { id: 'r16', name: 'Stop clock-watching at night', level: 'coach' as const };
+  const answer = answers.morning?.clockChecking;
+  if (answer === undefined) {
+    return {
+      ...base,
+      status: 'needsData',
+      reason: 'The morning check-in asks whether you checked the time at night.',
+    };
+  }
+  if (answer !== 'clock' && answer !== 'phone') {
+    return { ...base, status: 'notNeeded', reason: 'You didn’t check the time last night.' };
+  }
+  const phone = answer === 'phone';
+  const reason = phone
+    ? 'You picked up your phone when you were awake last night.'
+    : 'You looked at the clock when you were awake last night.';
+  return {
+    ...base,
+    status: 'fired',
+    reason,
+    recommendation: recommendation({
+      id: 'r16',
+      title: 'Stop checking the time at night',
+      action: phone
+        ? 'Tonight, try leaving your phone outside the bedroom while you sleep.'
+        : 'Use an alarm clock with dim red or amber numbers, and try not to check it during the night.',
+      why: `${reason} Watching the minutes go by makes it harder to relax back to sleep.`,
+      sources: ['journal'],
+      learnTopic: 'additional_habits',
+    }),
+  };
+}
+
+/** The tips list's shift-work note, when the user reported a night shift or caregiving. */
+export function scheduleNote(answers: CheckInAnswers): Tip | null {
+  return picked(answers.morning, 'disturbances').includes('shiftWork')
+    ? tipById('other_flag_2')
+    : null;
+}
+
 /** r08: medications are a prescriber question, never coached in the app. */
 function medications(answers: CheckInAnswers): RuleEvaluation {
   const base = {
@@ -462,8 +773,15 @@ export function evaluateRules(nights: NightRecord[], answers: CheckInAnswers): R
     regularity(nights),
     gradualShifts(nights),
     environment(answers),
-    caffeine(answers),
+    sanctuary(answers),
+    stress(answers),
+    caffeine(nights, answers),
+    caffeineDose(answers),
     screens(answers),
+    exercise(nights, answers),
+    meals(answers),
+    nicotine(answers),
+    clockWatching(answers),
     naps(answers),
     bedtimeRoutine(answers),
     bedAssociation(answers),
@@ -481,8 +799,15 @@ const PRIORITY = [
   'r04',
   'r01-keep',
   'r07',
+  'r11',
+  'r15',
   'r09',
+  'r17',
   'r10',
+  'r16',
+  'r12',
+  'r13',
+  'r14',
   'r05',
   'r02',
   'r03',

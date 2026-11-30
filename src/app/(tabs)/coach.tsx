@@ -9,31 +9,26 @@ import { RecommendationCard } from '@/components/recommendation-card';
 import { Screen } from '@/components/screen';
 import { SegmentedControl } from '@/components/segmented-control';
 import { ThemedText } from '@/components/themed-text';
+import { FlagNotes, TipList } from '@/components/tip-list';
 import { FontFamily, Palette, Spacing, type ThemeColor } from '@/constants/theme';
 import { DEMO_PERSONA } from '@/data/demo';
 import { useFeedback } from '@/data/feedback-store';
 import { bedtimeGoal, GOAL_WINDOW_MINUTES, type GoalProgress } from '@/data/goal';
-import { buildHistory } from '@/data/history';
-import { useCheckIns } from '@/data/journal-store';
-import {
-  evaluateRules,
-  rankRecommendations,
-  type RuleEvaluation,
-  type RuleStatus,
-} from '@/data/recommend';
+import { scheduleNote, type RuleEvaluation, type RuleStatus } from '@/data/recommend';
 import { evaluateSafety, type SafetyCheck, type SafetyResult } from '@/data/safety';
 import { formatClock } from '@/data/sleep-math';
+import { tipsForRecommendation } from '@/data/tips';
+import type { RecommendationPlan } from '@/data/selector';
 import type { Recommendation } from '@/data/types';
+import { useRecommendationPlan, type SelectorStatus } from '@/hooks/use-recommendation-plan';
 import { useTheme } from '@/hooks/use-theme';
 
 export default function CoachScreen() {
-  const checkIns = useCheckIns();
-  const history = buildHistory(checkIns.morning?.answers);
-  const answers = { morning: checkIns.morning?.answers, evening: checkIns.evening?.answers };
-  const evaluations = evaluateRules(history, answers);
-  const { focus, others } = rankRecommendations(evaluations);
+  const { history, answers, evaluations, plan, status } = useRecommendationPlan();
+  const { focus, others } = plan;
   const safety = evaluateSafety(history, answers.morning);
   const goal = bedtimeGoal(history);
+  const note = scheduleNote(answers);
   const [view, setView] = useState<'plan' | 'safety' | 'why'>('plan');
 
   // Crisis support replaces coaching entirely; no goals or suggestions alongside it.
@@ -61,7 +56,15 @@ export default function CoachScreen() {
       {view === 'plan' && (
         <>
           <GoalCard goal={goal} />
-          <RecommendationCard recommendation={focus} />
+          {note && (
+            <Card>
+              <ThemedText type="smallBold" themeColor="textSecondary">
+                A note about your schedule
+              </ThemedText>
+              <FlagNotes flags={[note]} />
+            </Card>
+          )}
+          <RecommendationCard recommendation={focus} selectorReason={plan.explanation} />
           {others.length > 0 && <AlsoSuggested recommendations={others} />}
           <AskCoachCard />
         </>
@@ -71,6 +74,7 @@ export default function CoachScreen() {
 
       {view === 'why' && (
         <>
+          <RankingCard plan={plan} status={status} />
           <RuleList evaluations={evaluations} />
           <FeedbackCard evaluations={evaluations} />
         </>
@@ -118,6 +122,12 @@ function AlsoSuggested({ recommendations }: { recommendations: Recommendation[] 
             {expanded && (
               <View style={styles.alsoDetail}>
                 <ThemedText type="small">{recommendation.why}</ThemedText>
+                <FlagNotes flags={tipsForRecommendation(recommendation.id).flags} />
+                <TipList
+                  set={tipsForRecommendation(recommendation.id, recommendation.tipAspect)}
+                  limit={1}
+                  currentStep={recommendation.tipStep}
+                />
                 {recommendation.learnTopic && (
                   <Pressable
                     onPress={() =>
@@ -137,6 +147,31 @@ function AlsoSuggested({ recommendations }: { recommendations: Recommendation[] 
           </View>
         );
       })}
+    </Card>
+  );
+}
+
+const RANKING_STATUS: Record<SelectorStatus, string> = {
+  off: 'Ordered by the fixed rule priority (no selector connected).',
+  loading: 'Asking the selector to order today’s suggestions…',
+  selector: 'Ordered by the AI selector, from the suggestions the rules allowed.',
+  fallback: 'The selector’s answer couldn’t be used, so the fixed rule priority is shown.',
+};
+
+/** Who chose today's order, the selector's reason, and any problems with its answer. */
+function RankingCard({ plan, status }: { plan: RecommendationPlan; status: SelectorStatus }) {
+  return (
+    <Card>
+      <ThemedText type="heading">How today’s order was chosen</ThemedText>
+      <ThemedText type="small" themeColor="textSecondary">
+        {RANKING_STATUS[status]}
+      </ThemedText>
+      {plan.explanation && <ThemedText type="small">{plan.explanation}</ThemedText>}
+      {plan.problems?.map((problem) => (
+        <ThemedText key={problem} type="small" themeColor="warning">
+          {problem}
+        </ThemedText>
+      ))}
     </Card>
   );
 }

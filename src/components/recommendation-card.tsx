@@ -7,8 +7,10 @@ import { Card } from '@/components/card';
 import { IconCircle } from '@/components/icon-circle';
 import { SourceBadge } from '@/components/source-badge';
 import { ThemedText } from '@/components/themed-text';
+import { FlagNotes, TipList } from '@/components/tip-list';
 import { Palette, Spacing } from '@/constants/theme';
 import { setFeedback, useFeedback } from '@/data/feedback-store';
+import { tipsForRecommendation } from '@/data/tips';
 import type { Recommendation } from '@/data/types';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -19,14 +21,19 @@ import { useTheme } from '@/hooks/use-theme';
 export function RecommendationCard({
   recommendation,
   label = 'Today’s focus',
+  selectorReason,
 }: {
   recommendation: Recommendation;
   /** Small heading above the title. */
   label?: string;
+  /** Why the selector put this first, when a selector ordered today's suggestions. */
+  selectorReason?: string;
 }) {
   const theme = useTheme();
   const [expanded, setExpanded] = useState(false);
+  const [tipsOpen, setTipsOpen] = useState(false);
   const feedback = useFeedback()[recommendation.id];
+  const tips = tipsForRecommendation(recommendation.id, recommendation.tipAspect);
 
   return (
     <Card tone="greenSoft">
@@ -49,26 +56,28 @@ export function RecommendationCard({
         {recommendation.action}
       </ThemedText>
 
-      <Pressable
+      <FlagNotes flags={tips.flags} />
+
+      {tips.groups.length > 0 && (
+        <>
+          <Toggle
+            open={tipsOpen}
+            onPress={() => setTipsOpen((value) => !value)}
+            label="Ways to try it"
+          />
+          {tipsOpen && (
+            <View style={[styles.details, { backgroundColor: theme.backgroundElement }]}>
+              <TipList set={tips} currentStep={recommendation.tipStep} />
+            </View>
+          )}
+        </>
+      )}
+
+      <Toggle
+        open={expanded}
         onPress={() => setExpanded((value) => !value)}
-        style={({ pressed }) => [
-          styles.toggle,
-          { backgroundColor: theme.backgroundElement },
-          pressed && styles.pressed,
-        ]}>
-        <ThemedText type="smallBold">
-          {expanded ? 'Hide details' : 'Why am I seeing this?'}
-        </ThemedText>
-        <SymbolView
-          name={{
-            ios: expanded ? 'chevron.up' : 'chevron.down',
-            android: expanded ? 'expand_less' : 'expand_more',
-            web: expanded ? 'expand_less' : 'expand_more',
-          }}
-          size={16}
-          tintColor={theme.text}
-        />
-      </Pressable>
+        label="Why am I seeing this?"
+      />
 
       {expanded && (
         <View style={[styles.details, { backgroundColor: theme.backgroundElement }]}>
@@ -83,6 +92,15 @@ export function RecommendationCard({
               ))}
             </View>
           </View>
+
+          {selectorReason && (
+            <View style={styles.section}>
+              <ThemedText type="smallBold">Why this comes first today</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">
+                {selectorReason}
+              </ThemedText>
+            </View>
+          )}
 
           {recommendation.evidence.length > 0 && (
             <View style={styles.section}>
@@ -160,6 +178,32 @@ export function RecommendationCard({
         </View>
       </View>
     </Card>
+  );
+}
+
+function Toggle({ open, onPress, label }: { open: boolean; onPress: () => void; label: string }) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
+      style={({ pressed }) => [
+        styles.toggle,
+        { backgroundColor: theme.backgroundElement },
+        pressed && styles.pressed,
+      ]}>
+      <ThemedText type="smallBold">{label}</ThemedText>
+      <SymbolView
+        name={{
+          ios: open ? 'chevron.up' : 'chevron.down',
+          android: open ? 'expand_less' : 'expand_more',
+          web: open ? 'expand_less' : 'expand_more',
+        }}
+        size={16}
+        tintColor={theme.text}
+      />
+    </Pressable>
   );
 }
 

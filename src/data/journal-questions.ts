@@ -4,7 +4,8 @@
  *
  * This file is content, not UI: questions can be reworded, reordered, or added here
  * (e.g. by the clinical lead) and the check-in flow renders them automatically.
- * `nsf` records which diary item each question maps to.
+ * `nsf` records which diary item each question maps to; `ADDED` marks questions added for the
+ * clinical tips list (knowledge-graph/tips.csv) that have no NSF diary item.
  *
  * Nothing is pre-filled from the watch: self-reports are collected independently so they
  * can later be aligned against sensor data without the user anchoring on the watch's numbers.
@@ -57,6 +58,9 @@ export type Question = BaseQuestion &
   );
 
 export type Answer = string | string[] | Date | Record<string, number>;
+
+/** `nsf` value for questions added for the tips list rather than taken from the NSF diary. */
+const ADDED = 'Added for the tips list (not in the NSF diary)';
 
 const TIMES_OF_DAY: ChoiceOption[] = [
   { value: 'morning', label: 'Morning' },
@@ -124,6 +128,18 @@ export const CHECK_INS: Record<CheckInKind, { title: string; questions: Question
         ],
       },
       {
+        id: 'clockChecking',
+        nsf: ADDED,
+        kind: 'single',
+        title: 'When you were awake in the night, did you check the time?',
+        options: [
+          { value: 'no', label: 'No', tone: 'great' },
+          { value: 'clock', label: 'I looked at the clock', tone: 'okay' },
+          { value: 'phone', label: 'I picked up my phone', tone: 'poor' },
+          { value: 'notAwake', label: 'I didn’t wake up' },
+        ],
+      },
+      {
         id: 'totalSleep',
         nsf: 'Last night I slept a total of',
         kind: 'counter',
@@ -157,7 +173,24 @@ export const CHECK_INS: Record<CheckInKind, { title: string; questions: Question
           { value: 'bathroom', label: 'Bathroom trips' },
           { value: 'stress', label: 'Stress or worry' },
           { value: 'allergies', label: 'Allergies' },
+          { value: 'bed', label: 'Uncomfortable bed or pillow' },
+          { value: 'devices', label: 'Phone, TV or other devices' },
+          { value: 'shiftWork', label: 'Night shift or caring for someone' },
           { value: 'nothing', label: 'Nothing' },
+        ],
+      },
+      {
+        id: 'nightSymptoms',
+        nsf: ADDED,
+        kind: 'multi',
+        title: 'Did any of these happen last night?',
+        subtitle: 'Pick all that apply.',
+        exclusive: 'none',
+        options: [
+          { value: 'snoring', label: 'Woke up from my own snoring' },
+          { value: 'gasping', label: 'Woke up choking or gasping for air' },
+          { value: 'nocturia', label: 'Got up to urinate more than once' },
+          { value: 'none', label: 'None of these' },
         ],
       },
       {
@@ -268,6 +301,40 @@ export const CHECK_INS: Record<CheckInKind, { title: string; questions: Question
         ],
       },
       {
+        id: 'stress',
+        nsf: ADDED,
+        kind: 'single',
+        title: 'How stressed did you feel today?',
+        options: [
+          { value: 'notAtAll', label: 'Not at all', tone: 'great' },
+          { value: 'aLittle', label: 'A little', tone: 'good' },
+          { value: 'quite', label: 'Quite stressed', tone: 'okay' },
+          { value: 'very', label: 'Very stressed', tone: 'poor' },
+        ],
+      },
+      {
+        id: 'mealTimes',
+        nsf: ADDED,
+        kind: 'single',
+        title: 'Did you eat at your usual times today?',
+        options: [
+          { value: 'usual', label: 'Yes, my usual times', tone: 'great' },
+          { value: 'irregular', label: 'No, irregular or skipped meals', tone: 'okay' },
+        ],
+      },
+      {
+        id: 'nicotine',
+        nsf: ADDED,
+        kind: 'single',
+        title: 'Did you smoke, vape or use nicotine today?',
+        subtitle: 'Including patches, gum and pouches.',
+        options: [
+          { value: 'no', label: 'No' },
+          { value: 'day', label: 'Yes, earlier in the day' },
+          { value: 'evening', label: 'Yes, in the evening' },
+        ],
+      },
+      {
         id: 'beforeBed',
         nsf: 'Approximately 2–3 hours before going to bed, I consumed',
         kind: 'multi',
@@ -277,6 +344,7 @@ export const CHECK_INS: Record<CheckInKind, { title: string; questions: Question
           { value: 'alcohol', label: 'Alcohol' },
           { value: 'heavyMeal', label: 'A heavy meal' },
           { value: 'caffeine', label: 'Caffeine' },
+          { value: 'exercise', label: 'Hard exercise' },
           { value: 'none', label: 'None of these' },
         ],
       },

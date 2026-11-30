@@ -59,13 +59,20 @@ src/
     demo.ts, demo/         Demo user (generated JSON) and which dataset each field came from
     history.ts             The nights the app works with: demo nights + today's check-in
     recommend.ts           Rules that pick today's focus (first version of the rule engine)
+    selector.ts            Packs the fired rules + evidence for the selector, checks its answer
+    tips.ts, tips.json     Clinical tips library (generated from knowledge-graph/tips.csv)
+    kg.json                Knowledge-graph nodes / edges / recommendation targets (generated)
+    safety.ts              Safety checks that run before coaching
     journal-questions.ts   Check-in questions (content — edit here to change the journal)
     alignment.ts           Self-report vs. watch comparison and tolerances
     insights.ts            Trends, agreement and habit patterns
     interpretation.ts      "What this means" text for vitals
-  hooks/               Theme hooks
+  hooks/               Theme hooks; use-recommendation-plan (rules + selector)
 pipeline/
   build_demo_user.py   Builds src/data/demo/demo-user.json from the public datasets
+server/                AI recommendation selector service (see server/README.md)
+scripts/
+  build-knowledge.mjs  Builds src/data/tips.json and kg.json from knowledge-graph/ (npm run knowledge)
 knowledge-graph/       Clinical knowledge map as tables (nodes, edges, recommendations)
 ```
 
@@ -97,3 +104,5 @@ Text marked **Pending clinical review** in the app is placeholder wording:
 - `src/data/interpretation.ts` — vitals background, caveats and when to see a clinician
 - `src/data/recommend.ts` — recommendation rules, thresholds and their evidence
 - `knowledge-graph/` — suggested relations and triggers in the knowledge map tables
+- `knowledge-graph/tips.csv` — the tips shown with each recommendation and on Learn pages.
+  After editing any knowledge-graph table, run `npm run knowledge` to update the app.

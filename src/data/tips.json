@@ -1,0 +1,1159 @@
+[
+  {
+    "id": "circ_1",
+    "topic": "Circadian rhythms / sleep-wake cycles",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "consistent bedtime/wake-up times",
+    "nodeId": "circadian_rhythm",
+    "recommendationIds": [
+      "r01"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "circ_2",
+    "topic": "Circadian rhythms / sleep-wake cycles",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "early morning sunlight or bright light to set morning",
+    "nodeId": "circadian_rhythm",
+    "recommendationIds": [
+      "r10"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "circ_3",
+    "topic": "Circadian rhythms / sleep-wake cycles",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "darkness while sleeping (/dim light for hour before bed)",
+    "nodeId": "circadian_rhythm",
+    "recommendationIds": [
+      "r07",
+      "r10"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "circ_4",
+    "topic": "Circadian rhythms / sleep-wake cycles",
+    "aspect": "general",
+    "step": 4,
+    "listType": "options",
+    "kind": "tip",
+    "text": "regular meal times & healthy balanced diet",
+    "nodeId": "circadian_rhythm",
+    "recommendationIds": [
+      "r13"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "circ_adv_1",
+    "topic": "Circadian rhythms / sleep-wake cycles",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "advanced",
+    "text": "chronotypes and shift work",
+    "nodeId": "individual_factors",
+    "recommendationIds": [],
+    "confirmed": false
+  },
+  {
+    "id": "drive_1",
+    "topic": "Sleep drive / sleep pressure",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "regular exercise and activity throughout day",
+    "nodeId": "sleep_drive",
+    "recommendationIds": [
+      "r12"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "drive_2",
+    "topic": "Sleep drive / sleep pressure",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "limit caffeine and naps",
+    "nodeId": "sleep_drive",
+    "recommendationIds": [
+      "r09",
+      "r05"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "drive_3",
+    "topic": "Sleep drive / sleep pressure",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "consistent bedtime routine",
+    "nodeId": "sleep_drive",
+    "recommendationIds": [
+      "r02"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "caf_dose_1",
+    "topic": "Caffeine",
+    "aspect": "dose",
+    "step": 1,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink)",
+    "nodeId": "caffeine",
+    "recommendationIds": [
+      "r17"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "caf_dose_2",
+    "topic": "Caffeine",
+    "aspect": "dose",
+    "step": 2,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try no more than 1 regular cup of coffee (or 100mg)",
+    "nodeId": "caffeine",
+    "recommendationIds": [
+      "r17"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "caf_dose_3",
+    "topic": "Caffeine",
+    "aspect": "dose",
+    "step": 3,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)",
+    "nodeId": "caffeine",
+    "recommendationIds": [
+      "r17"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "caf_dose_4",
+    "topic": "Caffeine",
+    "aspect": "dose",
+    "step": 4,
+    "listType": "options",
+    "kind": "tip",
+    "text": "consider low-caffeine pre-workout (or not using pre-workout if later in the day)",
+    "nodeId": "caffeine",
+    "recommendationIds": [
+      "r17"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "caf_dose_5",
+    "topic": "Caffeine",
+    "aspect": "dose",
+    "step": 5,
+    "listType": "options",
+    "kind": "tip",
+    "text": "track all sources of caffeine to keep under recommended limits",
+    "nodeId": "caffeine",
+    "recommendationIds": [
+      "r17"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "caf_time_1",
+    "topic": "Caffeine",
+    "aspect": "timing",
+    "step": 1,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "stop at least 6-8 hours prior to intended bedtime",
+    "nodeId": "caffeine",
+    "recommendationIds": [
+      "r09"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "caf_time_2",
+    "topic": "Caffeine",
+    "aspect": "timing",
+    "step": 2,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try no caffeine after lunchtime",
+    "nodeId": "caffeine",
+    "recommendationIds": [
+      "r09"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "caf_time_3",
+    "topic": "Caffeine",
+    "aspect": "timing",
+    "step": 3,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try no later than 10am",
+    "nodeId": "caffeine",
+    "recommendationIds": [
+      "r09"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nap_dose_1",
+    "topic": "Naps",
+    "aspect": "dose",
+    "step": 1,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "less than or equal to 20 minutes.",
+    "nodeId": "naps",
+    "recommendationIds": [
+      "r05"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nap_dose_2",
+    "topic": "Naps",
+    "aspect": "dose",
+    "step": 2,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "10-15 minutes",
+    "nodeId": "naps",
+    "recommendationIds": [
+      "r05"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nap_dose_3",
+    "topic": "Naps",
+    "aspect": "dose",
+    "step": 3,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try 30 minutes",
+    "nodeId": "naps",
+    "recommendationIds": [
+      "r05"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nap_dose_4",
+    "topic": "Naps",
+    "aspect": "dose",
+    "step": 4,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "no naps",
+    "nodeId": "naps",
+    "recommendationIds": [
+      "r05"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nap_time_1",
+    "topic": "Naps",
+    "aspect": "timing",
+    "step": 1,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try no later than 3pm",
+    "nodeId": "naps",
+    "recommendationIds": [
+      "r05"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nap_time_2",
+    "topic": "Naps",
+    "aspect": "timing",
+    "step": 2,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try no later than 12pm",
+    "nodeId": "naps",
+    "recommendationIds": [
+      "r05"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nap_time_3",
+    "topic": "Naps",
+    "aspect": "timing",
+    "step": 3,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try no naps",
+    "nodeId": "naps",
+    "recommendationIds": [
+      "r05"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nap_flag_1",
+    "topic": "Naps",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "flag",
+    "text": "If your doctor recommends longer naps, or you believe you need them - please consult with your doctor and follow their guidance.",
+    "nodeId": "naps",
+    "recommendationIds": [
+      "r05"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nap_adv_1",
+    "topic": "Naps",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "advanced",
+    "text": "sleep inertia",
+    "nodeId": "naps",
+    "recommendationIds": [],
+    "confirmed": false
+  },
+  {
+    "id": "nap_adv_2",
+    "topic": "Naps",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "advanced",
+    "text": "strategic napping, \"caffeine naps\"",
+    "nodeId": "naps",
+    "recommendationIds": [],
+    "confirmed": false
+  },
+  {
+    "id": "ex_dose_1",
+    "topic": "Exercise",
+    "aspect": "dose",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "get regular moderate exercise (3-6 days / week)",
+    "nodeId": "exercise",
+    "recommendationIds": [
+      "r12"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "ex_dose_2",
+    "topic": "Exercise",
+    "aspect": "dose",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "stop strenuous exercise at least 3 hours prior to bedtime.",
+    "nodeId": "exercise",
+    "recommendationIds": [
+      "r12"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "ex_dose_3",
+    "topic": "Exercise",
+    "aspect": "dose",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "stop Light to moderate exercise at least 1 hour prior to bedtime",
+    "nodeId": "exercise",
+    "recommendationIds": [
+      "r12"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "ex_time_1",
+    "topic": "Exercise",
+    "aspect": "timing",
+    "step": 1,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "stop all exercise at least 2-3 hours prior to bedtime",
+    "nodeId": "exercise",
+    "recommendationIds": [
+      "r12"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "ex_time_2",
+    "topic": "Exercise",
+    "aspect": "timing",
+    "step": 2,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try exercising no later than lunchtime",
+    "nodeId": "exercise",
+    "recommendationIds": [
+      "r12"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "ex_time_3",
+    "topic": "Exercise",
+    "aspect": "timing",
+    "step": 3,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try exercising in the morning only",
+    "nodeId": "exercise",
+    "recommendationIds": [
+      "r12"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "ex_flag_1",
+    "topic": "Exercise",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "flag",
+    "text": "consult with your doctor before beginning new exercise routines. Additional questions about proper exercise deferred to your primary care doctor.",
+    "nodeId": "exercise",
+    "recommendationIds": [
+      "r12"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "ex_adv_1",
+    "topic": "Exercise",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "advanced",
+    "text": "chronotypes and scheduling",
+    "nodeId": "individual_factors",
+    "recommendationIds": [],
+    "confirmed": false
+  },
+  {
+    "id": "meal_1",
+    "topic": "Metabolism",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "limit heavy meals at least 2 to 3 hours prior to bedtime",
+    "nodeId": "meals_diet",
+    "recommendationIds": [
+      "r13"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "meal_2",
+    "topic": "Metabolism",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "eat a healthy balanced diet",
+    "nodeId": "meals_diet",
+    "recommendationIds": [
+      "r13"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "meal_3",
+    "topic": "Metabolism",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "eat regular meals at consistent times each day",
+    "nodeId": "meals_diet",
+    "recommendationIds": [
+      "r13"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "meal_4",
+    "topic": "Metabolism",
+    "aspect": "general",
+    "step": 4,
+    "listType": "options",
+    "kind": "tip",
+    "text": "pay attention to how you feel upon waking and energy levels throughout the day",
+    "nodeId": "meals_diet",
+    "recommendationIds": [
+      "r13"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "meal_flag_1",
+    "topic": "Metabolism",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "flag",
+    "text": "if you experience persistent nighttime symptoms you should have them evaluated by your doctor rather than just managing by timing alone.",
+    "nodeId": "meals_diet",
+    "recommendationIds": [
+      "r13"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "alc_1",
+    "topic": "Alcohol",
+    "aspect": "general",
+    "step": 1,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "limit drinking to at least 1 hour prior to bedtime (no more than 1-2 drinks/day)",
+    "nodeId": "alcohol",
+    "recommendationIds": [
+      "r06"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "alc_2",
+    "topic": "Alcohol",
+    "aspect": "general",
+    "step": 2,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "limit to no more than 1 drink/day, and no later than 3 hours prior to bedtime",
+    "nodeId": "alcohol",
+    "recommendationIds": [
+      "r06"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "alc_3",
+    "topic": "Alcohol",
+    "aspect": "general",
+    "step": 3,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try no drinking at all",
+    "nodeId": "alcohol",
+    "recommendationIds": [
+      "r06"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nic_1",
+    "topic": "Nicotine / smoking / vaping",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "Reduce nicotine use",
+    "nodeId": "nicotine_substances",
+    "recommendationIds": [
+      "r14"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nic_2",
+    "topic": "Nicotine / smoking / vaping",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "Consult with your doctor/pharmacist for medications to help quit nicotine use",
+    "nodeId": "nicotine_substances",
+    "recommendationIds": [
+      "r14"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nic_3",
+    "topic": "Nicotine / smoking / vaping",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "Do not smoke/vape in your bedroom",
+    "nodeId": "nicotine_substances",
+    "recommendationIds": [
+      "r14"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "nic_flag_1",
+    "topic": "Nicotine / smoking / vaping",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "flag",
+    "text": "speak with your doctor if using/dependent on other non-prescribed mood/behavior altering substances",
+    "nodeId": "nicotine_substances",
+    "recommendationIds": [
+      "r14"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "stress_1",
+    "topic": "Stress management",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "try a calming bedtime routine - including meditation or breathing exercises",
+    "nodeId": "stress_mood",
+    "recommendationIds": [
+      "r15"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "stress_2",
+    "topic": "Stress management",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "try a daily \"gratitude\" journaling practice including 3-5 small and specific things you appreciated each day",
+    "nodeId": "stress_mood",
+    "recommendationIds": [
+      "r15"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "stress_3",
+    "topic": "Stress management",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "try reaching out to loved ones and/or connecting with others through enjoyable hobbies",
+    "nodeId": "stress_mood",
+    "recommendationIds": [
+      "r15"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "stress_4",
+    "topic": "Stress management",
+    "aspect": "general",
+    "step": 4,
+    "listType": "options",
+    "kind": "tip",
+    "text": "read about more tips for managing stress at https://www.cdc.gov/mental-health/living-with/index.html",
+    "nodeId": "stress_mood",
+    "recommendationIds": [
+      "r15"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "stress_5",
+    "topic": "Stress management",
+    "aspect": "general",
+    "step": 5,
+    "listType": "options",
+    "kind": "tip",
+    "text": "If you are experiencing significant distress or have not been able to effectively manage your stress or mental health issues on your own, reach out to your doctor or community counseling center for assistance.",
+    "nodeId": "stress_mood",
+    "recommendationIds": [
+      "r15"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "stress_flag_1",
+    "topic": "Stress management",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "flag",
+    "text": "speak with your doctor if you are experiencing ongoing mental health symptoms or call 988 or 911 if you are experiencing suicidal thoughts and need immediate assistance.",
+    "nodeId": "stress_mood",
+    "recommendationIds": [
+      "r15"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "routine_1",
+    "topic": "Bedtime routine",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "limit exposure to light and electronics during the hour before bed",
+    "nodeId": "routine_consistency",
+    "recommendationIds": [
+      "r02",
+      "r10"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "routine_2",
+    "topic": "Bedtime routine",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "create a \"bedtime\" routine of quiet/peaceful activities which can include drinking a cup of tea, taking a warm shower/bath, coloring/drawing, setting out clothes for the next day, brushing your teeth, washing your face etc",
+    "nodeId": "routine_consistency",
+    "recommendationIds": [
+      "r02"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "routine_3",
+    "topic": "Bedtime routine",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "creating a quiet/peaceful music playlist can help accompany and enhance your bedtime routine",
+    "nodeId": "routine_consistency",
+    "recommendationIds": [
+      "r02"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "cool_1",
+    "topic": "Cool environment",
+    "aspect": "general",
+    "step": 1,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try setting temperature to no higher than 72 F",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "cool_2",
+    "topic": "Cool environment",
+    "aspect": "general",
+    "step": 2,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try setting temp to no higher than 68",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "cool_3",
+    "topic": "Cool environment",
+    "aspect": "general",
+    "step": 3,
+    "listType": "stepped",
+    "kind": "tip",
+    "text": "try setting temp to no higher than 65",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "dark_1",
+    "topic": "Dark environment",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "ensure all lights are out in the bedroom/adjoining rooms (including night lights)",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "dark_2",
+    "topic": "Dark environment",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "use black-out curtains/cover windows if outside light enters the room",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "dark_3",
+    "topic": "Dark environment",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "remove or cover any electronic light sources (use blackout stickers for LEDs on appliances etc)",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "quiet_1",
+    "topic": "Quiet environment",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "do not keep the television or other noisy appliances on in the room",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "quiet_2",
+    "topic": "Quiet environment",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "try using earplugs",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "quiet_3",
+    "topic": "Quiet environment",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "try using a fan / air purifier on low-setting, or white/pink/calm nature noise machine on very quietly in the background if significant background noise is present without",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "quiet_4",
+    "topic": "Quiet environment",
+    "aspect": "general",
+    "step": 4,
+    "listType": "options",
+    "kind": "tip",
+    "text": "ensure phones/devices are silenced or in do-not-disturb mode or removed from the bedroom",
+    "nodeId": "environment",
+    "recommendationIds": [
+      "r07"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "calm_1",
+    "topic": "Distraction-free / calm environment",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "do not use laptops in bed or keep work material nearby; keeping the bedroom as a \"sleep sanctuary\" and removing other activities to another room (or at least a separate space as far from the bed as possible) is helpful",
+    "nodeId": "sleep_sanctuary",
+    "recommendationIds": [
+      "r11"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "calm_2",
+    "topic": "Distraction-free / calm environment",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "if possible and safe - have pets/children sleep in another room",
+    "nodeId": "sleep_sanctuary",
+    "recommendationIds": [
+      "r11"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "calm_3",
+    "topic": "Distraction-free / calm environment",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "move televisions, video-gaming consoles and any other non-sleep related activities out of the bedroom",
+    "nodeId": "sleep_sanctuary",
+    "recommendationIds": [
+      "r11"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "comfort_1",
+    "topic": "Comfortable environment",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "ensure you have a comfortable and supportive mattress and pillow (a memory-foam mattress topper or pillow can be a fairly inexpensive upgrade to try)",
+    "nodeId": "sleep_sanctuary",
+    "recommendationIds": [
+      "r11"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "comfort_2",
+    "topic": "Comfortable environment",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "use clean, high-quality material sheets and blankets",
+    "nodeId": "sleep_sanctuary",
+    "recommendationIds": [
+      "r11"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "comfort_3",
+    "topic": "Comfortable environment",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "remove laundry or any other sources of unpleasant/overstimulating odors",
+    "nodeId": "sleep_sanctuary",
+    "recommendationIds": [
+      "r11"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "clock_1",
+    "topic": "Clock-watching",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "get an alarm clock with only dim red or amber numbers instead of checking your phone",
+    "nodeId": "additional_habits",
+    "recommendationIds": [
+      "r16"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "clock_2",
+    "topic": "Clock-watching",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "try removing your phone from your bedroom while you sleep",
+    "nodeId": "additional_habits",
+    "recommendationIds": [
+      "r16"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "clock_3",
+    "topic": "Clock-watching",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "avoid constantly checking the clock; if you are getting frustrated with being unable to sleep - get out of bed and do a boring activity in low light until you feel tired again and trying returning to bed",
+    "nodeId": "additional_habits",
+    "recommendationIds": [
+      "r16"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "clock_adv_1",
+    "topic": "Clock-watching",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "advanced",
+    "text": "\"stimulus control\" for limiting time in bed not sleeping to only 20min",
+    "nodeId": "bed_association",
+    "recommendationIds": [
+      "r03"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "other_1",
+    "topic": "Other patterns & environmental factors",
+    "aspect": "general",
+    "step": 1,
+    "listType": "options",
+    "kind": "tip",
+    "text": "use the bed/bedroom for sleep and sex only (all other activities move to another room)",
+    "nodeId": "bed_association",
+    "recommendationIds": [
+      "r03"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "other_2",
+    "topic": "Other patterns & environmental factors",
+    "aspect": "general",
+    "step": 2,
+    "listType": "options",
+    "kind": "tip",
+    "text": "keep the same schedule on weeknights as well as weekends",
+    "nodeId": "routine_consistency",
+    "recommendationIds": [
+      "r01"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "other_3",
+    "topic": "Other patterns & environmental factors",
+    "aspect": "general",
+    "step": 3,
+    "listType": "options",
+    "kind": "tip",
+    "text": "follow a consistent sleep/wake schedule, including a 1 hour \"bedtime routine\" wind down at night",
+    "nodeId": "routine_consistency",
+    "recommendationIds": [
+      "r01",
+      "r02"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "other_4",
+    "topic": "Other patterns & environmental factors",
+    "aspect": "general",
+    "step": 4,
+    "listType": "options",
+    "kind": "tip",
+    "text": "if you wake up in the middle of night, do not turn on your phone to check the time or start texting/gaming/scrolling",
+    "nodeId": "additional_habits",
+    "recommendationIds": [
+      "r16"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "other_5",
+    "topic": "Other patterns & environmental factors",
+    "aspect": "general",
+    "step": 5,
+    "listType": "options",
+    "kind": "tip",
+    "text": "if you are having trouble falling asleep/back to sleep and are starting to get frustrated - get out of bed and do a boring activity in low light until you feel tired again and trying returning to bed",
+    "nodeId": "bed_association",
+    "recommendationIds": [
+      "r03"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "other_flag_1",
+    "topic": "Other patterns & environmental factors",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "flag",
+    "text": "waking repeatedly at night, struggling to fall back asleep, needing to urinate more than once during the night (nocturia), or waking up due to snoring or choking/gasping for air warrants further clinical evaluation",
+    "nodeId": "sleep",
+    "recommendationIds": [],
+    "confirmed": false
+  },
+  {
+    "id": "other_flag_2",
+    "topic": "Other patterns & environmental factors",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "flag",
+    "text": "nighttime shiftwork and other significant day/night shifts (for example due to caring for others on different schedules) has been shown to have detrimental impacts on sleep and health outcomes.",
+    "nodeId": "circadian_rhythm",
+    "recommendationIds": [
+      "r01",
+      "r04"
+    ],
+    "confirmed": false
+  },
+  {
+    "id": "other_adv_1",
+    "topic": "Other patterns & environmental factors",
+    "aspect": "general",
+    "step": null,
+    "listType": null,
+    "kind": "advanced",
+    "text": "if you are trying to wake up or go to bed earlier, it can be helpful to work on gradually shifting bedtime by 15 to 60 minutes on any single day",
+    "nodeId": "circadian_rhythm",
+    "recommendationIds": [
+      "r04"
+    ],
+    "confirmed": false
+  }
+]

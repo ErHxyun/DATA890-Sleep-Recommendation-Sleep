@@ -41,7 +41,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "build:web": "expo export -p web && node -e \"const fs=require('fs');fs.copyFileSync('dist/index.html','dist/404.html');fs.writeFileSync('dist/.nojekyll','')\"",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "knowledge": "node scripts/build-knowledge.mjs"
   },
   "private": true
 }

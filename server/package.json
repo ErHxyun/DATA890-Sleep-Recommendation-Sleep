@@ -1,0 +1,23 @@
+{
+  "name": "sleep-coach-selector",
+  "private": true,
+  "type": "module",
+  "description": "Recommendation selector service: ranks the app's rule-based candidates with Claude",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.ts",
+    "mock": "SELECTOR_MOCK=1 node --env-file-if-exists=.env index.ts",
+    "try": "node --env-file-if-exists=.env try.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "openai": "^7.65.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

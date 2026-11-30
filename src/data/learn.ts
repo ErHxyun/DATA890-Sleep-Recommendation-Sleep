@@ -1,6 +1,9 @@
 /**
  * Psychoeducation topics for the Learn tab, one per item in the clinical knowledge map
  * (knowledge-graph/nodes.csv). Wording is placeholder content pending clinical review.
+ *
+ * "Try this" comes from the clinical tips list (knowledge-graph/tips.csv) for the topic's
+ * `nodes`; `tips` here is only used for topics with nothing in that list.
  */
 
 import type { SymbolViewProps } from 'expo-symbols';
@@ -11,6 +14,8 @@ export type LearnTopic = {
   summary: string;
   icon: SymbolViewProps['name'];
   paragraphs: string[];
+  /** Knowledge-graph nodes whose tips, flags and advanced topics this page shows. */
+  nodes: string[];
   tips: string[];
   /** Rules in recommend.ts this topic explains; used to put it first when they fire. */
   rules: string[];
@@ -26,8 +31,9 @@ export const LEARN_TOPICS: LearnTopic[] = [
       'While you’re awake, your brain uses energy and a chemical called adenosine slowly builds up. The more of it there is, the sleepier you feel. Sleep clears it away again.',
       'This “sleep pressure” is one of two systems that decide when you sleep. Caffeine, long naps and lying in bed for many hours all weaken it.',
     ],
-    tips: ['Protect your sleep pressure: keep naps short and caffeine early.'],
-    rules: ['r05', 'r09'],
+    nodes: ['sleep_drive'],
+    tips: [],
+    rules: ['r05', 'r09', 'r12'],
   },
   {
     id: 'circadian_rhythm',
@@ -38,10 +44,8 @@ export const LEARN_TOPICS: LearnTopic[] = [
       'Your body runs on a roughly 24-hour clock that times sleepiness, alertness, body temperature and hormones like melatonin. It is the second system, alongside sleep drive, that decides when you sleep.',
       'The clock is set mostly by light and by regular timing. When bedtimes jump around, it’s like giving yourself mild jet lag: you may lie awake at night and feel groggy in the morning.',
     ],
-    tips: [
-      'Go to bed and get up at about the same time every day, weekends included.',
-      'If you need to change your schedule, move it by an hour or less at a time.',
-    ],
+    nodes: ['circadian_rhythm', 'individual_factors'],
+    tips: [],
     rules: ['r01', 'r04'],
   },
   {
@@ -52,10 +56,8 @@ export const LEARN_TOPICS: LearnTopic[] = [
     paragraphs: [
       'A short routine done in the same order each night becomes a signal that sleep is coming. It also gives your mind a buffer between the day’s work and lying down.',
     ],
-    tips: [
-      'Stop work about an hour before bed.',
-      'Pick two or three calm steps, such as a shower, reading and dim lights, and keep them the same.',
-    ],
+    nodes: ['routine_consistency'],
+    tips: [],
     rules: ['r01', 'r02'],
   },
   {
@@ -67,9 +69,8 @@ export const LEARN_TOPICS: LearnTopic[] = [
       'If you often lie awake, scroll or work in bed, your brain starts to link the bed with being awake. Using the bed only for sleep and sex helps rebuild the link with sleep.',
       'This idea, called stimulus control, is part of cognitive behavioral therapy for insomnia (CBT-I), the recommended first treatment for chronic insomnia.',
     ],
-    tips: [
-      'If you can’t fall asleep after about 20 minutes, get up and do something calm in dim light. Go back when you feel sleepy.',
-    ],
+    nodes: ['bed_association'],
+    tips: [],
     rules: ['r03'],
   },
   {
@@ -81,7 +82,8 @@ export const LEARN_TOPICS: LearnTopic[] = [
       'Alcohol is a depressant, so it can make you drowsy at first. As your body breaks it down, sleep tends to become lighter and more broken, especially in the second half of the night, and heart rate during sleep often rises.',
       'Effects differ between people and with how much and how late you drink. Your coach only suggests changes when your own nights show a pattern.',
     ],
-    tips: ['If you drink, finish at least 3 hours before bed and keep it moderate.'],
+    nodes: ['alcohol'],
+    tips: [],
     rules: ['r06'],
   },
   {
@@ -93,8 +95,9 @@ export const LEARN_TOPICS: LearnTopic[] = [
       'Caffeine looks enough like adenosine to block it, which is why it makes you feel less sleepy. It stays in the body for hours, so an afternoon drink can still be working at bedtime.',
       'Coffee, tea, energy drinks, some sodas and chocolate all count.',
     ],
-    tips: ['Try having your last caffeine before about 2 PM.'],
-    rules: ['r09'],
+    nodes: ['caffeine'],
+    tips: [],
+    rules: ['r09', 'r17'],
   },
   {
     id: 'naps',
@@ -104,7 +107,8 @@ export const LEARN_TOPICS: LearnTopic[] = [
     paragraphs: [
       'A short nap can refresh you. Long or late naps use up sleep pressure you need at night and can leave you groggy.',
     ],
-    tips: ['Keep naps to 20 minutes or less, and before mid-afternoon.'],
+    nodes: ['naps'],
+    tips: [],
     rules: ['r05'],
   },
   {
@@ -115,12 +119,9 @@ export const LEARN_TOPICS: LearnTopic[] = [
     paragraphs: [
       'Your body temperature drops as you fall asleep, so a slightly cool room helps. Darkness supports melatonin, and steady quiet means fewer brief awakenings.',
     ],
-    tips: [
-      'Blackout curtains or an eye mask for light.',
-      'Earplugs or a fan for steady background sound.',
-      'A cooler room and breathable bedding.',
-    ],
-    rules: ['r07'],
+    nodes: ['environment', 'sleep_sanctuary'],
+    tips: [],
+    rules: ['r07', 'r11'],
   },
   {
     id: 'sunlight_blue_light',
@@ -130,6 +131,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
     paragraphs: [
       'Daylight in the morning is the strongest signal for your body clock. Bright light in the evening, including from screens, can push back the time your body starts making melatonin.',
     ],
+    nodes: ['sunlight_blue_light'],
     tips: [
       'Get outside for a few minutes soon after waking.',
       'Dim lights and screens in the last hour before bed, or use night mode.',
@@ -144,8 +146,61 @@ export const LEARN_TOPICS: LearnTopic[] = [
     paragraphs: [
       'Regular physical activity is linked to falling asleep faster and more deep sleep. For most people, exercise at any time of day is better than none; some find very hard workouts close to bedtime keep them up.',
     ],
-    tips: ['Aim for activity most days, and notice how late workouts affect you.'],
-    rules: [],
+    nodes: ['exercise'],
+    tips: [],
+    rules: ['r12'],
+  },
+  {
+    id: 'meals_diet',
+    title: 'Meals and sleep',
+    summary: 'When and what you eat can shift your night.',
+    icon: { ios: 'fork.knife', android: 'restaurant', web: 'restaurant' },
+    paragraphs: [
+      'A large or heavy meal close to bedtime keeps your digestion busy when your body is trying to wind down, and lying down soon after can bring on heartburn.',
+      'Regular meal times are also one of the cues your body clock follows, alongside light and sleep timing.',
+    ],
+    nodes: ['meals_diet'],
+    tips: [],
+    rules: ['r13'],
+  },
+  {
+    id: 'stress_mood',
+    title: 'Stress and sleep',
+    summary: 'Why a busy mind keeps you awake.',
+    icon: { ios: 'brain.head.profile', android: 'psychology', web: 'psychology' },
+    paragraphs: [
+      'Stress keeps the body’s alert system switched on, which makes it harder to fall asleep and easier to wake. Poor sleep in turn makes stress harder to handle, so the two can feed each other.',
+      'Calming activities before bed, and connection with other people during the day, can help break that loop.',
+    ],
+    nodes: ['stress_mood'],
+    tips: [],
+    rules: ['r15'],
+  },
+  {
+    id: 'nicotine_substances',
+    title: 'Nicotine and other substances',
+    summary: 'Stimulants that can keep you up.',
+    icon: { ios: 'smoke', android: 'smoking_rooms', web: 'smoking_rooms' },
+    paragraphs: [
+      'Nicotine is a stimulant. It can make it harder to fall asleep, and as it wears off during the night sleep can become lighter and more broken.',
+      'Other substances that change mood or behavior can also disturb sleep.',
+    ],
+    nodes: ['nicotine_substances'],
+    tips: [],
+    rules: ['r14'],
+  },
+  {
+    id: 'additional_habits',
+    title: 'Clock-watching',
+    summary: 'Why checking the time keeps you awake.',
+    icon: { ios: 'alarm', android: 'alarm', web: 'alarm' },
+    paragraphs: [
+      'When you can’t sleep, checking the clock tends to add worry: you start counting the hours left, which makes it even harder to relax. A phone adds bright light and something to scroll.',
+      'Keeping the time out of sight helps your mind let go.',
+    ],
+    nodes: ['additional_habits'],
+    tips: [],
+    rules: ['r16'],
   },
   {
     id: 'sleep_stages',
@@ -156,6 +211,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
       'Through the night you cycle through light (core), deep and REM sleep about every 90 minutes. Deep sleep comes mostly early in the night; REM, linked to dreaming, grows toward morning.',
       'Waking briefly a few times a night is normal. Most of these wakings are too short to remember.',
     ],
+    nodes: ['sleep_stages'],
     tips: [],
     rules: [],
   },
@@ -168,6 +224,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
       'Watches estimate sleep stages from movement and heart rate. They’re good at total sleep and trends over weeks, and less exact about individual stages than a clinical sleep study (polysomnography).',
       'That’s why your coach compares the watch with how you felt: both views are useful, and neither is “right” on its own.',
     ],
+    nodes: [],
     tips: [],
     rules: [],
   },

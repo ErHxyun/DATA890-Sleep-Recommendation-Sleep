@@ -54,4 +54,8 @@ export type Recommendation = {
   clinicalReview: 'pending' | 'reviewed';
   /** Learn topic that explains the idea behind it. */
   learnTopic?: string;
+  /** Which tips to show first (dose or timing), when the rule knows which one triggered it. */
+  tipAspect?: 'dose' | 'timing';
+  /** Step of the tip ladder to start from (1 = mildest). Set by the selector; default 1. */
+  tipStep?: number;
 };
