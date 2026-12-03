@@ -1,0 +1,207 @@
+scenario,context,candidates,best_focus,top3,notes
+s01,"23 nights tracked. Last week: 362 min asleep, 71 min deep, bedtime spread 112 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: fellAsleep=afterSomeTime, wokeFeeling=refreshed, stress=very, mood=unpleasant, dozeOff=slight.","r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r04: Move your bedtime gradually. Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.
+r12: Move more during the day. You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.
+r07: Make your bedroom cooler, darker and quieter. You said noise and light disturbed your sleep last night.
+r10: Dim screens in the last hour. You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin. [user feedback: down]
+r15: Calm your mind before bed. You said you felt very stressed today. Stress keeps the body alert, which makes it harder to fall asleep.
+r14: Cut down on nicotine. You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",,,
+s02,"14 nights tracked. Last week: 375 min asleep, 71 min deep, bedtime spread 29 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: stress=very, mood=veryPleasant, dozeOff=high.","r01: Keep your steady bedtime going. Your bedtime has stayed within about 29 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.
+r04: Move your bedtime gradually. Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.
+r12: Move more during the day. You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.
+r15: Calm your mind before bed. You said you felt very stressed today. Stress keeps the body alert, which makes it harder to fall asleep.
+r13: Eat at regular times. You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",,,
+s03,"22 nights tracked. Last week: 360 min asleep, 74 min deep, bedtime spread 112 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: stress=notAtAll, mood=veryUnpleasant, dozeOff=high.","r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r12: Move more during the day. You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.
+r04: Move your bedtime gradually. Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock. [user feedback: up]
+r13: Eat at regular times. You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",,,
+s04,"14 nights tracked. Last week: 375 min asleep, 71 min deep, bedtime spread 29 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: fellAsleep=easily, wokeFeeling=refreshed, stress=aLittle, mood=pleasant, dozeOff=high.","r11: Make your bedroom a sleep sanctuary. You said an uncomfortable bed or pillow disturbed your sleep last night.
+r14: Cut down on nicotine. You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 29 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.
+r12: Move more during the day. You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night. [user feedback: down]
+r04: Move your bedtime gradually. Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock. [user feedback: up]
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it. [user feedback: up]",,,
+s05,"27 nights tracked. Last week: 396 min asleep, 80 min deep, bedtime spread 49 min.
+Goal ""Keep a steady bedtime"": 6/7 nights on target.
+Today: fellAsleep=easily, wokeFeeling=refreshed, stress=very, mood=unpleasant, dozeOff=high.","r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 9:17 PM to 11:50 PM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r04: Move your bedtime gradually. Your bedtime jumped by 2h 7m, from 9:17 PM to 11:24 PM. Big jumps work like jet lag for your body clock.
+r12: Finish workouts earlier. You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r15: Calm your mind before bed. You said you felt very stressed today. Stress keeps the body alert, which makes it harder to fall asleep.
+r02: Give yourself a wind-down hour. You plan to work or study in the hour before bed.
+r14: Cut down on nicotine. You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.
+r17: Cut back on caffeine. You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.
+r16: Stop checking the time at night. You looked at the clock when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.",,,
+s06,"15 nights tracked. Last week: 378 min asleep, 80 min deep, bedtime spread 29 min.
+Goal ""Keep a steady bedtime"": 4/7 nights on target.
+Today: fellAsleep=withDifficulty, wokeFeeling=somewhatRefreshed, stress=aLittle, mood=unpleasant, dozeOff=high.","r14: Cut down on nicotine. You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.
+r13: Finish heavy meals earlier. You had a heavy meal in the 2–3 hours before bed. Meal timing is one of the signals your body clock follows.
+r07: Make your bedroom cooler, darker and quieter. You said noise disturbed your sleep last night.
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 29 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.
+r03: If you can’t sleep, get up. You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.
+r04: Move your bedtime gradually. Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r16: Stop checking the time at night. You picked up your phone when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.
+r11: Make your bedroom a sleep sanctuary. You said phones, TV or other devices disturbed your sleep last night.",,,
+s07,"16 nights tracked. Last week: 379 min asleep, 83 min deep, bedtime spread 28 min.
+Goal ""Keep a steady bedtime"": 4/7 nights on target.
+Today: fellAsleep=easily, wokeFeeling=somewhatRefreshed, stress=notAtAll, mood=veryPleasant, dozeOff=slight.","r06: Give alcohol a buffer before bed. On the 6 nights after you logged alcohol: total sleep −13m versus the 10 nights without.
+r04: Move your bedtime gradually. Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.
+r14: Cut down on nicotine. You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",,,
+s08,"22 nights tracked. Last week: 360 min asleep, 74 min deep, bedtime spread 112 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: fellAsleep=withDifficulty, wokeFeeling=refreshed, stress=aLittle, mood=pleasant, dozeOff=slight.","r03: If you can’t sleep, get up. You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.
+r12: Finish workouts earlier. You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.
+r14: Cut down on nicotine. You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.
+r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r04: Move your bedtime gradually. Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.
+r05: Keep naps short. You napped for 50m today. Long naps use up the sleep pressure you need at night.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r17: Cut back on caffeine. You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",,,
+s09,"20 nights tracked. Last week: 339 min asleep, 76 min deep, bedtime spread 91 min.
+Goal ""Keep a steady bedtime"": 6/7 nights on target.
+Today: fellAsleep=easily, wokeFeeling=somewhatRefreshed, stress=quite, mood=veryUnpleasant, dozeOff=slight.","r12: Finish workouts earlier. You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.
+r04: Move your bedtime gradually. Your bedtime jumped by 3h 49m, from 12:13 AM to 4:02 AM. Big jumps work like jet lag for your body clock.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r07: Make your bedroom cooler, darker and quieter. You said temperature disturbed your sleep last night.
+r15: Calm your mind before bed. You said you felt quite stressed today. Stress keeps the body alert, which makes it harder to fall asleep.
+r06: Give alcohol a buffer before bed. On the 10 nights after you logged alcohol: total sleep −16m versus the 10 nights without.
+r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 11:31 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",,,
+s10,"17 nights tracked. Last week: 377 min asleep, 82 min deep, bedtime spread 28 min.
+Goal ""Keep a steady bedtime"": 4/7 nights on target.
+Today: fellAsleep=withDifficulty, wokeFeeling=refreshed, stress=aLittle, mood=pleasant, dozeOff=high.","r04: Move your bedtime gradually. Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock. [user feedback: down]
+r12: Move more during the day. You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.
+r11: Make your bedroom a sleep sanctuary. You said phones, TV or other devices disturbed your sleep last night. [user feedback: down]
+r03: If you can’t sleep, get up. You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r15: Calm your mind before bed. You said stress or worry disturbed your sleep last night. Stress keeps the body alert, which makes it harder to fall asleep.",,,
+s11,"20 nights tracked. Last week: 339 min asleep, 76 min deep, bedtime spread 91 min.
+Goal ""Keep a steady bedtime"": 6/7 nights on target.
+Today: fellAsleep=afterSomeTime, wokeFeeling=somewhatRefreshed, stress=very, mood=unpleasant, dozeOff=slight.","r04: Move your bedtime gradually. Your bedtime jumped by 3h 49m, from 12:13 AM to 4:02 AM. Big jumps work like jet lag for your body clock.
+r15: Calm your mind before bed. You said you felt very stressed today. Stress keeps the body alert, which makes it harder to fall asleep.
+r11: Make your bedroom a sleep sanctuary. You said phones, TV or other devices disturbed your sleep last night.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 11:31 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r06: Give alcohol a buffer before bed. On the 10 nights after you logged alcohol: total sleep −16m versus the 10 nights without.
+r12: Move more during the day. You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",,,
+s12,"24 nights tracked. Last week: 357 min asleep, 69 min deep, bedtime spread 112 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: fellAsleep=easily, wokeFeeling=refreshed.","r12: Move more during the day. You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.
+r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy. [user feedback: down]
+r04: Move your bedtime gradually. Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.
+r07: Make your bedroom cooler, darker and quieter. You said noise disturbed your sleep last night.
+r11: Make your bedroom a sleep sanctuary. You said an uncomfortable bed or pillow disturbed your sleep last night.",,,
+s13,"18 nights tracked. Last week: 372 min asleep, 83 min deep, bedtime spread 22 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: fellAsleep=withDifficulty, wokeFeeling=refreshed, stress=notAtAll, mood=unpleasant, dozeOff=high.","r12: Move more during the day. You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.
+r17: Cut back on caffeine. You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.
+r03: If you can’t sleep, get up. You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it. [user feedback: up]
+r13: Eat at regular times. You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows.
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 22 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM. [user feedback: down]",,,
+s14,"16 nights tracked. Last week: 379 min asleep, 83 min deep, bedtime spread 28 min.
+Goal ""Keep a steady bedtime"": 4/7 nights on target.
+Today: fellAsleep=afterSomeTime, wokeFeeling=somewhatRefreshed, stress=notAtAll, mood=veryUnpleasant, dozeOff=high.","r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r06: Give alcohol a buffer before bed. On the 6 nights after you logged alcohol: total sleep −13m versus the 10 nights without.
+r04: Move your bedtime gradually. Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.
+r02: Give yourself a wind-down hour. You plan to work or study in the hour before bed.
+r12: Finish workouts earlier. You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.
+r10: Dim screens in the last hour. You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.",,,
+s15,"16 nights tracked. Last week: 379 min asleep, 83 min deep, bedtime spread 28 min.
+Goal ""Keep a steady bedtime"": 4/7 nights on target.
+Today: fellAsleep=easily, wokeFeeling=refreshed, stress=aLittle, mood=unpleasant, dozeOff=moderate.","r12: Finish workouts earlier. You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep. [user feedback: up]
+r16: Stop checking the time at night. You picked up your phone when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.
+r10: Dim screens in the last hour. You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.
+r17: Cut back on caffeine. You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.
+r07: Make your bedroom cooler, darker and quieter. You said light disturbed your sleep last night.
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.
+r04: Move your bedtime gradually. Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.
+r14: Cut down on nicotine. You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.
+r06: Give alcohol a buffer before bed. On the 6 nights after you logged alcohol: total sleep −13m versus the 10 nights without.",,,
+s16,"20 nights tracked. Last week: 339 min asleep, 76 min deep, bedtime spread 91 min.
+Goal ""Keep a steady bedtime"": 6/7 nights on target.
+Today: fellAsleep=easily, wokeFeeling=refreshed, stress=aLittle, mood=veryPleasant, dozeOff=slight.","r12: Finish workouts earlier. You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.
+r06: Give alcohol a buffer before bed. On the 10 nights after you logged alcohol: total sleep −16m versus the 10 nights without.
+r13: Eat at regular times. You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows. [user feedback: down]
+r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 11:31 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r17: Cut back on caffeine. You had 5 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.
+r16: Stop checking the time at night. You picked up your phone when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep. [user feedback: up]
+r04: Move your bedtime gradually. Your bedtime jumped by 3h 49m, from 12:13 AM to 4:02 AM. Big jumps work like jet lag for your body clock.",,,
+s17,"27 nights tracked. Last week: 396 min asleep, 80 min deep, bedtime spread 49 min.
+Goal ""Keep a steady bedtime"": 6/7 nights on target.
+Today: fellAsleep=afterSomeTime, wokeFeeling=somewhatRefreshed, stress=notAtAll, mood=unpleasant, dozeOff=high.","r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r11: Make your bedroom a sleep sanctuary. You said phones, TV or other devices disturbed your sleep last night.
+r16: Stop checking the time at night. You looked at the clock when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.
+r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 9:17 PM to 11:50 PM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r12: Move more during the day. You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.
+r04: Move your bedtime gradually. Your bedtime jumped by 2h 7m, from 9:17 PM to 11:24 PM. Big jumps work like jet lag for your body clock.
+r14: Cut down on nicotine. You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",,,
+s18,"17 nights tracked. Last week: 377 min asleep, 82 min deep, bedtime spread 28 min.
+Goal ""Keep a steady bedtime"": 4/7 nights on target.
+Today: fellAsleep=withDifficulty, wokeFeeling=somewhatRefreshed, stress=aLittle, mood=veryPleasant, dozeOff=slight.","r01: Keep your steady bedtime going. Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.
+r03: If you can’t sleep, get up. You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.
+r10: Dim screens in the last hour. You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.
+r04: Move your bedtime gradually. Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r12: Move more during the day. You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.
+r14: Cut down on nicotine. You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",,,
+s19,"21 nights tracked. Last week: 362 min asleep, 73 min deep, bedtime spread 112 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: fellAsleep=afterSomeTime, wokeFeeling=fatigued, stress=aLittle, mood=unpleasant, dozeOff=slight.","r14: Cut down on nicotine. You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.
+r13: Finish heavy meals earlier. You had a heavy meal in the 2–3 hours before bed. Meal timing is one of the signals your body clock follows.
+r12: Move more during the day. You exercised on 1 of the last 6 days logged. Daytime activity builds sleep pressure for the night.
+r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r04: Move your bedtime gradually. Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.
+r17: Cut back on caffeine. You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",,,
+s20,"27 nights tracked. Last week: 396 min asleep, 80 min deep, bedtime spread 49 min.
+Goal ""Keep a steady bedtime"": 6/7 nights on target.
+Today: fellAsleep=easily, wokeFeeling=somewhatRefreshed, stress=quite, mood=veryUnpleasant, dozeOff=high.","r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 9:17 PM to 11:50 PM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r15: Calm your mind before bed. You said you felt quite stressed today. Stress keeps the body alert, which makes it harder to fall asleep.
+r12: Move more during the day. You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night. [user feedback: down]
+r10: Dim screens in the last hour. You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.
+r17: Cut back on caffeine. You had 5 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure. [user feedback: down]
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r04: Move your bedtime gradually. Your bedtime jumped by 2h 7m, from 9:17 PM to 11:24 PM. Big jumps work like jet lag for your body clock.",,,
+s21,"26 nights tracked. Last week: 371 min asleep, 72 min deep, bedtime spread 112 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: fellAsleep=afterSomeTime, wokeFeeling=refreshed.","r01: Keep the same bedtime every night. Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.
+r04: Move your bedtime gradually. Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.
+r12: Move more during the day. You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.
+r15: Calm your mind before bed. You said stress or worry disturbed your sleep last night. Stress keeps the body alert, which makes it harder to fall asleep. [user feedback: down]",,,
+s22,"14 nights tracked. Last week: 375 min asleep, 71 min deep, bedtime spread 29 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: stress=aLittle, mood=unpleasant, dozeOff=moderate.","r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.
+r04: Move your bedtime gradually. Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.
+r12: Move more during the day. You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.
+r10: Dim screens in the last hour. You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 29 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM. [user feedback: down]
+r05: Keep naps short. You napped for 55m today. Long naps use up the sleep pressure you need at night.
+r13: Eat at regular times. You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows.
+r17: Cut back on caffeine. You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",,,
+s23,"19 nights tracked. Last week: 357 min asleep, 79 min deep, bedtime spread 20 min.
+Goal ""Keep a steady bedtime"": 6/7 nights on target.
+Today: fellAsleep=afterSomeTime, wokeFeeling=refreshed.","r16: Stop checking the time at night. You looked at the clock when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.
+r11: Make your bedroom a sleep sanctuary. You said phones, TV or other devices disturbed your sleep last night.
+r12: Move more during the day. You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night. [user feedback: down]
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 20 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",,,
+s24,"18 nights tracked. Last week: 372 min asleep, 83 min deep, bedtime spread 22 min.
+Goal ""Keep a steady bedtime"": 5/7 nights on target.
+Today: fellAsleep=afterSomeTime, wokeFeeling=refreshed, stress=notAtAll, mood=unpleasant, dozeOff=high.","r17: Cut back on caffeine. You had 5 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.
+r09: Stop caffeine 6–8 hours before bed. You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it. [user feedback: up]
+r13: Finish heavy meals earlier. You had a heavy meal in the 2–3 hours before bed. Meal timing is one of the signals your body clock follows. [user feedback: up]
+r01: Keep your steady bedtime going. Your bedtime has stayed within about 22 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.
+r12: Move more during the day. You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",,,

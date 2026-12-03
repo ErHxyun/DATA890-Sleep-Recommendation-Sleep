@@ -12,6 +12,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { TourProvider } from '@/components/tour/tour-context';
 import { TourOverlay } from '@/components/tour/tour-overlay';
+import { loadGoals } from '@/data/goals';
+import { restoreDataSource } from '@/data/health-connection';
+import { loadCheckIns } from '@/data/journal-store';
+import { loadProfile } from '@/data/profile';
 import { restoreColorScheme, useColorScheme } from '@/hooks/use-color-scheme';
 
 SplashScreen.preventAutoHideAsync();
@@ -31,7 +35,12 @@ export default function RootLayout() {
   }, [ready]);
 
   useEffect(() => {
-    restoreColorScheme();
+    void restoreColorScheme();
+    void loadProfile();
+    void loadGoals();
+    void loadCheckIns();
+    // Back to Apple Health if the person connected it (and didn't switch to the demo since).
+    void restoreDataSource();
   }, []);
 
   if (!ready) return null;
@@ -45,6 +54,9 @@ export default function RootLayout() {
             <Stack.Screen name="check-in/[kind]" />
             <Stack.Screen name="topic/[id]" />
             <Stack.Screen name="guide" />
+            <Stack.Screen name="profile" />
+            <Stack.Screen name="goals" />
+            <Stack.Screen name="settings" />
           </Stack>
           <TourOverlay />
         </View>

@@ -4,18 +4,20 @@ import { StyleSheet, View } from 'react-native';
 import { Card } from '@/components/card';
 import { InsightNote } from '@/components/insight-note';
 import { BehaviorCard } from '@/components/insights/behavior-card';
+import { GoalsView } from '@/components/insights/goals-view';
 import { SleepAlignmentChart } from '@/components/insights/sleep-alignment-chart';
 import { Screen } from '@/components/screen';
 import { SegmentedControl } from '@/components/segmented-control';
 import { ThemedText } from '@/components/themed-text';
 import { FontFamily, Spacing } from '@/constants/theme';
-import { DEMO_NOTE } from '@/data/demo';
+import { useSource } from '@/data/source';
 import { buildHistory } from '@/data/history';
 import {
   alignmentSummary,
   alignmentTakeaway,
   behaviorPatterns,
   BEHAVIORS,
+  isClearPattern,
   MIN_EFFECT,
   patternStrength,
   type AlignmentMetric,
@@ -31,16 +33,24 @@ const RANGES = [
 ];
 
 export default function InsightsScreen() {
+  const source = useSource();
   const checkIns = useCheckIns();
   const [range, setRange] = useState(14);
-  const [view, setView] = useState<'watch' | 'habits'>('watch');
+  const [view, setView] = useState<'goals' | 'watch' | 'habits'>('goals');
 
-  const history = useMemo(() => buildHistory(checkIns.morning?.answers), [checkIns.morning]);
+  const history = useMemo(
+    () => buildHistory(checkIns.morning?.answers, source),
+    [checkIns.morning, source],
+  );
   const nights = history.slice(-range);
   const alignment = alignmentSummary(nights);
   const patterns = behaviorPatterns(nights);
-  const clear = patterns.filter((p) => patternStrength(p) >= MIN_EFFECT);
-  const unclear = patterns.filter((p) => patternStrength(p) < MIN_EFFECT);
+  // Clear patterns first, then differences that may be chance; the rest only by name.
+  const shown = [
+    ...patterns.filter(isClearPattern),
+    ...patterns.filter((p) => !isClearPattern(p) && patternStrength(p) >= MIN_EFFECT),
+  ];
+  const unclear = patterns.filter((p) => !shown.includes(p));
 
   const totalSleep = alignment.find((metric) => metric.id === 'totalSleep') as AlignmentMetric;
   const avgSleep = nights.reduce((sum, n) => sum + n.watch.asleepMinutes, 0) / nights.length;
@@ -62,12 +72,15 @@ export default function InsightsScreen() {
 
       <SegmentedControl
         options={[
-          { value: 'watch', label: 'You vs. watch' },
+          { value: 'goals', label: 'Goals' },
+          { value: 'watch', label: 'Feel vs. data' },
           { value: 'habits', label: 'Habits' },
         ]}
         value={view}
         onChange={setView}
       />
+
+      {view === 'goals' && <GoalsView history={history} days={range} />}
 
       {view === 'watch' && (
         <>
@@ -110,7 +123,7 @@ export default function InsightsScreen() {
             Habits from your evening check-ins, compared with what your watch measured that night.
             Strongest patterns first; tap a card for the numbers.
           </ThemedText>
-          {clear.map((pattern) => (
+          {shown.map((pattern) => (
             <BehaviorCard key={pattern.behavior} pattern={pattern} />
           ))}
           {unclear.length > 0 && (
@@ -126,7 +139,7 @@ export default function InsightsScreen() {
       )}
 
       <ThemedText type="small" themeColor="textSecondary" style={styles.disclaimer}>
-        Patterns in your own data, not proof of cause. {DEMO_NOTE}
+        Patterns in your own data, not proof of cause.{source.note ? ` ${source.note}` : ''}
       </ThemedText>
     </Screen>
   );
@@ -135,11 +148,30 @@ export default function InsightsScreen() {
 function StatTile({ label, value, note }: { label: string; value: string; note: string }) {
   return (
     <Card style={styles.tile}>
-      <ThemedText type="small" themeColor="textSecondary">
+      {/* Every line stays one line (values like "7h 25m" shrink rather than wrap). */}
+      <ThemedText
+        type="small"
+        themeColor="textSecondary"
+        style={styles.tileText}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}>
         {label}
       </ThemedText>
-      <ThemedText style={styles.tileValue}>{value}</ThemedText>
-      <ThemedText type="small" themeColor="textSecondary">
+      <ThemedText
+        style={[styles.tileValue, styles.tileText]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.7}>
+        {value}
+      </ThemedText>
+      <ThemedText
+        type="small"
+        themeColor="textSecondary"
+        style={styles.tileText}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}>
         {note}
       </ThemedText>
     </Card>
@@ -182,6 +214,7 @@ const styles = StyleSheet.create({
   },
   tile: {
     flex: 1,
+    alignItems: 'center',
     gap: Spacing.half,
     paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.three - Spacing.one,
@@ -191,6 +224,10 @@ const styles = StyleSheet.create({
     fontFamily: FontFamily.extrabold,
     fontSize: 19,
     lineHeight: 26,
+  },
+  tileText: {
+    textAlign: 'center',
+    alignSelf: 'stretch',
   },
   agreement: {
     gap: Spacing.one + Spacing.half,

@@ -8,11 +8,9 @@ import { ThemedText } from '@/components/themed-text';
 import { FlagNotes, TipList } from '@/components/tip-list';
 import { VideoPlaceholder } from '@/components/video-placeholder';
 import { Palette, Spacing } from '@/constants/theme';
-import { buildHistory } from '@/data/history';
-import { useCheckIns } from '@/data/journal-store';
 import { LEARN_TOPICS } from '@/data/learn';
-import { evaluateRules } from '@/data/recommend';
 import { tipsForNodes } from '@/data/tips';
+import { useRecommendationPlan } from '@/hooks/use-recommendation-plan';
 import { useTheme } from '@/hooks/use-theme';
 
 /** One Learn topic: video slot, short explanation, things to try, and how it applies to you. */
@@ -20,13 +18,11 @@ export default function TopicScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const topic = LEARN_TOPICS.find((t) => t.id === id) ?? LEARN_TOPICS[0];
   const theme = useTheme();
-  const checkIns = useCheckIns();
   const library = tipsForNodes(topic.nodes);
   const hasLibrary = library.groups.length > 0 || library.advanced.length > 0;
-  const related = evaluateRules(buildHistory(checkIns.morning?.answers), {
-    morning: checkIns.morning?.answers,
-    evening: checkIns.evening?.answers,
-  }).filter((e) => topic.rules.includes(e.id) && e.status === 'fired');
+  // The same rule results as Today and Coach.
+  const { evaluations } = useRecommendationPlan();
+  const related = evaluations.filter((e) => topic.rules.includes(e.id) && e.status === 'fired');
 
   return (
     <Subpage label="Learn" fallback="/learn">

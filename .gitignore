@@ -41,3 +41,12 @@ example
 # generated native folders
 /ios
 /android
+
+# public datasets (pipeline/download_datasets.sh)
+datasets/
+pipeline/.venv/
+
+# personal Apple Health exports (never commit)
+apple_health_export/
+export.zip
+导出.zip

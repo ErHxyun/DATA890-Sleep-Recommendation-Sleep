@@ -120,22 +120,13 @@ export function RecommendationCard({
             </View>
           )}
 
-          <View
-            style={[
-              styles.reviewPill,
-              {
-                backgroundColor:
-                  recommendation.clinicalReview === 'reviewed' ? theme.greenSoft : theme.orangeSoft,
-              },
-            ]}>
-            <ThemedText
-              type="smallBold"
-              themeColor={recommendation.clinicalReview === 'reviewed' ? 'positive' : 'warning'}>
-              {recommendation.clinicalReview === 'reviewed'
-                ? '✓ Reviewed by a clinician'
-                : '● Pending clinical review'}
-            </ThemedText>
-          </View>
+          {recommendation.clinicalReview === 'reviewed' && (
+            <View style={[styles.reviewPill, { backgroundColor: theme.greenSoft }]}>
+              <ThemedText type="smallBold" themeColor="positive">
+                ✓ Reviewed by a clinician
+              </ThemedText>
+            </View>
+          )}
 
           {recommendation.learnTopic && (
             <Pressable
@@ -167,11 +158,13 @@ export function RecommendationCard({
         <View style={styles.feedbackButtons}>
           <FeedbackButton
             active={feedback === 'up'}
+            label="Helpful"
             icon={{ ios: 'hand.thumbsup', android: 'thumb_up', web: 'thumb_up' }}
             onPress={() => setFeedback(recommendation.id, 'up')}
           />
           <FeedbackButton
             active={feedback === 'down'}
+            label="Not helpful"
             icon={{ ios: 'hand.thumbsdown', android: 'thumb_down', web: 'thumb_down' }}
             onPress={() => setFeedback(recommendation.id, 'down')}
           />
@@ -210,9 +203,11 @@ function Toggle({ open, onPress, label }: { open: boolean; onPress: () => void; 
 function FeedbackButton({
   active,
   icon,
+  label,
   onPress,
 }: {
   active: boolean;
+  label: string;
   icon: React.ComponentProps<typeof SymbolView>['name'];
   onPress: () => void;
 }) {
@@ -220,6 +215,9 @@ function FeedbackButton({
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: active }}
       style={({ pressed }) => [
         styles.feedbackButton,
         { backgroundColor: active ? theme.primary : theme.backgroundElement },
@@ -244,7 +242,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: Spacing.three,
-    height: 44,
+    minHeight: 44,
+    paddingVertical: Spacing.one,
     borderRadius: 22,
   },
   learnLink: {
@@ -292,9 +291,9 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   feedbackButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },

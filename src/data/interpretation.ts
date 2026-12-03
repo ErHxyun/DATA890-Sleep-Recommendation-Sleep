@@ -7,14 +7,15 @@
  *   placeholder wording until the clinical lead reviews it, so it ships marked as pending.
  */
 
-import { sameParticipant, type DemoField } from './demo';
+import { getSource } from './source';
+import type { DataField } from './types';
 import type { Behavior, NightRecord, WatchNight } from './history';
 import { usualRange } from './sleep-math';
 
 export type VitalId = 'hrv' | 'restingHr' | 'respiratory' | 'wristTemp';
 
 /** Where each vital's data comes from, for checking it against the journal's source. */
-const VITAL_FIELDS: Record<VitalId, DemoField> = {
+const VITAL_FIELDS: Record<VitalId, DataField> = {
   hrv: 'hrvMs',
   restingHr: 'restingHr',
   respiratory: 'respiratoryRate',
@@ -119,6 +120,7 @@ const HABIT_NAMES: Record<Behavior, string> = {
   alcohol: 'alcohol near bedtime',
   lateCaffeine: 'afternoon caffeine',
   exercise: 'exercise',
+  lateExercise: 'hard exercise close to bedtime',
   screens: 'screens before bed',
   nap: 'a nap',
 };
@@ -197,7 +199,12 @@ export function interpretVital({
   // backed by the user's own nights with and without that habit where possible.
   const lastEvening = trendNights[trendNights.length - 1].behaviors;
   const reasons: string[] = [];
-  if (!sameParticipant(VITAL_FIELDS[id], 'behaviors')) {
+  const source = getSource();
+  if (source.kind !== 'demo' && !source.comparable(VITAL_FIELDS[id], 'behaviors')) {
+    reasons.push(
+      'Your habits aren’t recorded alongside this measure yet. As you log evening check-ins, this section will show which habits line up with changes.',
+    );
+  } else if (!source.comparable(VITAL_FIELDS[id], 'behaviors')) {
     reasons.push(
       `In this demo, ${content.name === 'HRV' ? 'HRV' : content.name.toLowerCase()} comes from a different study participant than the sleep journal, so it isn’t linked to logged habits. With one person’s watch and journal, this section shows which habits line up with changes.`,
     );

@@ -44,6 +44,8 @@ type BaseQuestion = {
   title: string;
   subtitle?: string;
   optional?: boolean;
+  /** Only asked when this returns true (e.g. how many drinks, once there was caffeine). */
+  showIf?: (answers: Record<string, Answer>) => boolean;
 };
 
 export type Question = BaseQuestion &
@@ -129,6 +131,7 @@ export const CHECK_INS: Record<CheckInKind, { title: string; questions: Question
       },
       {
         id: 'clockChecking',
+        showIf: (a) => (a.nightWaking as Record<string, number> | undefined)?.times !== 0,
         nsf: ADDED,
         kind: 'single',
         title: 'When you were awake in the night, did you check the time?',
@@ -233,6 +236,8 @@ export const CHECK_INS: Record<CheckInKind, { title: string; questions: Question
       },
       {
         id: 'caffeineAmount',
+        showIf: (a) =>
+          Array.isArray(a.caffeineTiming) && a.caffeineTiming.some((t) => t !== 'none'),
         nsf: 'How many?',
         kind: 'counter',
         title: 'How many caffeinated drinks?',
@@ -338,7 +343,8 @@ export const CHECK_INS: Record<CheckInKind, { title: string; questions: Question
         id: 'beforeBed',
         nsf: 'Approximately 2–3 hours before going to bed, I consumed',
         kind: 'multi',
-        title: 'In the 2–3 hours before bed, did you have…',
+        // 3 hours: the same window as late exercise and r12 (habit-definitions.ts).
+        title: 'In the 3 hours before bed, did you have…',
         exclusive: 'none',
         options: [
           { value: 'alcohol', label: 'Alcohol' },
@@ -375,6 +381,28 @@ export const CHECK_INS: Record<CheckInKind, { title: string; questions: Question
     ],
   },
 };
+
+/** Groups for the one-page check-in form; every question appears in exactly one. */
+export const CHECK_IN_SECTIONS: Record<CheckInKind, { title: string; ids: string[] }[]> = {
+  morning: [
+    { title: 'Your night', ids: ['bedtime', 'outOfBed', 'totalSleep', 'fellAsleep'] },
+    {
+      title: 'During the night',
+      ids: ['nightWaking', 'clockChecking', 'disturbances', 'nightSymptoms'],
+    },
+    { title: 'This morning', ids: ['wokeFeeling', 'morningNotes'] },
+  ],
+  evening: [
+    { title: 'Caffeine and nicotine', ids: ['caffeineTiming', 'caffeineAmount', 'nicotine'] },
+    { title: 'Activity and rest', ids: ['exercise', 'nap', 'dozeOff'] },
+    { title: 'Your day', ids: ['mood', 'stress', 'mealTimes'] },
+    { title: 'Tonight', ids: ['beforeBed', 'routine', 'medications'] },
+  ],
+};
+
+/** Whether a question is asked, given the answers so far. */
+export const isShown = (question: Question, answers: Record<string, Answer>) =>
+  question.showIf ? question.showIf(answers) : true;
 
 export const TONE_META: Record<Tone, { icon: SymbolViewProps['name'] }> = {
   great: { icon: { ios: 'sun.max.fill', android: 'sunny', web: 'sunny' } },

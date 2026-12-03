@@ -37,7 +37,7 @@ export default function GuideScreen() {
 
   return (
     <Subpage label="Guide" fallback="/">
-      <ThemedText type="subtitle">How to use Sleep by Science</ThemedText>
+      <ThemedText type="subtitle">How to use SleepScience</ThemedText>
       <SegmentedControl options={SECTIONS} value={view} onChange={setView} />
 
       {view === 'start' && <QuickStart />}

@@ -109,3 +109,42 @@ appropriate rule in `trigger`, add `evidence`, and mark `confirmed`.
 
 Node `id`s and recommendation `id`s are used by the app (`src/data/learn.ts`,
 `src/data/recommend.ts`), so keep them stable. Edge ids e26 onward were added in v2.
+
+## Habit definitions (one source of truth)
+
+Every part of the system reads habits through `src/data/habit-definitions.ts`: the check-in
+questions, Apple Health workouts, the rules (r12 etc.), goals, Insights, and the validation
+pipeline (`pipeline/definitions.py` reads the same constants from that file).
+
+| Habit | Definition | Check-in | Watch |
+|---|---|---|---|
+| Exercised | 20+ minutes that day | "When did you exercise for 20+ minutes?" not "none" | a workout of 20+ min in the 20 h before bed |
+| Late exercise | hard exercise ending within **3 h** of bed | "In the 3 hours before bed…": *Hard exercise* | a non-light workout (not walking, yoga, …) of 20+ min ending in the 3 h before that night's bedtime |
+| Alcohol / late caffeine / screens / nap | as asked in the evening check-in | beforeBed, caffeineTiming, routine, nap | — |
+
+The 3 hours match r12's advice ("stop strenuous exercise at least 3 hours before bed"). Evening
+exercise in general is fine (Stutz et al., 2019); hard sessions close to bed delay and shorten
+sleep (Leota et al., 2025, 14,689 WHOOP users; no association once exercise ends 4+ h before
+sleep). If the check-in and the watch disagree, "exercised" follows the check-in and "late" is
+true when either says so; the morning summary shows both side by side.
+
+## Rule triggers follow this table
+
+The `trigger` column of `recommendations.csv` (suggested_trigger until a final one is filled in)
+is the contract for when each recommendation fires. `npm run knowledge` copies it into
+`src/data/kg.json`; `src/data/triggers.ts` holds the matching thresholds (with each trigger's text)
+and the rules in `src/data/recommend.ts` read them from there. `npm run check:kg` fails if a
+trigger here changes without the code changing with it.
+
+Words used in the triggers, defined once in `triggers.ts`:
+
+| Phrase | Meaning in the app |
+|---|---|
+| varies by more than N min | standard deviation over the nights above N (r01: bedtime **or** wake time, last 7 nights) |
+| on most nights | more than half of the last 7 days with an answer (needs 3+ answered) |
+| on several recent days | 3 or more of the last 7 days |
+| versus the previous night | last night compared with the night before (r04) |
+
+For review with the clinical lead: with r01 as written (bed **or** wake time over 60 min), 78–86%
+of real 7-night windows in LifeSnaps, PMData and the Samsung set trigger it, because wake times
+vary more than bedtimes (median spread 60–69 min). Bedtime alone at 60 min: 37–49%.

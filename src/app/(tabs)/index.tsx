@@ -1,10 +1,11 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { type SymbolViewProps } from 'expo-symbols';
 import { useEffect, useState, type ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AlignmentCard } from '@/components/alignment-card';
 import { Card } from '@/components/card';
+import { CrisisActions } from '@/components/crisis-actions';
 import { Hypnogram } from '@/components/hypnogram';
 import { InterpretationPanel } from '@/components/interpretation-panel';
 import { IconCircle } from '@/components/icon-circle';
@@ -18,11 +19,12 @@ import { ThemedText } from '@/components/themed-text';
 import { hasSeenTour, TourTarget, useTour } from '@/components/tour/tour-context';
 import { VitalTrend } from '@/components/vital-trend';
 import { FontFamily, Palette, Spacing } from '@/constants/theme';
-import { alignMorningCheckIn } from '@/data/alignment';
+import { alignMorningCheckIn, lastNightExercise } from '@/data/alignment';
 import { type WatchNight } from '@/data/history';
 import { interpretVital, type VitalId } from '@/data/interpretation';
-import { useCheckIns } from '@/data/journal-store';
-import { DEMO_NOTE, DEMO_PERSONA, HRV_METRIC, lastNight } from '@/data/demo';
+import { checkInForNow, useCheckInLog, useCheckIns } from '@/data/journal-store';
+import { useProfile, useProfileLoaded } from '@/data/profile';
+import { lastNightOf, useSource } from '@/data/source';
 import { evaluateSafety } from '@/data/safety';
 import {
   asleepMinutes,
@@ -33,7 +35,7 @@ import {
   stageMinutes,
   usualRange,
 } from '@/data/sleep-math';
-import type { SleepStage } from '@/data/types';
+import type { DataField, SleepStage } from '@/data/types';
 import { useStageColors } from '@/hooks/use-stage-colors';
 import { useRecommendationPlan } from '@/hooks/use-recommendation-plan';
 import { useTheme } from '@/hooks/use-theme';
@@ -63,6 +65,12 @@ const STAGES: {
   },
 ];
 
+/** Greeting by the time of day. */
+function greeting() {
+  const hour = new Date().getHours();
+  return hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+}
+
 export default function TodayScreen() {
   const theme = useTheme();
   const stageColors = useStageColors();
@@ -70,13 +78,28 @@ export default function TodayScreen() {
   const [expandedVital, setExpandedVital] = useState<VitalId | null>(null);
   const [showTimeline, setShowTimeline] = useState(false);
   const { start: startTour } = useTour();
+  const profile = useProfile();
+  const profileLoaded = useProfileLoaded();
 
-  // First visit: walk through the app once. Replay from the guide any time.
+  // First visit after setting up a profile: walk through the app once (remembered on the
+  // device). Replay from the guide any time.
   useEffect(() => {
-    if (hasSeenTour()) return;
-    const timer = setTimeout(startTour, 900);
-    return () => clearTimeout(timer);
-  }, [startTour]);
+    if (!profile) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let cancelled = false;
+    hasSeenTour().then((seen) => {
+      if (!seen && !cancelled) timer = setTimeout(startTour, 900);
+    });
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [profile, startTour]);
+  const source = useSource();
+  const checkInLog = useCheckInLog();
+  const now = checkInForNow();
+  const lastNight = lastNightOf(source);
+  const lastEstimated = source.nights[source.nights.length - 1].estimated;
   const { history, answers, plan } = useRecommendationPlan();
   const safety = evaluateSafety(history, answers.morning);
   const trendNights = history.slice(-TREND_NIGHTS);
@@ -105,7 +128,7 @@ export default function TodayScreen() {
       pick: (w) => w.hrvMs,
       format: (v) => `${Math.round(v)} ms`,
       tile: {
-        label: `HRV (${HRV_METRIC})`,
+        label: 'HRV',
         value: `${Math.round(lastNight.hrvMs)}`,
         unit: 'ms',
         ...compare(
@@ -170,6 +193,22 @@ export default function TodayScreen() {
       },
     },
   ];
+  // A vital the device doesn't record, or last night didn't have, shows as missing, not estimated.
+  const VITAL_FIELD: Record<VitalId, DataField> = {
+    hrv: 'hrvMs',
+    restingHr: 'restingHr',
+    respiratory: 'respiratoryRate',
+    wristTemp: 'wristTempDeltaC',
+  };
+  const shownVitals = vitals.map((vital) => {
+    const field = VITAL_FIELD[vital.id];
+    if (source.hasField(field) && !lastEstimated.includes(field)) return vital;
+    const comparison = source.hasField(field)
+      ? 'Not recorded last night'
+      : `Not recorded by your ${source.deviceLabel}`;
+    return { ...vital, tile: { ...vital.tile, value: '—', comparison, flagged: false } };
+  });
+
   const asleep = asleepMinutes(lastNight);
   const totals = stageMinutes(lastNight);
   const efficiency = Math.round(sleepEfficiency(lastNight) * 100);
@@ -179,11 +218,20 @@ export default function TodayScreen() {
     day: 'numeric',
   });
 
+  // First launch: set up a profile before anything else.
+  if (profileLoaded && !profile) return <Redirect href="/profile" />;
+  // Greet the person by the name in their profile; before sign-up, the demo persona.
+  const greetingName = profile?.name ?? source.personaName;
+
   return (
-    <Screen title={`Good morning, ${DEMO_PERSONA.name}`} subtitle={dateLabel} helpTourId="help">
+    <Screen
+      title={greetingName ? `${greeting()}, ${greetingName}` : greeting()}
+      subtitle={dateLabel}
+      helpTourId="help">
       {safety.level !== 'clear' && (
         <Pressable
-          onPress={() => router.navigate('/coach')}
+          onPress={() => router.navigate({ pathname: '/coach', params: { view: 'safety' } })}
+          accessibilityRole="button"
           style={({ pressed }) => pressed && styles.pressed}>
           <Card tone="orangeSoft">
             <ThemedText type="heading">
@@ -196,12 +244,43 @@ export default function TodayScreen() {
                 ? 'If you are thinking about harming yourself, call or text 988 (US) or your local emergency number now. Sleep coaching is paused.'
                 : 'Something in your recent nights is outside what sleep coaching can address. Tap to see details.'}
             </ThemedText>
+            {safety.level === 'urgent' && <CrisisActions />}
           </Card>
         </Pressable>
       )}
       {/* Last night's watch data stays hidden until the user has given their own account of it. */}
+      {/* After 3 PM: the evening check-in, until it's done (same rule as the Journal tab). */}
+      {now === 'evening' && !checkIns.evening && (
+        <Pressable
+          onPress={() => router.push({ pathname: '/check-in/[kind]', params: { kind: 'evening' } })}
+          accessibilityRole="button"
+          style={({ pressed }) => pressed && styles.pressed}>
+          <Card style={styles.eveningPrompt}>
+            <IconCircle
+              icon={{ ios: 'moon.stars.fill', android: 'bedtime', web: 'bedtime' }}
+              background={Palette.lavender}
+              color="#FFFFFF"
+              size={48}
+            />
+            <View style={styles.flex}>
+              <ThemedText type="heading">How was your day?</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">
+                Log today&apos;s habits so tonight&apos;s sleep can be linked to them.
+              </ThemedText>
+            </View>
+            <IconCircle
+              icon={{ ios: 'arrow.right', android: 'arrow_forward', web: 'arrow_forward' }}
+              background={theme.primary}
+              color={theme.onPrimary}
+              size={40}
+            />
+          </Card>
+        </Pressable>
+      )}
       <TourTarget id="sleep">
-        {!checkIns.morning ? (
+        {/* Mornings: last night stays hidden until the person has given their own account of it.
+            Later in the day the numbers show either way. */}
+        {now === 'morning' && !checkIns.morning ? (
           <Card style={styles.hero}>
             <View style={styles.lockedIcon}>
               <IconCircle
@@ -299,7 +378,14 @@ export default function TodayScreen() {
       )}
 
       {checkIns.morning && (
-        <AlignmentCard rows={alignMorningCheckIn(checkIns.morning.answers, lastNight)} compact />
+        <AlignmentCard
+          rows={alignMorningCheckIn(
+            checkIns.morning.answers,
+            lastNight,
+            lastNightExercise(source, checkInLog),
+          )}
+          compact
+        />
       )}
 
       <ThemedText type="heading" style={styles.sectionLabel}>
@@ -307,7 +393,7 @@ export default function TodayScreen() {
       </ThemedText>
       <TourTarget id="vitals">
         <View style={styles.grid}>
-          {vitals.map((vital) => (
+          {shownVitals.map((vital) => (
             <MetricTile
               key={vital.id}
               {...vital.tile}
@@ -339,8 +425,11 @@ export default function TodayScreen() {
       </TourTarget>
 
       <ThemedText type="small" themeColor="textSecondary" style={styles.disclaimer}>
-        Behavioral sleep coaching, not a medical device; watch sleep stages are estimates.{' '}
-        {DEMO_NOTE}
+        Behavioral sleep coaching, not a medical device; watch sleep stages are estimates.
+        {source.note ? ` ${source.note}` : ''}
+        {source.kind === 'demo'
+          ? ' To see your own nights, connect Apple Health in Settings (the gear, top right).'
+          : ''}
       </ThemedText>
     </Screen>
   );
@@ -412,6 +501,14 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     rowGap: Spacing.three,
+  },
+  flex: {
+    flex: 1,
+  },
+  eveningPrompt: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
   },
   disclaimer: {
     textAlign: 'center',

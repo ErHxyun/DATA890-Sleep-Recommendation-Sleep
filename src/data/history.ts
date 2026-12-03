@@ -2,15 +2,24 @@
  * Four weeks of nights for Insights, trends and coaching. Each night pairs the watch's
  * measurement with the user's own morning report and the previous evening's habits.
  *
- * Earlier nights come from the demo user (see `demo.ts`). Last night uses today's real
- * morning check-in when there is one, so what the user just entered shows up here.
+ * Nights come from the current source (`source.ts`): the demo user or the person's Apple Health
+ * data. Last night uses today's real morning check-in when there is one, so what the user just
+ * entered shows up here.
  */
 
-import { demoNights, summarize, type DemoNight } from './demo';
+import {
+  behaviorsFromCheckIn,
+  combineBehaviors,
+  type Behavior,
+  type NightWorkout,
+} from './habit-definitions';
 import type { Answer } from './journal-questions';
+import { dayKey, getCheckInLog, type DayCheckIns } from './journal-store';
 import { asleepMinutes, stageMinutes } from './sleep-math';
+import { getSource, type NightsSource, type SourceNight } from './source';
+import type { NightSummary } from './types';
 
-export type Behavior = 'alcohol' | 'lateCaffeine' | 'exercise' | 'screens' | 'nap';
+export type { Behavior } from './habit-definitions';
 
 export type WatchNight = {
   bedtime: Date;
@@ -48,10 +57,11 @@ export type NightRecord = {
    * not asked about is left out rather than recorded as "no".
    */
   behaviors: Partial<Record<Behavior, boolean>> | null;
+  /** The watch's last workout before this night's bedtime, when the source has workouts. */
+  lastWorkout?: NightWorkout | null;
 };
 
-function watchOf(night: DemoNight): WatchNight {
-  const summary = summarize(night);
+function watchOf(summary: NightSummary): WatchNight {
   return {
     bedtime: summary.inBedStart,
     outOfBed: summary.inBedEnd,
@@ -66,20 +76,27 @@ function watchOf(night: DemoNight): WatchNight {
   };
 }
 
-function recordOf(night: DemoNight): NightRecord {
+/**
+ * One night. For the person's own data, the habits are the watch's combined with the evening
+ * check-in before the night (habit-definitions.ts); the demo person's habits are their own.
+ */
+function recordOf(night: SourceNight, log: Record<string, DayCheckIns> | null): NightRecord {
+  let behaviors = night.behaviors;
+  if (log) {
+    const evening = new Date(night.summary.wakeDate);
+    evening.setDate(evening.getDate() - 1);
+    const checkIn = behaviorsFromCheckIn(log[dayKey(evening)]?.evening?.answers);
+    if (Object.keys(checkIn).length > 0 || behaviors)
+      behaviors = combineBehaviors(checkIn, behaviors);
+  }
   return {
-    date: summarize(night).wakeDate,
-    watch: watchOf(night),
-    self: night.self
-      ? { totalSleepMinutes: night.self.totalSleepMin, sleepQuality: night.self.sleepQuality }
-      : null,
-    behaviors: night.behaviors,
+    date: night.summary.wakeDate,
+    watch: watchOf(night.summary),
+    self: night.self,
+    behaviors,
+    lastWorkout: night.lastWorkout,
   };
 }
-
-/** Earlier nights, oldest first. Last night is appended by `buildHistory`. */
-const PAST_NIGHTS: NightRecord[] = demoNights.slice(0, -1).map(recordOf);
-const LAST_NIGHT: NightRecord = recordOf(demoNights[demoNights.length - 1]);
 
 /** Turns a saved morning check-in into a self-report. */
 function selfFromAnswers(answers: Record<string, Answer> | undefined): SelfReport | null {
@@ -100,6 +117,13 @@ function selfFromAnswers(answers: Record<string, Answer> | undefined): SelfRepor
  * All nights, oldest first. Last night's self-report only exists once the user has done
  * this morning's check-in, matching the Today screen, which waits for it too.
  */
-export function buildHistory(morningAnswers?: Record<string, Answer>): NightRecord[] {
-  return [...PAST_NIGHTS, { ...LAST_NIGHT, self: selfFromAnswers(morningAnswers) }];
+export function buildHistory(
+  morningAnswers?: Record<string, Answer>,
+  source: NightsSource = getSource(),
+): NightRecord[] {
+  // Your check-ins describe your nights, not the demo person's.
+  const log = source.kind === 'healthkit' ? getCheckInLog() : null;
+  const records = source.nights.map((night) => recordOf(night, log));
+  const last = records[records.length - 1];
+  return [...records.slice(0, -1), { ...last, self: selfFromAnswers(morningAnswers) }];
 }

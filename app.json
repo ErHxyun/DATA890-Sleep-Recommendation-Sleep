@@ -1,14 +1,17 @@
 {
   "expo": {
-    "name": "Sleep by Science",
+    "name": "SleepScience",
     "slug": "sleep-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/app-icon.png",
     "scheme": "sleepapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/app-icon.png",
+      "bundleIdentifier": "edu.unc.data890.sleepbyscience",
+      "supportsTablet": false,
+      "appleTeamId": "45T99P4Z4H"
     },
     "android": {
       "adaptiveIcon": {
@@ -32,7 +35,16 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "SleepScience reads your sleep, heart rate variability, resting heart rate, breathing rate, wrist temperature and workouts to show your nights and tailor sleep suggestions. It never writes to Health.",
+          "NSHealthUpdateUsageDescription": false,
+          "background": false
+        }
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

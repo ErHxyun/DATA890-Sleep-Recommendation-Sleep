@@ -1,17 +1,27 @@
+import DateTimePicker, {
+  DateTimePickerAndroid,
+  type DateTimePickerEvent,
+} from '@react-native-community/datetimepicker';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { IconCircle } from '@/components/icon-circle';
 import { ThemedText } from '@/components/themed-text';
 import { FontFamily, Palette, Spacing } from '@/constants/theme';
-import { formatClock } from '@/data/sleep-math';
 import {
   TONE_META,
   type ChoiceOption,
   type CounterField,
   type Tone,
 } from '@/data/journal-questions';
+import { formatClock } from '@/data/sleep-math';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
+
+/**
+ * Compact answer inputs for the check-in form (one scrolling page, several questions per
+ * screen) and the goals page. Every control is at least 44 pt tall.
+ */
 
 const TONE_COLORS: Record<Tone, { background: string; color: string }> = {
   great: { background: Palette.green, color: '#FFFFFF' },
@@ -32,7 +42,7 @@ export function OptionList({
 }) {
   const theme = useTheme();
   return (
-    <View style={styles.optionList}>
+    <View style={styles.optionList} accessibilityRole="radiogroup">
       {options.map((option) => {
         const selected = option.value === value;
         const tone = TONE_COLORS[option.tone ?? 'good'];
@@ -40,6 +50,8 @@ export function OptionList({
           <Pressable
             key={option.value}
             onPress={() => onChange(option.value)}
+            accessibilityRole="radio"
+            accessibilityState={{ selected }}
             style={({ pressed }) => [
               styles.option,
               {
@@ -56,7 +68,7 @@ export function OptionList({
                 icon={TONE_META[option.tone ?? 'good'].icon}
                 background={tone.background}
                 color={tone.color}
-                size={48}
+                size={44}
               />
             </View>
           </Pressable>
@@ -65,6 +77,8 @@ export function OptionList({
     </View>
   );
 }
+
+const CHECK: SymbolViewProps['name'] = { ios: 'checkmark', android: 'check', web: 'check' };
 
 /** Wrapping chips for "pick all that apply"; an `exclusive` option clears the rest. */
 export function ChipSelect({
@@ -94,20 +108,14 @@ export function ChipSelect({
           <Pressable
             key={option.value}
             onPress={() => toggle(option.value)}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: selected }}
             style={({ pressed }) => [
               styles.chip,
-              {
-                backgroundColor: selected ? theme.primary : theme.backgroundElement,
-              },
+              { backgroundColor: selected ? theme.primary : theme.backgroundSelected },
               pressed && styles.pressed,
             ]}>
-            {selected && (
-              <SymbolView
-                name={{ ios: 'checkmark', android: 'check', web: 'check' }}
-                size={16}
-                tintColor={theme.onPrimary}
-              />
-            )}
+            {selected && <SymbolView name={CHECK} size={16} tintColor={theme.onPrimary} />}
             <ThemedText type="smallBold" style={{ color: selected ? theme.onPrimary : theme.text }}>
               {option.label}
             </ThemedText>
@@ -119,45 +127,129 @@ export function ChipSelect({
 }
 
 /**
- * Big clock with round −/+ buttons; avoids a platform date picker for the prototype.
- * Starts empty so the answer is the user's own; the first tap jumps to `start`.
+ * A clock time. Puts the picked time on whichever day is closest to `start`, so 12:30 AM
+ * after a bedtime that starts at 11 PM lands on the right side of midnight.
+ */
+function nearest(picked: Date, start: Date) {
+  const minutes = picked.getHours() * 60 + picked.getMinutes();
+  const candidates = [-1, 0, 1].map((offset) => {
+    const day = new Date(start);
+    day.setHours(0, 0, 0, 0);
+    day.setDate(day.getDate() + offset);
+    return new Date(day.getTime() + minutes * 60_000);
+  });
+  return candidates.reduce((best, c) =>
+    Math.abs(c.getTime() - start.getTime()) < Math.abs(best.getTime() - start.getTime()) ? c : best,
+  );
+}
+
+/**
+ * Time answer. Starts empty so the answer is the person's own: "Set time" fills in `start`,
+ * then the system time picker takes over (compact pop-over on iOS, dialog on Android).
+ * The web build, which has no native picker, keeps −/+ buttons.
  */
 export function TimeAdjuster({
   value,
   start,
   stepMinutes,
   onChange,
+  display = 'compact',
 }: {
   value: Date | undefined;
   start: Date;
   stepMinutes: number;
   onChange: (value: Date) => void;
+  /** compact = a tappable time pill (forms); spinner = a full-width wheel (one question per page). */
+  display?: 'compact' | 'spinner';
 }) {
-  const shift = (direction: 1 | -1) =>
-    onChange(value ? new Date(value.getTime() + direction * stepMinutes * 60_000) : start);
+  const theme = useTheme();
+  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
 
-  return (
-    <View style={styles.answerStack}>
-      <View style={styles.adjuster}>
-        <RoundButton
-          label="Decrease"
-          icon={{ ios: 'minus', android: 'remove', web: 'remove' }}
-          onPress={() => shift(-1)}
-        />
-        <ThemedText style={styles.clock} themeColor={value ? 'text' : 'textSecondary'}>
+  if (Platform.OS === 'web') {
+    const shift = (direction: 1 | -1) =>
+      onChange(value ? new Date(value.getTime() + direction * stepMinutes * 60_000) : start);
+    return (
+      <View style={styles.stepper}>
+        <RoundButton label="Earlier" icon={MINUS} onPress={() => shift(-1)} />
+        <ThemedText style={styles.value} themeColor={value ? 'text' : 'textSecondary'}>
           {value ? formatClock(value) : '--:--'}
         </ThemedText>
-        <RoundButton
-          label="Increase"
-          icon={{ ios: 'plus', android: 'add', web: 'add' }}
-          onPress={() => shift(1)}
-        />
+        <RoundButton label="Later" icon={PLUS} onPress={() => shift(1)} />
       </View>
-      {!value && <EmptyHint />}
+    );
+  }
+
+  const onPick = (event: DateTimePickerEvent, date?: Date) => {
+    if (event.type === 'set' && date) onChange(nearest(date, start));
+  };
+
+  if (!value || Platform.OS === 'android') {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => {
+          if (Platform.OS === 'android') {
+            DateTimePickerAndroid.open({
+              value: value ?? start,
+              mode: 'time',
+              minuteInterval: stepMinutes as 15,
+              onChange: onPick,
+            });
+          } else {
+            onChange(start);
+          }
+        }}
+        style={({ pressed }) => [
+          styles.timeButton,
+          { backgroundColor: theme.backgroundSelected },
+          pressed && styles.pressed,
+        ]}>
+        <SymbolView
+          name={{ ios: 'clock', android: 'schedule', web: 'schedule' }}
+          size={18}
+          tintColor={theme.text}
+        />
+        <ThemedText type="smallBold">{value ? formatClock(value) : 'Set time'}</ThemedText>
+      </Pressable>
+    );
+  }
+
+  if (display === 'spinner') {
+    return (
+      <DateTimePicker
+        value={value}
+        mode="time"
+        display="spinner"
+        minuteInterval={stepMinutes as 15}
+        onChange={onPick}
+        themeVariant={scheme}
+        style={styles.spinner}
+      />
+    );
+  }
+
+  return (
+    <View style={styles.timeRow}>
+      <DateTimePicker
+        value={value}
+        mode="time"
+        display="compact"
+        minuteInterval={stepMinutes as 15}
+        onChange={onPick}
+        themeVariant={scheme}
+        accentColor={Palette.green}
+      />
+      <ThemedText type="small" themeColor="textSecondary">
+        Tap the time to change it
+      </ThemedText>
     </View>
   );
 }
 
+const MINUS: SymbolViewProps['name'] = { ios: 'minus', android: 'remove', web: 'remove' };
+const PLUS: SymbolViewProps['name'] = { ios: 'plus', android: 'add', web: 'add' };
+
+/** One row per number: label on the left, − value + on the right (like an iOS stepper). */
 export function CounterList({
   fields,
   value,
@@ -169,8 +261,8 @@ export function CounterList({
 }) {
   const theme = useTheme();
   return (
-    <View style={styles.optionList}>
-      {fields.map((field) => {
+    <View style={styles.counterList}>
+      {fields.map((field, i) => {
         const current: number | undefined = value[field.id];
         const set = (next: number) =>
           onChange({
@@ -182,35 +274,35 @@ export function CounterList({
         return (
           <View
             key={field.id}
-            style={[styles.counter, { backgroundColor: theme.backgroundElement }]}>
-            <ThemedText type="smallBold" themeColor="textSecondary">
+            style={[
+              styles.counterRow,
+              i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.border },
+            ]}>
+            <ThemedText type="small" style={styles.flex}>
               {field.label}
             </ThemedText>
-            <View style={styles.adjuster}>
+            <View style={styles.stepper}>
               <RoundButton
-                label="Decrease"
-                icon={{ ios: 'minus', android: 'remove', web: 'remove' }}
+                label={`Less ${field.label.toLowerCase()}`}
+                icon={MINUS}
                 disabled={current !== undefined && current <= field.min}
                 onPress={() => step(-1)}
               />
-              <View style={styles.counterValue}>
-                <ThemedText
-                  style={styles.clock}
-                  themeColor={current === undefined ? 'textSecondary' : 'text'}>
-                  {current ?? '—'}
-                </ThemedText>
-                <ThemedText type="heading" themeColor="textSecondary">
-                  {field.unit}
-                </ThemedText>
-              </View>
+              <ThemedText
+                style={styles.value}
+                themeColor={current === undefined ? 'textSecondary' : 'text'}
+                accessibilityLabel={`${current ?? 'Not set'} ${field.unit}`}>
+                {current === undefined
+                  ? '—'
+                  : `${current}${field.unit === '×' ? '×' : ` ${field.unit}`}`}
+              </ThemedText>
               <RoundButton
-                label="Increase"
-                icon={{ ios: 'plus', android: 'add', web: 'add' }}
+                label={`More ${field.label.toLowerCase()}`}
+                icon={PLUS}
                 disabled={current !== undefined && current >= field.max}
                 onPress={() => step(1)}
               />
             </View>
-            {current === undefined && <EmptyHint />}
           </View>
         );
       })}
@@ -230,7 +322,7 @@ export function TextAnswer({
   const theme = useTheme();
   const MAX = 500;
   return (
-    <View style={[styles.textBox, { backgroundColor: theme.backgroundElement }]}>
+    <View style={[styles.textBox, { backgroundColor: theme.backgroundSelected }]}>
       <TextInput
         multiline
         value={value}
@@ -240,18 +332,12 @@ export function TextAnswer({
         placeholderTextColor={theme.textSecondary}
         style={[styles.textInput, { color: theme.text }]}
       />
-      <ThemedText type="small" themeColor="textSecondary" style={styles.count}>
-        {value.length}/{MAX}
-      </ThemedText>
+      {value.length > 0 && (
+        <ThemedText type="small" themeColor="textSecondary" style={styles.count}>
+          {value.length}/{MAX}
+        </ThemedText>
+      )}
     </View>
-  );
-}
-
-function EmptyHint() {
-  return (
-    <ThemedText type="small" themeColor="textSecondary" style={styles.hint}>
-      Tap − or + to set your answer
-    </ThemedText>
   );
 }
 
@@ -271,14 +357,16 @@ function RoundButton({
     <Pressable
       onPress={onPress}
       disabled={disabled}
+      accessibilityRole="button"
       accessibilityLabel={label}
+      hitSlop={4}
       style={({ pressed }) => [
         styles.roundButton,
-        { borderColor: theme.backgroundSelected },
+        { backgroundColor: theme.backgroundSelected },
         disabled && styles.dimmed,
         pressed && styles.pressed,
       ]}>
-      <SymbolView name={icon} size={22} tintColor={theme.text} />
+      <SymbolView name={icon} size={18} tintColor={theme.text} />
     </Pressable>
   );
 }
@@ -300,69 +388,83 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.three,
-    paddingVertical: Spacing.three - Spacing.one,
+    paddingVertical: Spacing.two,
     paddingLeft: Spacing.four,
-    paddingRight: Spacing.three - Spacing.one,
-    borderRadius: 40,
+    paddingRight: Spacing.two,
+    borderRadius: 32,
     borderWidth: 2.5,
   },
   chips: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Spacing.two + Spacing.one,
+    gap: Spacing.two,
   },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.one,
-    paddingHorizontal: Spacing.three + Spacing.one,
-    height: 48,
-    borderRadius: 24,
+    gap: Spacing.one + Spacing.half,
+    paddingHorizontal: Spacing.three,
+    minHeight: 44,
+    paddingVertical: Spacing.two,
+    borderRadius: 22,
   },
-  answerStack: {
-    gap: Spacing.two,
-  },
-  hint: {
-    textAlign: 'center',
-  },
-  adjuster: {
+  timeButton: {
+    alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.three + Spacing.one,
+    minHeight: 44,
+    borderRadius: 22,
   },
-  clock: {
-    fontFamily: FontFamily.extrabold,
-    fontSize: 44,
-    lineHeight: 52,
+  spinner: {
+    alignSelf: 'stretch',
+  },
+  timeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+    minHeight: 44,
+  },
+  counterList: {
+    gap: 0,
+  },
+  counterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    paddingVertical: Spacing.one,
+  },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  value: {
+    minWidth: 64,
+    textAlign: 'center',
+    fontFamily: FontFamily.bold,
+    fontSize: 18,
+    lineHeight: 24,
+    fontVariant: ['tabular-nums'],
   },
   roundButton: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    borderWidth: 2,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  counter: {
-    borderRadius: 28,
-    padding: Spacing.four - Spacing.one,
-    gap: Spacing.two,
-  },
-  counterValue: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: Spacing.one,
-  },
   textBox: {
-    borderRadius: 28,
-    padding: Spacing.four - Spacing.one,
-    minHeight: 200,
+    borderRadius: 20,
+    padding: Spacing.three,
+    minHeight: 96,
   },
   textInput: {
     flex: 1,
     fontFamily: FontFamily.medium,
-    fontSize: 20,
-    lineHeight: 28,
+    fontSize: 16,
+    lineHeight: 22,
     textAlignVertical: 'top',
     ...Platform.select({ web: { outlineWidth: 0 } }),
   },

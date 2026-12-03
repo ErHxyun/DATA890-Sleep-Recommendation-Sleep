@@ -23,12 +23,13 @@ export const Colors = {
     background: Palette.cream,
     backgroundElement: '#FFFFFF',
     backgroundSelected: '#EDE7E2',
-    textSecondary: '#8C7A6E',
+    textSecondary: '#6F5E53',
     border: '#EFE9E4',
     primary: Palette.brown,
     onPrimary: '#FFFFFF',
-    accent: '#7D944D',
-    positive: '#7D944D',
+    // Darker than the green fills so text and links pass WCAG AA on cards and the cream page.
+    accent: '#5F7536',
+    positive: '#5F7536',
     warning: '#D46A0F',
     danger: '#D9454B',
     greenSoft: '#E8EDDB',
@@ -128,6 +129,7 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80, web: 96 }) ?? 0;
+/** Room the floating tab bar (components/app-tabs.tsx) takes above the safe area. */
+export const BottomTabInset = Platform.select({ ios: 72, android: 88, web: 96 }) ?? 0;
 /** The web build is a phone-sized prototype, so content stays at iPhone width. */
 export const MaxContentWidth = 440;

@@ -1,0 +1,6792 @@
+{
+ "goal": {
+  "outcome": {
+   "id": "sleepHours",
+   "target": 7
+  },
+  "habits": [
+   {
+    "id": "caffeineCutoff"
+   },
+   {
+    "id": "screenFreeHour"
+   },
+   {
+    "id": "exercise"
+   }
+  ],
+  "since": "2026-11-17T05:00:00.000Z",
+  "rules": [
+   "r01",
+   "r05",
+   "r09",
+   "r12",
+   "r17",
+   "r10",
+   "r02",
+   "r16"
+  ],
+  "nightIndex": 14
+ },
+ "nights": [
+  {
+   "index": 0,
+   "date": "2026-11-04",
+   "asleep": 418,
+   "deep": 84,
+   "hrv": 32,
+   "restingHr": 48.9,
+   "bedtime": -5,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 1,
+   "date": "2026-11-05",
+   "asleep": 369,
+   "deep": 67,
+   "hrv": 31.8,
+   "restingHr": 51.7,
+   "bedtime": 7,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 2,
+   "date": "2026-11-06",
+   "asleep": 447,
+   "deep": 66,
+   "hrv": 26.3,
+   "restingHr": 54.2,
+   "bedtime": -21,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": true,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "index": 3,
+   "date": "2026-11-07",
+   "asleep": 382,
+   "deep": 58,
+   "hrv": 26,
+   "restingHr": 49.3,
+   "bedtime": -17,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": true
+   }
+  },
+  {
+   "index": 4,
+   "date": "2026-11-08",
+   "asleep": 406,
+   "deep": 71,
+   "hrv": 28.4,
+   "restingHr": 49.3,
+   "bedtime": 25,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": true,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 5,
+   "date": "2026-11-09",
+   "asleep": 343,
+   "deep": 63,
+   "hrv": 24.4,
+   "restingHr": 50.3,
+   "bedtime": 26,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 6,
+   "date": "2026-11-10",
+   "asleep": 420,
+   "deep": 70,
+   "hrv": 29.5,
+   "restingHr": 48.9,
+   "bedtime": 29,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 7,
+   "date": "2026-11-11",
+   "asleep": 393,
+   "deep": 45,
+   "hrv": 22.3,
+   "restingHr": 55.4,
+   "bedtime": 19,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": false,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "index": 8,
+   "date": "2026-11-12",
+   "asleep": 393,
+   "deep": 69,
+   "hrv": 29.8,
+   "restingHr": 50.4,
+   "bedtime": -20,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 9,
+   "date": "2026-11-13",
+   "asleep": 387,
+   "deep": 65,
+   "hrv": 27.5,
+   "restingHr": 48.6,
+   "bedtime": -19,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": true
+   }
+  },
+  {
+   "index": 10,
+   "date": "2026-11-14",
+   "asleep": 398,
+   "deep": 76,
+   "hrv": 27.4,
+   "restingHr": 50.2,
+   "bedtime": 16,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 11,
+   "date": "2026-11-15",
+   "asleep": 332,
+   "deep": 60,
+   "hrv": 27.4,
+   "restingHr": 50.4,
+   "bedtime": 5,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": true
+   }
+  },
+  {
+   "index": 12,
+   "date": "2026-11-16",
+   "asleep": 395,
+   "deep": 45,
+   "hrv": 23.7,
+   "restingHr": 54.8,
+   "bedtime": 6,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": false,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "index": 13,
+   "date": "2026-11-17",
+   "asleep": 360,
+   "deep": 45,
+   "hrv": 21.2,
+   "restingHr": 54.9,
+   "bedtime": 8,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": true,
+    "exercise": false,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "index": 14,
+   "date": "2026-11-18",
+   "asleep": 409,
+   "deep": 50,
+   "hrv": 26.9,
+   "restingHr": 56.1,
+   "bedtime": -12,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "index": 15,
+   "date": "2026-11-19",
+   "asleep": 369,
+   "deep": 69,
+   "hrv": 32.2,
+   "restingHr": 50.2,
+   "bedtime": 52,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": true,
+    "exercise": true,
+    "alcohol": false,
+    "nap": true
+   }
+  },
+  {
+   "index": 16,
+   "date": "2026-11-20",
+   "asleep": 445,
+   "deep": 75,
+   "hrv": 29.8,
+   "restingHr": 50.9,
+   "bedtime": -16,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 17,
+   "date": "2026-11-21",
+   "asleep": 450,
+   "deep": 76,
+   "hrv": 26.2,
+   "restingHr": 48.3,
+   "bedtime": 2,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 18,
+   "date": "2026-11-22",
+   "asleep": 401,
+   "deep": 75,
+   "hrv": 27.7,
+   "restingHr": 50.4,
+   "bedtime": 13,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 19,
+   "date": "2026-11-23",
+   "asleep": 407,
+   "deep": 50,
+   "hrv": 25.5,
+   "restingHr": 55.3,
+   "bedtime": 21,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": false,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "index": 20,
+   "date": "2026-11-24",
+   "asleep": 451,
+   "deep": 82,
+   "hrv": 29.4,
+   "restingHr": 49.7,
+   "bedtime": 28,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 21,
+   "date": "2026-11-25",
+   "asleep": 447,
+   "deep": 73,
+   "hrv": 26.3,
+   "restingHr": 50.6,
+   "bedtime": -6,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 22,
+   "date": "2026-11-26",
+   "asleep": 453,
+   "deep": 79,
+   "hrv": 30.9,
+   "restingHr": 48.5,
+   "bedtime": -28,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 23,
+   "date": "2026-11-27",
+   "asleep": 418,
+   "deep": 77,
+   "hrv": 29.1,
+   "restingHr": 49.2,
+   "bedtime": 2,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 24,
+   "date": "2026-11-28",
+   "asleep": 436,
+   "deep": 69,
+   "hrv": 24.9,
+   "restingHr": 53.5,
+   "bedtime": 6,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": true,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "index": 25,
+   "date": "2026-11-29",
+   "asleep": 446,
+   "deep": 76,
+   "hrv": 29.7,
+   "restingHr": 49.2,
+   "bedtime": -1,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 26,
+   "date": "2026-11-30",
+   "asleep": 452,
+   "deep": 73,
+   "hrv": 33.1,
+   "restingHr": 48.5,
+   "bedtime": -10,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "index": 27,
+   "date": "2026-12-01",
+   "asleep": 397,
+   "deep": 53,
+   "hrv": 23.3,
+   "restingHr": 54.6,
+   "bedtime": -3,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": true,
+    "nap": true
+   }
+  }
+ ],
+ "days": [
+  {
+   "night": 6,
+   "date": "2026-11-10",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 27 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 3m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "You exercised on 3 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "nap",
+     "nightsWith": 1,
+     "nightsWithout": 6,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -18.5,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -12.2,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.3,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -2.7,
+       "t": 0,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "alcohol",
+     "nightsWith": 1,
+     "nightsWithout": 6,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 57.3,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.8,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 4.5,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -2.4,
+       "t": 0,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 5,
+     "nightsWithout": 2,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -23.3,
+       "t": -0.65,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 9,
+       "t": 1.69,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.9,
+       "t": -0.77,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 3.1,
+       "t": 2.2,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 3,
+     "nightsWithout": 4,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 45.2,
+       "t": 2.24,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 9.2,
+       "t": 1.54,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.7,
+       "t": 0.41,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1,
+       "t": 0.41,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 4,
+     "nightsWithout": 3,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -53.3,
+       "t": -3.31,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -8.6,
+       "t": -1.4,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.5,
+       "t": -0.28,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -1.6,
+       "t": -0.7,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 7,
+   "date": "2026-11-11",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Too few nights to compare yet (2 with alcohol, 6 without)."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 27 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 10m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You had caffeine in the afternoon or evening today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 2 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r09",
+   "others": [
+    "r10",
+    "r12",
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "exercise",
+     "nightsWith": 3,
+     "nightsWithout": 5,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 42.3,
+       "t": 2.4,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.1,
+       "t": 1.89,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.3,
+       "t": -0.15,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.1,
+       "t": 0.88,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "alcohol",
+     "nightsWith": 2,
+     "nightsWithout": 6,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 30.3,
+       "t": 1.02,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -13.3,
+       "t": -1.2,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.1,
+       "t": 6.78,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.4,
+       "t": -1.86,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 1,
+     "nightsWithout": 7,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -17.4,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -8.6,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.9,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -1.8,
+       "t": 0,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 4,
+     "nightsWithout": 4,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -44.5,
+       "t": -2.59,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -1.5,
+       "t": -0.18,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.7,
+       "t": -0.94,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.1,
+       "t": 0.05,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 6,
+     "nightsWithout": 2,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -23,
+       "t": -0.66,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 4.7,
+       "t": 0.71,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1,
+       "t": -0.38,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.9,
+       "t": 1.18,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 8,
+   "date": "2026-11-12",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 25 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 39m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 2 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You napped for 45m today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r12",
+    "r05",
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 2,
+     "nightsWithout": 7,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 29.9,
+       "t": 1.03,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -13.4,
+       "t": -1.22,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5,
+       "t": 6.96,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.5,
+       "t": -2,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 3,
+     "nightsWithout": 6,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 40.3,
+       "t": 2.5,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 11.7,
+       "t": 1.77,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.2,
+       "t": -0.1,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.6,
+       "t": 0.72,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 1,
+     "nightsWithout": 8,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -16.6,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -8.9,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.8,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -2.1,
+       "t": 0,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 5,
+     "nightsWithout": 4,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -40.9,
+       "t": -2.65,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -0.7,
+       "t": -0.08,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.6,
+       "t": -0.93,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.6,
+       "t": 0.22,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 6,
+     "nightsWithout": 3,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -15.8,
+       "t": -0.67,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 2.3,
+       "t": 0.38,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.6,
+       "t": -0.3,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.7,
+       "t": 0.35,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 9,
+   "date": "2026-11-13",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 28 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 1m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 1 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r12",
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 2,
+     "nightsWithout": 8,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 30.3,
+       "t": 1.06,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -12.9,
+       "t": -1.19,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.1,
+       "t": 7.27,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.4,
+       "t": -1.98,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 3,
+     "nightsWithout": 7,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 39.8,
+       "t": 2.63,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 11.2,
+       "t": 1.79,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.1,
+       "t": 0.07,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.6,
+       "t": 0.75,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 5,
+     "nightsWithout": 5,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -34.4,
+       "t": -2.26,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -0.4,
+       "t": -0.06,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1,
+       "t": -0.65,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.6,
+       "t": 0.27,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 2,
+     "nightsWithout": 8,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -14.1,
+       "t": -1.21,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -5.4,
+       "t": -1.04,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.2,
+       "t": -2.33,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -1.3,
+       "t": -0.91,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 6,
+     "nightsWithout": 4,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -10.7,
+       "t": -0.55,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 2.2,
+       "t": 0.38,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.1,
+       "t": 0.08,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.7,
+       "t": 0.36,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 10,
+   "date": "2026-11-14",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 28 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 35m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You had caffeine in the afternoon or evening today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 1 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You napped for 45m today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r09",
+   "others": [
+    "r10",
+    "r12",
+    "r05",
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 2,
+     "nightsWithout": 9,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 29.3,
+       "t": 1.04,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -13.7,
+       "t": -1.27,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.1,
+       "t": 7.39,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.2,
+       "t": -1.95,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 3,
+     "nightsWithout": 8,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 38,
+       "t": 2.62,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 9.5,
+       "t": 1.51,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.2,
+       "t": 0.11,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.6,
+       "t": 0.79,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 2,
+     "nightsWithout": 9,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -14.1,
+       "t": -1.36,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -6.4,
+       "t": -1.29,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.1,
+       "t": -2.45,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -1.2,
+       "t": -0.94,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 5,
+     "nightsWithout": 6,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -31.9,
+       "t": -2.26,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.1,
+       "t": -0.35,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.8,
+       "t": -0.64,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.6,
+       "t": 0.31,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 7,
+     "nightsWithout": 4,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -9.8,
+       "t": -0.53,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 3.5,
+       "t": 0.68,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0,
+       "t": 0.03,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.6,
+       "t": 0.35,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 11,
+   "date": "2026-11-15",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 25 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 11m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 0 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r12",
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 2,
+     "nightsWithout": 10,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 35.2,
+       "t": 1.23,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -12.8,
+       "t": -1.19,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5,
+       "t": 7.44,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.1,
+       "t": -1.93,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 3,
+     "nightsWithout": 9,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 44,
+       "t": 2.88,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 10,
+       "t": 1.63,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.2,
+       "t": 0.12,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.6,
+       "t": 0.81,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 3,
+     "nightsWithout": 9,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -31.6,
+       "t": -1.56,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -6.9,
+       "t": -1.68,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.6,
+       "t": -1.71,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -1,
+       "t": -0.86,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 6,
+     "nightsWithout": 6,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -39.7,
+       "t": -2.67,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3,
+       "t": -0.52,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.8,
+       "t": -0.63,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.5,
+       "t": 0.27,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 8,
+     "nightsWithout": 4,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -17.4,
+       "t": -0.91,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 2.5,
+       "t": 0.53,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0,
+       "t": 0.01,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.5,
+       "t": 0.34,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 12,
+   "date": "2026-11-16",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Too few nights to compare yet (3 with alcohol, 10 without)."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 25 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 1m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You had caffeine in the afternoon or evening today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 0 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r09",
+   "others": [
+    "r10",
+    "r12",
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 3,
+     "nightsWithout": 10,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 26.9,
+       "t": 1.34,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -16.3,
+       "t": -2.2,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5,
+       "t": 10.85,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.3,
+       "t": -3.09,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 3,
+     "nightsWithout": 10,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 42.5,
+       "t": 2.87,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 11.9,
+       "t": 1.89,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.2,
+       "t": -0.11,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.9,
+       "t": 1.01,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 6,
+     "nightsWithout": 7,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -37.5,
+       "t": -2.63,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 0.2,
+       "t": 0.04,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.3,
+       "t": -1.1,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1,
+       "t": 0.61,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 3,
+     "nightsWithout": 10,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -31.2,
+       "t": -1.58,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -4.6,
+       "t": -1.04,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2,
+       "t": -2.09,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.6,
+       "t": -0.51,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 9,
+     "nightsWithout": 4,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -16.2,
+       "t": -0.88,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 0.1,
+       "t": 0.01,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.5,
+       "t": 0.32,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0,
+       "t": 0.02,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 13,
+   "date": "2026-11-17",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "fired",
+     "level": "coach",
+     "reason": "On the 4 nights after you logged alcohol: deep sleep −18m, HRV −5 ms versus the 10 nights without."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 18 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 2m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 0 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r12",
+    "r02",
+    "r06"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 4,
+     "nightsWithout": 10,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 13.9,
+       "t": 0.69,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -18,
+       "t": -3.12,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5,
+       "t": 12.85,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -5,
+       "t": -3.77,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 3,
+     "nightsWithout": 11,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 44.4,
+       "t": 3.07,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.4,
+       "t": 2.13,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.6,
+       "t": -0.3,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.4,
+       "t": 1.26,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 7,
+     "nightsWithout": 7,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -39,
+       "t": -3.03,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.6,
+       "t": -0.4,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.7,
+       "t": -0.49,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0,
+       "t": 0.02,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 3,
+     "nightsWithout": 11,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -27.7,
+       "t": -1.41,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.7,
+       "t": -0.61,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.3,
+       "t": -2.44,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0,
+       "t": -0.01,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 10,
+     "nightsWithout": 4,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -18.9,
+       "t": -1.05,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -1.9,
+       "t": -0.38,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.9,
+       "t": 0.57,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.6,
+       "t": -0.4,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 14,
+   "date": "2026-11-18",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "fired",
+     "level": "coach",
+     "reason": "On the 5 nights after you logged alcohol: deep sleep −18m, HRV −4 ms versus the 10 nights without."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 17 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 20m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You had caffeine in the afternoon or evening today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 0 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You napped for 45m today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r09",
+   "others": [
+    "r10",
+    "r12",
+    "r05",
+    "r02",
+    "r06"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 5,
+     "nightsWithout": 10,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 16,
+       "t": 0.95,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -18.1,
+       "t": -3.82,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.3,
+       "t": 12,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.3,
+       "t": -3.23,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 3,
+     "nightsWithout": 12,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 41.9,
+       "t": 2.93,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 14.3,
+       "t": 2.29,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1,
+       "t": -0.51,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.4,
+       "t": 1.27,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 7,
+     "nightsWithout": 8,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -39.1,
+       "t": -3.2,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -0.8,
+       "t": -0.13,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.2,
+       "t": -0.9,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.1,
+       "t": 0.03,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 3,
+     "nightsWithout": 12,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -28.9,
+       "t": -1.49,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -1.6,
+       "t": -0.36,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.7,
+       "t": -2.78,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0,
+       "t": -0.01,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 10,
+     "nightsWithout": 5,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -20.2,
+       "t": -1.32,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 1,
+       "t": 0.18,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.2,
+       "t": -0.14,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.5,
+       "t": -0.36,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 15,
+   "date": "2026-11-19",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 23 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your bedtime moved by 1h 4m from the night before, from 11:48 PM to 12:52 AM."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 1 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 5 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r12",
+    "r02",
+    "r04"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 5,
+     "nightsWithout": 11,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 17.4,
+       "t": 1.06,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -18.2,
+       "t": -3.93,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.2,
+       "t": 12.42,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.7,
+       "t": -3.47,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 4,
+     "nightsWithout": 12,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 28.3,
+       "t": 1.58,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.1,
+       "t": 2.59,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.1,
+       "t": -0.76,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 3.2,
+       "t": 1.9,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 8,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -39.1,
+       "t": -3.51,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 0.1,
+       "t": 0.02,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.3,
+       "t": -1,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.7,
+       "t": 0.41,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 12,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -28.4,
+       "t": -1.91,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 0.4,
+       "t": 0.09,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.5,
+       "t": -2.73,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.3,
+       "t": 0.77,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 11,
+     "nightsWithout": 5,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -21.5,
+       "t": -1.46,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 1.6,
+       "t": 0.3,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.4,
+       "t": -0.22,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0,
+       "t": 0,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 16,
+   "date": "2026-11-20",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 21 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your bedtime moved by 1h 8m from the night before, from 12:52 AM to 11:44 PM."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 1 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r12",
+    "r02",
+    "r04"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 5,
+     "nightsWithout": 12,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 12.3,
+       "t": 0.73,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -18.7,
+       "t": -4.1,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.2,
+       "t": 12.39,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.8,
+       "t": -3.63,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 4,
+     "nightsWithout": 13,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 23.4,
+       "t": 1.28,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 11.9,
+       "t": 2.35,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1,
+       "t": -0.73,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 3,
+       "t": 1.77,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 9,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -43.2,
+       "t": -3.79,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -1.2,
+       "t": -0.22,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.2,
+       "t": -0.98,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.4,
+       "t": 0.23,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 13,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -32.2,
+       "t": -2.15,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -0.5,
+       "t": -0.12,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.4,
+       "t": -2.79,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.1,
+       "t": 0.65,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 11,
+     "nightsWithout": 6,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -28.4,
+       "t": -1.92,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -0.7,
+       "t": -0.12,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.2,
+       "t": -0.16,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.4,
+       "t": -0.3,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 17,
+   "date": "2026-11-21",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 24 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 18m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 2 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r12",
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 5,
+     "nightsWithout": 13,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 7.6,
+       "t": 0.44,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -19.3,
+       "t": -4.25,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.3,
+       "t": 12.52,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.6,
+       "t": -3.51,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 5,
+     "nightsWithout": 13,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 31.4,
+       "t": 1.84,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 12.6,
+       "t": 2.84,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.5,
+       "t": -1.17,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.3,
+       "t": 1.44,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 10,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -46.9,
+       "t": -4.07,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.5,
+       "t": -0.46,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.8,
+       "t": -0.69,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.5,
+       "t": 0.31,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 14,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -35.8,
+       "t": -2.37,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -1.4,
+       "t": -0.33,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.1,
+       "t": -2.49,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.2,
+       "t": 0.71,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 11,
+     "nightsWithout": 7,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -34.1,
+       "t": -2.34,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.4,
+       "t": -0.45,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.2,
+       "t": 0.19,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.2,
+       "t": -0.15,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 18,
+   "date": "2026-11-22",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 21 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 11m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 2 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r12",
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 5,
+     "nightsWithout": 14,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 7,
+       "t": 0.42,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -19.7,
+       "t": -4.38,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.2,
+       "t": 12.75,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.5,
+       "t": -3.53,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 5,
+     "nightsWithout": 14,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 30.4,
+       "t": 1.8,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 11.6,
+       "t": 2.63,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.4,
+       "t": -1.13,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.2,
+       "t": 1.43,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 11,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -45.6,
+       "t": -4.08,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.3,
+       "t": -0.66,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.7,
+       "t": -0.64,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.4,
+       "t": 0.28,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 15,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -35.6,
+       "t": -2.41,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.1,
+       "t": -0.51,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2,
+       "t": -2.5,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.1,
+       "t": 0.7,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 12,
+     "nightsWithout": 7,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -32.5,
+       "t": -2.3,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -1.4,
+       "t": -0.27,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.2,
+       "t": 0.13,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.2,
+       "t": -0.13,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 19,
+   "date": "2026-11-23",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "fired",
+     "level": "coach",
+     "reason": "On the 6 nights after you logged alcohol: deep sleep −20m, HRV −4 ms versus the 14 nights without."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 21 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 8m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You exercised on 2 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r12",
+    "r02",
+    "r06"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 6,
+     "nightsWithout": 14,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 8,
+       "t": 0.55,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -19.7,
+       "t": -5.16,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.3,
+       "t": 14.29,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.3,
+       "t": -3.77,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 5,
+     "nightsWithout": 15,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 29.1,
+       "t": 1.75,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 12.3,
+       "t": 2.85,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.7,
+       "t": -1.32,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.3,
+       "t": 1.51,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 12,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -44.9,
+       "t": -4.16,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -2,
+       "t": -0.4,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1,
+       "t": -0.93,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.6,
+       "t": 0.38,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 16,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -35.9,
+       "t": -2.47,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -1.2,
+       "t": -0.29,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.2,
+       "t": -2.8,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.2,
+       "t": 0.78,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 13,
+     "nightsWithout": 7,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -30.7,
+       "t": -2.21,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.5,
+       "t": -0.49,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.5,
+       "t": 0.36,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.3,
+       "t": -0.26,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 20,
+   "date": "2026-11-24",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 22 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 7m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "You exercised on 3 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 6,
+     "nightsWithout": 15,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 4.2,
+       "t": 0.29,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -20.5,
+       "t": -5.33,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.3,
+       "t": 14.8,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.3,
+       "t": -3.9,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 6,
+     "nightsWithout": 15,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 34.6,
+       "t": 2.26,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.8,
+       "t": 3.3,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.7,
+       "t": -1.58,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.4,
+       "t": 1.79,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 13,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -47.7,
+       "t": -4.39,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.3,
+       "t": -0.68,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.9,
+       "t": -0.82,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.4,
+       "t": 0.27,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 17,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -38.7,
+       "t": -2.66,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.2,
+       "t": -0.55,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.1,
+       "t": -2.73,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.1,
+       "t": 0.7,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 14,
+     "nightsWithout": 7,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -26,
+       "t": -1.81,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -1.1,
+       "t": -0.23,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.3,
+       "t": 0.26,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.2,
+       "t": -0.13,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 21,
+   "date": "2026-11-25",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 21 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 34m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Screens in the hour before bed on 3 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "You exercised on 3 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Work or screens in the hour before bed on 3 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "none",
+   "others": [],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 6,
+     "nightsWithout": 16,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 1.1,
+       "t": 0.08,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -20.6,
+       "t": -5.46,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.2,
+       "t": 14.97,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.2,
+       "t": -3.8,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 6,
+     "nightsWithout": 16,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 30.9,
+       "t": 2,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 13,
+       "t": 3.16,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.7,
+       "t": -1.54,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.4,
+       "t": 1.84,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 14,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -49.9,
+       "t": -4.61,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.8,
+       "t": -0.81,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.8,
+       "t": -0.78,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.5,
+       "t": 0.32,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 18,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -40.9,
+       "t": -2.82,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.7,
+       "t": -0.68,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2.1,
+       "t": -2.75,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1.1,
+       "t": 0.74,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 14,
+     "nightsWithout": 8,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -29.9,
+       "t": -2.18,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.1,
+       "t": -0.43,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.4,
+       "t": 0.35,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0,
+       "t": 0,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 22,
+   "date": "2026-11-26",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 19 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 22m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "You exercised on 3 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 6,
+     "nightsWithout": 17,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -1.9,
+       "t": -0.13,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -21.1,
+       "t": -5.61,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.3,
+       "t": 15.18,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.3,
+       "t": -3.96,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 7,
+     "nightsWithout": 16,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 35.2,
+       "t": 2.45,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.7,
+       "t": 3.54,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.9,
+       "t": -1.89,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.6,
+       "t": 2.23,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 15,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -52.1,
+       "t": -4.83,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -4.7,
+       "t": -1.01,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.6,
+       "t": -0.58,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.2,
+       "t": 0.15,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 19,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -43.3,
+       "t": -2.99,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.4,
+       "t": -0.87,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.9,
+       "t": -2.55,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.9,
+       "t": 0.61,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 14,
+     "nightsWithout": 9,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -33.5,
+       "t": -2.53,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.5,
+       "t": -0.72,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.7,
+       "t": 0.62,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.4,
+       "t": -0.35,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 23,
+   "date": "2026-11-27",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 19 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 30m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You used a phone or TV in the hour before bed on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "You exercised on 4 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "fired",
+     "level": "coach",
+     "reason": "Your hour before bed had work or screens on 4 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r10",
+   "others": [
+    "r02"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 6,
+     "nightsWithout": 18,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -2.7,
+       "t": -0.19,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -21.4,
+       "t": -5.75,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.4,
+       "t": 15.59,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.3,
+       "t": -4.05,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 8,
+     "nightsWithout": 16,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 33.9,
+       "t": 2.59,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.9,
+       "t": 3.81,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2,
+       "t": -2.13,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.6,
+       "t": 2.4,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 16,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -51.9,
+       "t": -4.92,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -5.2,
+       "t": -1.17,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.4,
+       "t": -0.46,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.1,
+       "t": 0.08,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 20,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -43.6,
+       "t": -3.05,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.9,
+       "t": -1.02,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.8,
+       "t": -2.45,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.8,
+       "t": 0.56,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 15,
+     "nightsWithout": 9,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -31.7,
+       "t": -2.43,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.6,
+       "t": -0.56,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.5,
+       "t": 0.49,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.3,
+       "t": -0.25,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 24,
+   "date": "2026-11-28",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "fired",
+     "level": "coach",
+     "reason": "On the 7 nights after you logged alcohol: deep sleep −19m, HRV −4 ms versus the 18 nights without."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 19 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 4m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You had caffeine in the afternoon or evening today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Screens in the hour before bed on 3 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "You exercised on 4 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Work or screens in the hour before bed on 3 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r09",
+   "others": [
+    "r06"
+   ],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 7,
+     "nightsWithout": 18,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 2.2,
+       "t": 0.15,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -18.8,
+       "t": -4.42,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.1,
+       "t": 13.15,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.3,
+       "t": -4.47,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 9,
+     "nightsWithout": 16,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 35,
+       "t": 2.87,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.2,
+       "t": 3.7,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.6,
+       "t": -1.62,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.1,
+       "t": 1.88,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 8,
+     "nightsWithout": 17,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -52.8,
+       "t": -5.08,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -5.3,
+       "t": -1.23,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.6,
+       "t": -0.61,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.3,
+       "t": 0.19,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 21,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -44.8,
+       "t": -3.16,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -4,
+       "t": -1.08,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.9,
+       "t": -2.65,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 1,
+       "t": 0.64,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 15,
+     "nightsWithout": 10,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -32.9,
+       "t": -2.68,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.7,
+       "t": -0.61,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.3,
+       "t": 0.25,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0,
+       "t": 0.01,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 25,
+   "date": "2026-11-29",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 18 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 7m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Screens in the hour before bed on 2 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "You exercised on 5 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No nap today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Work or screens in the hour before bed on 2 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "none",
+   "others": [],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 7,
+     "nightsWithout": 19,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 0,
+       "t": 0,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -19,
+       "t": -4.51,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.1,
+       "t": 13.42,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.3,
+       "t": -4.59,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 10,
+     "nightsWithout": 16,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 36.8,
+       "t": 3.17,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.3,
+       "t": 3.86,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.7,
+       "t": -1.81,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.2,
+       "t": 2.08,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 22,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -46.4,
+       "t": -3.29,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -4.4,
+       "t": -1.21,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.8,
+       "t": -2.55,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.9,
+       "t": 0.57,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 9,
+     "nightsWithout": 17,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -44.3,
+       "t": -3.46,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.8,
+       "t": -0.88,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.7,
+       "t": -0.83,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.5,
+       "t": 0.37,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 15,
+     "nightsWithout": 11,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -34.8,
+       "t": -2.95,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.5,
+       "t": -0.79,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.4,
+       "t": 0.43,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.2,
+       "t": -0.18,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 26,
+   "date": "2026-11-30",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No alcohol logged last evening."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 17 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 9m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "No afternoon or evening caffeine logged today."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Screens in the hour before bed on 1 of the last 7 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "You exercised on 6 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Meals at your usual times, and no heavy meal close to bed."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "fired",
+     "level": "coach",
+     "reason": "You napped for 45m today."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Work or screens in the hour before bed on 1 of the last 7 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "notNeeded",
+     "level": "clinician",
+     "reason": "No medications logged today."
+    }
+   ],
+   "focus": "r05",
+   "others": [],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 7,
+     "nightsWithout": 20,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -2.3,
+       "t": -0.17,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -19,
+       "t": -4.55,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.2,
+       "t": 13.61,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.5,
+       "t": -4.76,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 11,
+     "nightsWithout": 16,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 38.9,
+       "t": 3.47,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.1,
+       "t": 3.92,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.8,
+       "t": -2.04,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.6,
+       "t": 2.41,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 4,
+     "nightsWithout": 23,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -48,
+       "t": -3.41,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -4.7,
+       "t": -1.31,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -1.6,
+       "t": -2.4,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.6,
+       "t": 0.41,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 9,
+     "nightsWithout": 18,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -45.9,
+       "t": -3.6,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -4.1,
+       "t": -0.97,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.6,
+       "t": -0.66,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.2,
+       "t": 0.13,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 15,
+     "nightsWithout": 12,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -36.9,
+       "t": -3.21,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.8,
+       "t": -0.9,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.6,
+       "t": 0.64,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.7,
+       "t": -0.57,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "night": 27,
+   "date": "2026-12-01",
+   "rules": [
+    {
+     "id": "r06",
+     "name": "Avoid alcohol near bedtime",
+     "status": "fired",
+     "level": "coach",
+     "reason": "On the 8 nights after you logged alcohol: deep sleep −19m, HRV −5 ms versus the 20 nights without."
+    },
+    {
+     "id": "r01",
+     "name": "Keep the same sleep and wake times",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bed and wake times have been steady: within about 16 minutes over the last 7 nights."
+    },
+    {
+     "id": "r04",
+     "name": "Shift your schedule by no more than 1 hour at a time",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Your bedtime moved 7m from the night before."
+    },
+    {
+     "id": "r07",
+     "name": "Keep the bedroom cool, dark, and quiet",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r11",
+     "name": "Keep the bed comfortable and the bedroom free of distractions",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Do the morning check-in to tell us what disturbed your sleep."
+    },
+    {
+     "id": "r15",
+     "name": "Wind down stress before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more check-ins will show how stressful your days have been."
+    },
+    {
+     "id": "r09",
+     "name": "Limit caffeine later in the day",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Caffeine isn’t in your past data; the evening check-in asks about it."
+    },
+    {
+     "id": "r17",
+     "name": "Keep caffeine within a daily limit",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks how many caffeinated drinks you had."
+    },
+    {
+     "id": "r10",
+     "name": "Morning daylight; dim screens in the evening",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Screens in the hour before bed on 1 of the last 6 evenings logged."
+    },
+    {
+     "id": "r12",
+     "name": "Get regular exercise, and finish it well before bed",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "You exercised on 5 of the last 7 days logged."
+    },
+    {
+     "id": "r13",
+     "name": "Keep meals regular, and avoid heavy meals before bed",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about meals."
+    },
+    {
+     "id": "r14",
+     "name": "Cut down on nicotine",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The evening check-in asks about nicotine."
+    },
+    {
+     "id": "r16",
+     "name": "Stop clock-watching at night",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "The morning check-in asks whether you checked the time at night."
+    },
+    {
+     "id": "r05",
+     "name": "Keep naps to 20 minutes or less",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "Naps aren’t in your past data; the evening check-in asks about them."
+    },
+    {
+     "id": "r02",
+     "name": "Build a relaxing bedtime routine",
+     "status": "notNeeded",
+     "level": "coach",
+     "reason": "Work or screens in the hour before bed on 1 of the last 6 evenings logged."
+    },
+    {
+     "id": "r03",
+     "name": "Use the bed only for sleep and sex",
+     "status": "needsData",
+     "level": "coach",
+     "reason": "A few more morning check-ins will show how falling asleep usually goes."
+    },
+    {
+     "id": "r08",
+     "name": "Check medication timing with your clinician",
+     "status": "needsData",
+     "level": "clinician",
+     "reason": "The evening check-in asks about medications."
+    }
+   ],
+   "focus": "r06",
+   "others": [],
+   "patterns": [
+    {
+     "behavior": "alcohol",
+     "nightsWith": 8,
+     "nightsWithout": 20,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -3.5,
+       "t": -0.28,
+       "clear": false
+      },
+      {
+       "outcome": "deep",
+       "difference": -19,
+       "t": -5.14,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 5.2,
+       "t": 14.8,
+       "clear": true
+      },
+      {
+       "outcome": "hrv",
+       "difference": -4.7,
+       "t": -5.33,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "exercise",
+     "nightsWith": 11,
+     "nightsWithout": 17,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": 38.6,
+       "t": 3.55,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": 13.6,
+       "t": 4.21,
+       "clear": true
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -2,
+       "t": -2.26,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 2.8,
+       "t": 2.61,
+       "clear": true
+      }
+     ]
+    },
+    {
+     "behavior": "lateCaffeine",
+     "nightsWith": 9,
+     "nightsWithout": 19,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -44.5,
+       "t": -3.5,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -3.3,
+       "t": -0.79,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.8,
+       "t": -0.87,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": 0.4,
+       "t": 0.3,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "nap",
+     "nightsWith": 5,
+     "nightsWithout": 23,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -42.1,
+       "t": -3.22,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -6.7,
+       "t": -1.77,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": -0.6,
+       "t": -0.55,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.4,
+       "t": -0.24,
+       "clear": false
+      }
+     ]
+    },
+    {
+     "behavior": "screens",
+     "nightsWith": 15,
+     "nightsWithout": 13,
+     "outcomes": [
+      {
+       "outcome": "asleep",
+       "difference": -34.5,
+       "t": -3.04,
+       "clear": true
+      },
+      {
+       "outcome": "deep",
+       "difference": -2.6,
+       "t": -0.6,
+       "clear": false
+      },
+      {
+       "outcome": "restingHr",
+       "difference": 0.3,
+       "t": 0.33,
+       "clear": false
+      },
+      {
+       "outcome": "hrv",
+       "difference": -0.3,
+       "t": -0.24,
+       "clear": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

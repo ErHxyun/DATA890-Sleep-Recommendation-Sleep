@@ -3,6 +3,10 @@
  * so the mock data can later be swapped for real HealthKit queries without touching the UI.
  */
 
+/** A kind of measurement a data source may or may not provide for every night. */
+export type DataField =
+  'sleep' | 'restingHr' | 'self' | 'behaviors' | 'hrvMs' | 'respiratoryRate' | 'wristTempDeltaC';
+
 /** Where an observation came from. Shown on every card so users can see provenance. */
 export type DataSource = 'watch' | 'journal' | 'bpCuff';
 

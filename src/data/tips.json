@@ -1136,10 +1136,7 @@
     "kind": "flag",
     "text": "nighttime shiftwork and other significant day/night shifts (for example due to caring for others on different schedules) has been shown to have detrimental impacts on sleep and health outcomes.",
     "nodeId": "circadian_rhythm",
-    "recommendationIds": [
-      "r01",
-      "r04"
-    ],
+    "recommendationIds": [],
     "confirmed": false
   },
   {

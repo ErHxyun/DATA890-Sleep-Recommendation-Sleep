@@ -2,17 +2,22 @@
  * In-app rule engine (first version). Every recommendation in
  * knowledge-graph/recommendations.csv is evaluated against the user's nights and today's
  * check-ins, and each one reports whether it fired and why. The "why" is always computed
- * from the data, never written in. Thresholds are placeholders pending clinical review.
+ * from the data, never written in. When a rule fires follows the knowledge graph's trigger
+ * column (src/data/triggers.ts, checked by `npm run check:kg`); habits follow
+ * habit-definitions.ts. Both are pending clinical review.
  *
  * Each recommendation's action is step 1 of its topic in the clinical tips list
  * (knowledge-graph/tips.csv); the card shows the full list of steps and doctor flags.
  */
 
 import type { NightRecord } from './history';
+import { behaviorsFromCheckIn, LATE_EXERCISE_HOURS, type Behaviors } from './habit-definitions';
 import { behaviorPatterns, MIN_EFFECT, OUTCOMES } from './insights';
 import type { Answer } from './journal-questions';
+import { dayKey, type DayCheckIns } from './journal-store';
 import { clockMinutes, formatClock, formatDuration } from './sleep-math';
 import { tipById, type Tip } from './tips';
+import { onMostNights, onSeveralDays, RECENT_DAYS, TRIGGERS } from './triggers';
 import type { Evidence, Recommendation } from './types';
 
 /** fired: the data supports it; notNeeded: data says no; needsData: nothing to judge by yet. */
@@ -32,22 +37,59 @@ export type RuleEvaluation = {
 export type CheckInAnswers = {
   morning?: Record<string, Answer>;
   evening?: Record<string, Answer>;
+  /** Saved check-ins by day, for triggers about "most nights" or "several recent days". */
+  log?: Record<string, DayCheckIns>;
 };
 
-/** Bedtime spread (SD, minutes) above which a schedule counts as irregular. */
-const IRREGULAR_SD_MINUTES = 45;
-/** Largest night-to-night bedtime move that still counts as gradual. */
-const MAX_SHIFT_MINUTES = 60;
-const MAX_NAP_MINUTES = 20;
-const RECENT_NIGHTS = 7;
-/** Tips: about 2 regular cups of coffee a day is the first limit. */
-const MAX_CAFFEINE_DRINKS = 2;
+// Thresholds from the knowledge graph's triggers (triggers.ts).
+const IRREGULAR_SD_MINUTES = TRIGGERS.r01.varyMinutes;
+const MAX_SHIFT_MINUTES = TRIGGERS.r04.shiftMinutes;
+const MAX_NAP_MINUTES = TRIGGERS.r05.napMinutes;
+const RECENT_NIGHTS = RECENT_DAYS;
+const MAX_CAFFEINE_DRINKS = TRIGGERS.r17.maxCups;
 /** Tips: stop caffeine at least 6–8 hours before bed; the cut-off uses the 8-hour end. */
 const CAFFEINE_CUTOFF_HOURS = 8;
-/** Tips: regular moderate exercise on 3–6 days a week. */
-const MIN_EXERCISE_DAYS = 3;
+const MIN_EXERCISE_DAYS = TRIGGERS.r12.minDays;
 
 const minutesFromMidnight = (night: NightRecord) => clockMinutes(night.watch.bedtime, night.date);
+const wakeMinutes = (night: NightRecord) => clockMinutes(night.watch.outOfBed, night.date);
+
+type Day = {
+  evening?: Record<string, Answer>;
+  morning?: Record<string, Answer>;
+  /** Habits of the night that followed the evening (watch and/or saved check-ins). */
+  behaviors?: Behaviors | null;
+};
+
+/**
+ * The last 7 days up to the latest night, for "most nights" / "several days" triggers: each
+ * day's evening and morning check-in (saved log, today's answers for the newest day) and the
+ * habits recorded for the night after that evening.
+ */
+function recentDays(nights: NightRecord[], answers: CheckInAnswers): Day[] {
+  const last = nights[nights.length - 1];
+  if (!last) return [];
+  const byDate = new Map(nights.map((n) => [dayKey(n.date), n]));
+  const days: Day[] = [];
+  for (let i = RECENT_DAYS - 1; i >= 0; i--) {
+    const d = new Date(last.date);
+    d.setDate(d.getDate() - i);
+    const next = new Date(d);
+    next.setDate(next.getDate() + 1);
+    const saved = answers.log?.[dayKey(d)];
+    const newest = i === 0;
+    days.push({
+      evening: (newest ? answers.evening : undefined) ?? saved?.evening?.answers,
+      morning: (newest ? answers.morning : undefined) ?? saved?.morning?.answers,
+      behaviors: byDate.get(dayKey(next))?.behaviors,
+    });
+  }
+  return days;
+}
+
+/** A habit on one day: the evening check-in when it answered, else the night's record. */
+const habitOn = (day: Day, habit: keyof Behaviors) =>
+  behaviorsFromCheckIn(day.evening)[habit] ?? day.behaviors?.[habit] ?? undefined;
 
 function sd(values: number[]) {
   const mean = values.reduce((a, b) => a + b, 0) / values.length;
@@ -87,19 +129,32 @@ const REGULARITY_EVIDENCE: Evidence[] = [
 
 // ── Rules ──────────────────────────────────────────────────────────────────────
 
-/** r01: irregular bedtimes this week, or a steady week after an irregular stretch. */
+/**
+ * r01 (KG: "Bed or wake time varies by more than 60 min across the last 7 nights"): bedtime or
+ * wake time spread (SD) over 60 min this week, or a steady week after an irregular stretch.
+ */
 function regularity(nights: NightRecord[]): RuleEvaluation {
   const recent = nights.slice(-RECENT_NIGHTS);
   const earlier = nights.slice(0, -RECENT_NIGHTS);
-  const recentSd = sd(recent.map(minutesFromMidnight));
+  const bedSd = sd(recent.map(minutesFromMidnight));
+  const wakeSd = sd(recent.map(wakeMinutes));
+  const recentSd = Math.max(bedSd, wakeSd);
+  const which = wakeSd > bedSd ? 'got up' : 'went to bed';
   const range = (list: NightRecord[]) => {
     const sorted = [...list].sort((a, b) => minutesFromMidnight(a) - minutesFromMidnight(b));
     return `${formatClock(sorted[0].watch.bedtime)} to ${formatClock(sorted[sorted.length - 1].watch.bedtime)}`;
   };
+  const wakeRange = (list: NightRecord[]) => {
+    const sorted = [...list].sort((a, b) => wakeMinutes(a) - wakeMinutes(b));
+    return `${formatClock(sorted[0].watch.outOfBed)} to ${formatClock(sorted[sorted.length - 1].watch.outOfBed)}`;
+  };
   const base = { id: 'r01', name: 'Keep the same sleep and wake times', level: 'coach' as const };
 
   if (recentSd > IRREGULAR_SD_MINUTES) {
-    const reason = `Over the last ${recent.length} nights you went to bed anywhere from ${range(recent)}.`;
+    const reason =
+      which === 'went to bed'
+        ? `Over the last ${recent.length} nights you went to bed anywhere from ${range(recent)}.`
+        : `Over the last ${recent.length} nights you got up anywhere from ${wakeRange(recent)}.`;
     return {
       ...base,
       status: 'fired',
@@ -117,9 +172,12 @@ function regularity(nights: NightRecord[]): RuleEvaluation {
   }
   if (
     earlier.length >= RECENT_NIGHTS &&
-    sd(earlier.map(minutesFromMidnight)) > IRREGULAR_SD_MINUTES
+    Math.max(
+      sd(earlier.slice(-RECENT_NIGHTS).map(minutesFromMidnight)),
+      sd(earlier.slice(-RECENT_NIGHTS).map(wakeMinutes)),
+    ) > IRREGULAR_SD_MINUTES
   ) {
-    const reason = `Your bedtime has stayed within about ${Math.round(recentSd)} minutes over the last ${recent.length} nights. Earlier this month it ranged from ${range(earlier)}.`;
+    const reason = `Your bed and wake times have stayed within about ${Math.round(recentSd)} minutes over the last ${recent.length} nights. Earlier this month bedtime ranged from ${range(earlier)}.`;
     return {
       ...base,
       status: 'fired',
@@ -138,17 +196,20 @@ function regularity(nights: NightRecord[]): RuleEvaluation {
   return {
     ...base,
     status: 'notNeeded',
-    reason: `Your bedtime has been steady: within about ${Math.round(recentSd)} minutes over the last ${recent.length} nights.`,
+    reason: `Your bed and wake times have been steady: within about ${Math.round(recentSd)} minutes over the last ${recent.length} nights.`,
   };
 }
 
-/** r04: a night-to-night bedtime jump of more than an hour this week. */
+/** r04 (KG: "Bedtime moved by more than 1 hour versus the previous night"). */
 function gradualShifts(nights: NightRecord[]): RuleEvaluation {
-  const recent = nights.slice(-RECENT_NIGHTS);
+  const recent = nights.slice(-2);
   let biggest = { minutes: 0, from: recent[0], to: recent[0] };
-  for (let i = 1; i < recent.length; i++) {
-    const move = Math.abs(minutesFromMidnight(recent[i]) - minutesFromMidnight(recent[i - 1]));
-    if (move > biggest.minutes) biggest = { minutes: move, from: recent[i - 1], to: recent[i] };
+  if (recent.length === 2) {
+    biggest = {
+      minutes: Math.abs(minutesFromMidnight(recent[1]) - minutesFromMidnight(recent[0])),
+      from: recent[0],
+      to: recent[1],
+    };
   }
   const base = {
     id: 'r04',
@@ -159,10 +220,10 @@ function gradualShifts(nights: NightRecord[]): RuleEvaluation {
     return {
       ...base,
       status: 'notNeeded',
-      reason: `Your bedtime moved at most ${formatDuration(Math.round(biggest.minutes))} from one night to the next this week.`,
+      reason: `Your bedtime moved ${formatDuration(Math.round(biggest.minutes))} from the night before.`,
     };
   }
-  const reason = `Your bedtime jumped by ${formatDuration(Math.round(biggest.minutes))}, from ${formatClock(biggest.from.watch.bedtime)} to ${formatClock(biggest.to.watch.bedtime)}.`;
+  const reason = `Your bedtime moved by ${formatDuration(Math.round(biggest.minutes))} from the night before, from ${formatClock(biggest.from.watch.bedtime)} to ${formatClock(biggest.to.watch.bedtime)}.`;
   return {
     ...base,
     status: 'fired',
@@ -192,15 +253,19 @@ function alcohol(nights: NightRecord[]): RuleEvaluation {
   if (!nights[nights.length - 1].behaviors?.alcohol) {
     return { ...base, status: 'notNeeded', reason: 'No alcohol logged last evening.' };
   }
-  const sleepOutcomes = pattern.outcomes.filter(
-    (o) => o.outcome === 'deep' || o.outcome === 'asleep',
-  );
-  const worse = sleepOutcomes.filter((o) => o.relative <= -MIN_EFFECT);
+  // KG: "deep sleep / HRV worse on those nights" (worse = lower for both).
+  const sleepOutcomes = pattern.outcomes.filter((o) => o.outcome === 'deep' || o.outcome === 'hrv');
+  // Worse beyond the person's usual night-to-night variation (insights.ts, T_CLEAR).
+  const worse = sleepOutcomes.filter((o) => o.relative <= -MIN_EFFECT && o.clear);
   const describe = (list: typeof sleepOutcomes) =>
     list
       .map(
         (o) =>
-          `${OUTCOMES[o.outcome].label.toLowerCase()} ${o.difference >= 0 ? '+' : '−'}${formatDuration(Math.abs(Math.round(o.difference)))}`,
+          `${o.outcome === 'hrv' ? 'HRV' : OUTCOMES[o.outcome].label.toLowerCase()} ${o.difference >= 0 ? '+' : '−'}${
+            OUTCOMES[o.outcome].unit === 'min'
+              ? formatDuration(Math.abs(Math.round(o.difference)))
+              : `${Math.abs(Math.round(o.difference))} ${OUTCOMES[o.outcome].unit}`
+          }`,
       )
       .join(', ');
   if (pattern.early || worse.length === 0) {
@@ -209,7 +274,7 @@ function alcohol(nights: NightRecord[]): RuleEvaluation {
       status: 'notNeeded',
       reason: pattern.early
         ? `Too few nights to compare yet (${pattern.nightsWith} with alcohol, ${pattern.nightsWithout} without).`
-        : `You logged alcohol last evening, but in your data nights after alcohol weren’t worse (${describe(sleepOutcomes)} over ${pattern.nightsWith} nights). We don’t recommend changes your own data doesn’t support.`,
+        : `You logged alcohol last evening, but in your data nights after alcohol weren’t clearly worse (${describe(sleepOutcomes)} over ${pattern.nightsWith} nights). We don’t recommend changes your own data doesn’t support.`,
     };
   }
   const reason = `On the ${pattern.nightsWith} nights after you logged alcohol: ${describe(worse)} versus the ${pattern.nightsWithout} nights without.`;
@@ -220,8 +285,7 @@ function alcohol(nights: NightRecord[]): RuleEvaluation {
     recommendation: recommendation({
       id: 'r06',
       title: 'Give alcohol a buffer before bed',
-      action:
-        'If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.',
+      action: 'If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.',
       why: reason,
       sources: ['journal', 'watch'],
       evidence: [
@@ -332,27 +396,30 @@ function caffeine(nights: NightRecord[], answers: CheckInAnswers): RuleEvaluatio
 }
 
 /** r10: screens in the hour before bed. */
-function screens(answers: CheckInAnswers): RuleEvaluation {
+function screens(nights: NightRecord[], answers: CheckInAnswers): RuleEvaluation {
   const base = {
     id: 'r10',
     name: 'Morning daylight; dim screens in the evening',
     level: 'coach' as const,
   };
-  if (!answers.evening) {
+  // KG: "Screens in the hour before bed on most nights".
+  const most = onMostNights(recentDays(nights, answers).map((d) => habitOn(d, 'screens')));
+  if (!most) {
     return {
       ...base,
       status: 'needsData',
-      reason: 'Screen use isn’t in your past data; the evening check-in asks about it.',
+      reason:
+        'A few more evening check-ins will show whether screens are a regular part of your evenings.',
     };
   }
-  if (!picked(answers.evening, 'routine').includes('screens')) {
+  if (!most.met) {
     return {
       ...base,
       status: 'notNeeded',
-      reason: 'No phone or TV planned for the hour before bed.',
+      reason: `Screens in the hour before bed on ${most.yes} of the last ${most.of} evenings logged.`,
     };
   }
-  const reason = 'You plan to use your phone or TV in the hour before bed.';
+  const reason = `You used a phone or TV in the hour before bed on ${most.yes} of the last ${most.of} evenings logged.`;
   return {
     ...base,
     status: 'fired',
@@ -403,23 +470,34 @@ function naps(answers: CheckInAnswers): RuleEvaluation {
 }
 
 /** r02: work or study in the hour before bed. */
-function bedtimeRoutine(answers: CheckInAnswers): RuleEvaluation {
+function bedtimeRoutine(nights: NightRecord[], answers: CheckInAnswers): RuleEvaluation {
   const base = { id: 'r02', name: 'Build a relaxing bedtime routine', level: 'coach' as const };
-  if (!answers.evening) {
+  // KG: "Evening check-in: work / screens in the hour before bed on most nights".
+  const most = onMostNights(
+    recentDays(nights, answers).map((d) => {
+      const work = d.evening ? picked(d.evening, 'routine').includes('work') : undefined;
+      const screen = habitOn(d, 'screens');
+      return work === undefined && screen === undefined
+        ? undefined
+        : Boolean(work) || Boolean(screen);
+    }),
+  );
+  if (!most) {
     return {
       ...base,
       status: 'needsData',
-      reason: 'The evening check-in asks what you do before bed.',
+      reason:
+        'A few more evening check-ins will show what your hour before bed usually looks like.',
     };
   }
-  if (!picked(answers.evening, 'routine').includes('work')) {
+  if (!most.met) {
     return {
       ...base,
       status: 'notNeeded',
-      reason: 'Your plan for the hour before bed doesn’t include work or study.',
+      reason: `Work or screens in the hour before bed on ${most.yes} of the last ${most.of} evenings logged.`,
     };
   }
-  const reason = 'You plan to work or study in the hour before bed.';
+  const reason = `Your hour before bed had work or screens on ${most.yes} of the last ${most.of} evenings logged.`;
   return {
     ...base,
     status: 'fired',
@@ -437,19 +515,31 @@ function bedtimeRoutine(answers: CheckInAnswers): RuleEvaluation {
 }
 
 /** r03: trouble falling asleep, where stimulus control helps. */
-function bedAssociation(answers: CheckInAnswers): RuleEvaluation {
+function bedAssociation(nights: NightRecord[], answers: CheckInAnswers): RuleEvaluation {
   const base = { id: 'r03', name: 'Use the bed only for sleep and sex', level: 'coach' as const };
-  if (!answers.morning) {
+  // KG: "Takes a long time to fall asleep on most nights" (the morning answer "with difficulty").
+  const most = onMostNights(
+    recentDays(nights, answers).map((d) =>
+      typeof d.morning?.fellAsleep === 'string'
+        ? d.morning.fellAsleep === 'withDifficulty'
+        : undefined,
+    ),
+  );
+  if (!most) {
     return {
       ...base,
       status: 'needsData',
-      reason: 'The morning check-in asks how falling asleep went.',
+      reason: 'A few more morning check-ins will show how falling asleep usually goes.',
     };
   }
-  if (answers.morning.fellAsleep !== 'withDifficulty') {
-    return { ...base, status: 'notNeeded', reason: 'Falling asleep wasn’t difficult last night.' };
+  if (!most.met) {
+    return {
+      ...base,
+      status: 'notNeeded',
+      reason: `Falling asleep was difficult on ${most.yes} of the last ${most.of} nights logged.`,
+    };
   }
-  const reason = 'You said falling asleep was difficult last night.';
+  const reason = `Falling asleep was difficult on ${most.yes} of the last ${most.of} nights logged.`;
   return {
     ...base,
     status: 'fired',
@@ -550,8 +640,15 @@ function exercise(nights: NightRecord[], answers: CheckInAnswers): RuleEvaluatio
     name: 'Get regular exercise, and finish it well before bed',
     level: 'coach' as const,
   };
-  if (picked(answers.evening, 'beforeBed').includes('exercise')) {
-    const reason = 'You did hard exercise in the 2–3 hours before bed.';
+  // Late = hard exercise ending within LATE_EXERCISE_HOURS of bed, from the evening check-in or
+  // the watch's workouts last night (the same definition everywhere: habit-definitions.ts).
+  const ticked = Boolean(behaviorsFromCheckIn(answers.evening).lateExercise);
+  const last = nights[nights.length - 1]?.lastWorkout;
+  const watchLate = last && !last.light && last.hoursBeforeBed <= LATE_EXERCISE_HOURS ? last : null;
+  if (ticked || watchLate) {
+    const reason = ticked
+      ? `You did hard exercise in the ${LATE_EXERCISE_HOURS} hours before bed.`
+      : `Your watch recorded a ${watchLate!.minutes}-minute workout that ended at ${formatClock(watchLate!.end)}, ${formatDuration(Math.round(watchLate!.hoursBeforeBed * 60))} before you went to bed.`;
     return {
       ...base,
       status: 'fired',
@@ -559,10 +656,9 @@ function exercise(nights: NightRecord[], answers: CheckInAnswers): RuleEvaluatio
       recommendation: recommendation({
         id: 'r12',
         title: 'Finish workouts earlier',
-        action:
-          'Next time, stop strenuous exercise at least 3 hours before bed, and light exercise at least 1 hour before.',
+        action: `Next time, stop strenuous exercise at least ${LATE_EXERCISE_HOURS} hours before bed, and light exercise at least 1 hour before.`,
         why: `${reason} Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.`,
-        sources: ['journal'],
+        sources: ticked && watchLate ? ['journal', 'watch'] : ticked ? ['journal'] : ['watch'],
         learnTopic: 'exercise',
         tipAspect: 'timing',
       }),
@@ -671,20 +767,35 @@ function nicotine(answers: CheckInAnswers): RuleEvaluation {
 }
 
 /** r15: a stressful day, or stress kept the user up last night. */
-function stress(answers: CheckInAnswers): RuleEvaluation {
+function stress(nights: NightRecord[], answers: CheckInAnswers): RuleEvaluation {
   const base = { id: 'r15', name: 'Wind down stress before bed', level: 'coach' as const };
-  if (!answers.evening && !answers.morning) {
-    return { ...base, status: 'needsData', reason: 'The check-ins ask about stress.' };
+  // KG: "Stress rated high on several recent days" (quite / very stressed, or stress that
+  // disturbed sleep).
+  const several = onSeveralDays(
+    recentDays(nights, answers).map((d) => {
+      const level = d.evening?.stress;
+      const rated = typeof level === 'string' ? level === 'quite' || level === 'very' : undefined;
+      const night = d.morning ? picked(d.morning, 'disturbances').includes('stress') : undefined;
+      return rated === undefined && night === undefined
+        ? undefined
+        : Boolean(rated) || Boolean(night);
+    }),
+  );
+  if (!several) {
+    return {
+      ...base,
+      status: 'needsData',
+      reason: 'A few more check-ins will show how stressful your days have been.',
+    };
   }
-  const level = answers.evening?.stress;
-  const stressedDay = level === 'quite' || level === 'very';
-  const stressedNight = picked(answers.morning, 'disturbances').includes('stress');
-  if (!stressedDay && !stressedNight) {
-    return { ...base, status: 'notNeeded', reason: 'No high stress logged today.' };
+  if (!several.met) {
+    return {
+      ...base,
+      status: 'notNeeded',
+      reason: `High stress on ${several.yes} of the last ${several.of} days logged.`,
+    };
   }
-  const reason = stressedDay
-    ? `You said you felt ${level === 'very' ? 'very' : 'quite'} stressed today.`
-    : 'You said stress or worry disturbed your sleep last night.';
+  const reason = `You felt quite or very stressed on ${several.yes} of the last ${several.of} days logged.`;
   return {
     ...base,
     status: 'fired',
@@ -736,9 +847,12 @@ function clockWatching(answers: CheckInAnswers): RuleEvaluation {
   };
 }
 
-/** The tips list's shift-work note, when the user reported a night shift or caregiving. */
-export function scheduleNote(answers: CheckInAnswers): Tip | null {
-  return picked(answers.morning, 'disturbances').includes('shiftWork')
+/**
+ * The tips list's shift-work note: when the profile says night or rotating shifts, or the
+ * morning check-in reported a night shift or overnight caregiving.
+ */
+export function scheduleNote(answers: CheckInAnswers, shiftWorker = false): Tip | null {
+  return shiftWorker || picked(answers.morning, 'disturbances').includes('shiftWork')
     ? tipById('other_flag_2')
     : null;
 }
@@ -774,17 +888,17 @@ export function evaluateRules(nights: NightRecord[], answers: CheckInAnswers): R
     gradualShifts(nights),
     environment(answers),
     sanctuary(answers),
-    stress(answers),
+    stress(nights, answers),
     caffeine(nights, answers),
     caffeineDose(answers),
-    screens(answers),
+    screens(nights, answers),
     exercise(nights, answers),
     meals(answers),
     nicotine(answers),
     clockWatching(answers),
     naps(answers),
-    bedtimeRoutine(answers),
-    bedAssociation(answers),
+    bedtimeRoutine(nights, answers),
+    bedAssociation(nights, answers),
     medications(answers),
   ];
 }
@@ -828,11 +942,20 @@ const FALLBACK: Recommendation = recommendation({
   sources: ['journal'],
 });
 
-/** Today's focus and the other coach-level suggestions that also fired. */
-export function rankRecommendations(evaluations: RuleEvaluation[]) {
+/**
+ * Today's focus and the other coach-level suggestions that also fired. `goalRules` are the
+ * recommendations linked to the person's goals (goals.ts); they are moved to the front.
+ */
+export function rankRecommendations(evaluations: RuleEvaluation[], goalRules: string[] = []) {
+  // Recommendations that serve the person's goals come first; the fixed priority orders the rest.
+  const serves = (e: RuleEvaluation) => (goalRules.includes(e.id) ? 0 : 1);
   const fired = evaluations
     .filter((e) => e.status === 'fired' && e.level === 'coach' && e.recommendation)
-    .sort((a, b) => PRIORITY.indexOf(priorityKey(a)) - PRIORITY.indexOf(priorityKey(b)));
+    .sort(
+      (a, b) =>
+        serves(a) - serves(b) ||
+        PRIORITY.indexOf(priorityKey(a)) - PRIORITY.indexOf(priorityKey(b)),
+    );
   return {
     focus: fired[0]?.recommendation ?? FALLBACK,
     others: fired.slice(1).map((e) => e.recommendation as Recommendation),

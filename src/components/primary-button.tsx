@@ -18,6 +18,9 @@ export function PrimaryButton({ label, onPress, disabled }: PrimaryButtonProps) 
     <Pressable
       onPress={onPress}
       disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: Boolean(disabled) }}
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: theme.primary },
@@ -40,7 +43,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.two,
-    height: 56,
+    minHeight: 56,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.four,
     borderRadius: 28,
   },
   label: {

@@ -1,7 +1,9 @@
 import type { SymbolViewProps } from 'expo-symbols';
 
 import { TOLERANCE } from './alignment';
-import { sameParticipant, type DemoField } from './demo';
+import { LATE_EXERCISE_HOURS, MIN_EXERCISE_MINUTES } from './habit-definitions';
+import { getSource } from './source';
+import type { DataField } from './types';
 import type { Behavior, NightRecord, SelfReport, WatchNight } from './history';
 import { minutesBetween } from './sleep-math';
 
@@ -99,8 +101,13 @@ export const BEHAVIORS: Record<
   },
   exercise: {
     label: 'Exercise',
-    detail: '20+ minutes that day',
+    detail: `${MIN_EXERCISE_MINUTES}+ minutes that day`,
     icon: { ios: 'figure.run', android: 'directions_run', web: 'directions_run' },
+  },
+  lateExercise: {
+    label: 'Hard exercise near bedtime',
+    detail: `ended within ${LATE_EXERCISE_HOURS} h of bed`,
+    icon: { ios: 'figure.run.circle', android: 'sprint', web: 'sprint' },
   },
   screens: {
     label: 'Screens before bed',
@@ -122,7 +129,7 @@ export type OutcomeId = 'asleep' | 'deep' | 'restingHr' | 'hrv';
  */
 export const OUTCOMES: Record<
   OutcomeId,
-  { label: string; unit: string; field: DemoField; pick: (w: WatchNight) => number }
+  { label: string; unit: string; field: DataField; pick: (w: WatchNight) => number }
 > = {
   asleep: { label: 'Total sleep', unit: 'min', field: 'sleep', pick: (w) => w.asleepMinutes },
   deep: { label: 'Deep sleep', unit: 'min', field: 'sleep', pick: (w) => w.deepMinutes },
@@ -143,6 +150,10 @@ export type OutcomeComparison = {
   difference: number;
   /** difference relative to the "without" mean, for ranking. */
   relative: number;
+  /** Welch t statistic: the difference in units of the person's own night-to-night variation. */
+  t: number;
+  /** Big enough to matter (MIN_EFFECT) and beyond normal variation (T_CLEAR). */
+  clear: boolean;
 };
 
 export type BehaviorPattern = {
@@ -160,16 +171,40 @@ const MIN_NIGHTS = 4;
 /** Below this relative difference on every outcome, a habit shows no clear pattern. */
 export const MIN_EFFECT = 0.03;
 
+/**
+ * A difference must also stand out from the person's own night-to-night variation: |t| at least
+ * this. With a 3% bar alone, random habits looked like clear patterns for over 90% of people in
+ * the semi-synthetic validation (eval/semi-synthetic.ts), which calibrates this value.
+ */
+export const T_CLEAR = 2.5;
+
+/** Fewest nights on each side before a difference can count as clear. */
+const MIN_CLEAR_NIGHTS = 3;
+
 /** Largest relative difference across outcomes, used to rank patterns. */
 export function patternStrength(pattern: BehaviorPattern) {
-  return Math.max(...pattern.outcomes.map((o) => Math.abs(o.relative)));
+  return Math.max(0, ...pattern.outcomes.map((o) => Math.abs(o.relative)));
 }
 
+/** Whether Insights shows the habit as a clear pattern. */
+export const isClearPattern = (pattern: BehaviorPattern) => pattern.outcomes.some((o) => o.clear);
+
 const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
+const variance = (values: number[]) => {
+  const m = mean(values);
+  return values.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, values.length - 1);
+};
+
+/** Welch t for two groups of nights (0 when either side has fewer than two). */
+export function welch(a: number[], b: number[]) {
+  if (a.length < 2 || b.length < 2) return 0;
+  const se = Math.sqrt(variance(a) / a.length + variance(b) / b.length);
+  return se > 0 ? (mean(a) - mean(b)) / se : 0;
+}
 
 export function behaviorPatterns(nights: NightRecord[]): BehaviorPattern[] {
   const comparable = (Object.keys(OUTCOMES) as OutcomeId[]).filter((outcome) =>
-    sameParticipant(OUTCOMES[outcome].field, 'behaviors'),
+    getSource().comparable(OUTCOMES[outcome].field, 'behaviors'),
   );
 
   const patterns = (Object.keys(BEHAVIORS) as Behavior[]).flatMap((behavior) => {
@@ -180,17 +215,32 @@ export function behaviorPatterns(nights: NightRecord[]): BehaviorPattern[] {
     // A comparison needs at least one night on each side.
     if (withB.length === 0 || withoutB.length === 0) return [];
 
-    const outcomes = comparable.map((outcome) => {
+    const outcomes = comparable.flatMap((outcome) => {
       const pick = OUTCOMES[outcome].pick;
-      const withMean = mean(withB.map((night) => pick(night.watch)));
-      const withoutMean = mean(withoutB.map((night) => pick(night.watch)));
-      return {
-        outcome,
-        withMean,
-        withoutMean,
-        difference: withMean - withoutMean,
-        relative: (withMean - withoutMean) / withoutMean,
-      };
+      // Nights missing this measure are left out of it, not counted as zero.
+      const withValues = withB.map((night) => pick(night.watch)).filter(Number.isFinite);
+      const withoutValues = withoutB.map((night) => pick(night.watch)).filter(Number.isFinite);
+      if (withValues.length === 0 || withoutValues.length === 0) return [];
+      const withMean = mean(withValues);
+      const withoutMean = mean(withoutValues);
+      // A measure the device doesn't record (e.g. deep sleep without sleep stages) reads 0.
+      if (withoutMean === 0) return [];
+      const relative = (withMean - withoutMean) / withoutMean;
+      const t = welch(withValues, withoutValues);
+      return [
+        {
+          outcome,
+          withMean,
+          withoutMean,
+          difference: withMean - withoutMean,
+          relative,
+          t,
+          clear:
+            Math.abs(relative) >= MIN_EFFECT &&
+            Math.abs(t) >= T_CLEAR &&
+            Math.min(withValues.length, withoutValues.length) >= MIN_CLEAR_NIGHTS,
+        },
+      ];
     });
 
     return [
@@ -241,10 +291,15 @@ const OUTCOME_WORDS: Record<OutcomeId, { up: string; down: string }> = {
 
 /** e.g. "After alcohol near bedtime, your deep sleep was 19 min shorter and HRV 10 ms lower than on other nights." */
 export function patternTakeaway(pattern: BehaviorPattern): string {
-  const notable = pattern.outcomes.filter((o) => Math.abs(o.relative) >= MIN_EFFECT);
   const label =
     pattern.behavior === 'nap' ? 'a daytime nap' : BEHAVIORS[pattern.behavior].label.toLowerCase();
-  if (notable.length === 0) return `Nights after ${label} looked about the same as other nights.`;
+  const clear = pattern.outcomes.filter((o) => o.clear);
+  // Big enough to notice but within the person's usual ups and downs: show it, say so.
+  const possible = pattern.outcomes.filter((o) => !o.clear && Math.abs(o.relative) >= MIN_EFFECT);
+  if (clear.length === 0 && possible.length === 0) {
+    return `Nights after ${label} looked about the same as other nights.`;
+  }
+  const notable = clear.length > 0 ? clear : possible.slice(0, 2);
 
   const parts = notable.map((o) => {
     const { label: name, unit } = OUTCOMES[o.outcome];
@@ -254,5 +309,8 @@ export function patternTakeaway(pattern: BehaviorPattern): string {
   });
   const joined =
     parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0];
+  if (clear.length === 0) {
+    return `After ${label}, your ${joined} than on other nights, but that’s within your usual night-to-night ups and downs, so it may be chance. Keep logging to see if it holds.`;
+  }
   return `After ${label}, your ${joined} than on other nights.`;
 }

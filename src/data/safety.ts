@@ -7,6 +7,7 @@
 import type { NightRecord } from './history';
 import type { Answer } from './journal-questions';
 import { usualRange } from './sleep-math';
+import { getSource } from './source';
 import { tipById, tipText } from './tips';
 
 export type SafetyLevel = 'clear' | 'clinician' | 'urgent';
@@ -56,6 +57,15 @@ function shortSleep(nights: NightRecord[]): SafetyCheck {
 }
 
 function breathing(nights: NightRecord[]): SafetyCheck {
+  if (!getSource().hasField('respiratoryRate')) {
+    return {
+      id: 'breathing',
+      label: 'Breathing rate during sleep',
+      level: 'clinician',
+      status: 'pending',
+      detail: 'Your device doesn’t record breathing rate during sleep.',
+    };
+  }
   const values = nights.map((n) => n.watch.respiratoryRate);
   const range = usualRange(values.slice(0, -5));
   const high = values.slice(-5).filter((v) => v > range.high).length;
@@ -72,6 +82,15 @@ function breathing(nights: NightRecord[]): SafetyCheck {
 }
 
 function restingHeartRate(nights: NightRecord[]): SafetyCheck {
+  if (!getSource().hasField('restingHr')) {
+    return {
+      id: 'restingHr',
+      label: 'Resting heart rate',
+      level: 'clinician',
+      status: 'pending',
+      detail: 'Your device doesn’t record resting heart rate.',
+    };
+  }
   const values = nights.map((n) => n.watch.restingHr);
   const { mean } = usualRange(values.slice(0, -3));
   const raised = values.slice(-3).every((v) => v >= mean + RHR_RISE_BPM);
@@ -84,6 +103,12 @@ function restingHeartRate(nights: NightRecord[]): SafetyCheck {
       ? `At least ${RHR_RISE_BPM} bpm above your usual for the last 3 nights. Contact a clinician; seek urgent care for chest pain.`
       : `No sustained rise above your usual ${Math.round(mean)} bpm.`,
   };
+}
+
+/** Crisis language in free text (journal notes, questions to the coach). */
+export function mentionsCrisis(text: string) {
+  const lower = text.toLowerCase();
+  return CRISIS_PHRASES.some((phrase) => lower.includes(phrase));
 }
 
 function journalNotes(morning: Record<string, Answer> | undefined): SafetyCheck {

@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
 import { FontFamily, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-import { useTour, type Rect } from './tour-context';
+import { useTour, type Rect, type TourStep } from './tour-context';
 
 /** Space kept around the highlighted element. */
 const PADDING = 8;
@@ -17,6 +17,18 @@ const GAP = 14;
 const CARD_ROOM = 220;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const FADE_OUT_MS = 120;
+const FADE_IN_MS = 180;
+const useNativeDriver = Platform.OS !== 'web';
+
+const fadeTo = (value: Animated.Value, toValue: number, duration: number) =>
+  new Promise<void>((resolve) =>
+    Animated.timing(value, { toValue, duration, useNativeDriver }).start(() => resolve()),
+  );
+
+/** What the overlay is showing: a step once its target has been measured. */
+type Shown = { run: number; index: number; count: number; data: TourStep; rect: Rect | null };
 
 /** Rectangle with a rounded hole, drawn with the even-odd rule so the hole stays clear. */
 function spotlightPath(width: number, height: number, hole: Rect) {
@@ -39,15 +51,21 @@ export function TourOverlay() {
   const tour = useTour();
   const theme = useTheme();
   const { width, height } = useWindowDimensions();
-  // The measured spotlight, tagged with its step so a new step never shows the old one.
-  const [measured, setMeasured] = useState<{ index: number; rect: Rect | null } | null>(null);
+  // The step on screen. It only changes once the next target is measured, so moving between
+  // steps never shows an empty or centred card in between (that was the flash).
+  const [shown, setShown] = useState<Shown | null>(null);
+  const [fade] = useState(() => new Animated.Value(0));
   const step = tour.step;
 
-  // Bring the target into view, then measure where it ended up.
+  // Fade the card out, bring the next target into view, measure it, then fade back in.
   useEffect(() => {
-    if (!step) return;
+    if (!step) {
+      fade.setValue(0);
+      return;
+    }
     let cancelled = false;
     (async () => {
+      await fadeTo(fade, 0, FADE_OUT_MS);
       const target = step.target;
       let rect = target ? await target.measure() : null;
       if (rect && target?.scrollBy) {
@@ -60,8 +78,11 @@ export function TourOverlay() {
         }
       }
       if (cancelled) return;
-      setMeasured({
+      setShown({
+        run: step.run,
         index: step.index,
+        count: step.count,
+        data: step.data,
         rect: rect && {
           x: rect.x - PADDING,
           y: rect.y - PADDING,
@@ -70,15 +91,19 @@ export function TourOverlay() {
           height: Math.min(rect.height, height * 0.42) + PADDING * 2,
         },
       });
+      fadeTo(fade, 1, FADE_IN_MS);
     })();
     return () => {
       cancelled = true;
     };
-  }, [step, height]);
+  }, [step, height, fade]);
 
   if (!step) return null;
 
-  const hole = measured?.index === step.index ? measured.rect : null;
+  // Nothing from an earlier run of the tour is shown; until the first step is measured the
+  // screen is just dimmed.
+  const current = shown && shown.run === step.run ? shown : null;
+  const hole = current?.rect ?? null;
 
   const cardWidth = Math.min(width - Spacing.three * 2, CARD_MAX_WIDTH);
   const below = !hole || height - (hole.y + hole.height) >= CARD_ROOM || hole.y < CARD_ROOM;
@@ -93,7 +118,7 @@ export function TourOverlay() {
     : below
       ? { top: hole.y + hole.height + GAP }
       : { bottom: height - hole.y + GAP };
-  const last = step.index === step.count - 1;
+  const last = current ? current.index === current.count - 1 : false;
 
   return (
     <View style={StyleSheet.absoluteFill} accessibilityViewIsModal>
@@ -108,70 +133,73 @@ export function TourOverlay() {
       {/* Taps on the dimmed area do nothing, so the screen underneath can't be used mid-tour. */}
       <Pressable style={StyleSheet.absoluteFill} accessibilityElementsHidden />
       {hole && (
-        <View
+        <Animated.View
           pointerEvents="none"
           style={[
             styles.ring,
-            { left: hole.x, top: hole.y, width: hole.width, height: hole.height },
+            { left: hole.x, top: hole.y, width: hole.width, height: hole.height, opacity: fade },
           ]}
         />
       )}
 
-      <View
-        style={[
-          styles.card,
-          { width: cardWidth, left: cardLeft, backgroundColor: theme.backgroundElement },
-          cardPosition,
-        ]}>
-        {hole && (
-          <View
-            style={[
-              styles.arrow,
-              below ? styles.arrowUp : styles.arrowDown,
-              { left: arrowLeft, backgroundColor: theme.backgroundElement },
-            ]}
-          />
-        )}
-        <ThemedText type="smallBold" themeColor="accent">
-          {step.index + 1} of {step.count}
-        </ThemedText>
-        <ThemedText type="heading">{step.data.title}</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          {step.data.body}
-        </ThemedText>
-        <View style={styles.actions}>
-          <Pressable onPress={tour.stop} accessibilityRole="button" hitSlop={8}>
-            <ThemedText type="smallBold" themeColor="textSecondary">
-              Skip tour
-            </ThemedText>
-          </Pressable>
-          <View style={styles.flex} />
-          {step.index > 0 && (
+      {current && (
+        <Animated.View
+          style={[
+            styles.card,
+            { opacity: fade },
+            { width: cardWidth, left: cardLeft, backgroundColor: theme.backgroundElement },
+            cardPosition,
+          ]}>
+          {hole && (
+            <View
+              style={[
+                styles.arrow,
+                below ? styles.arrowUp : styles.arrowDown,
+                { left: arrowLeft, backgroundColor: theme.backgroundElement },
+              ]}
+            />
+          )}
+          <ThemedText type="smallBold" themeColor="accent">
+            {current.index + 1} of {current.count}
+          </ThemedText>
+          <ThemedText type="heading">{current.data.title}</ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            {current.data.body}
+          </ThemedText>
+          <View style={styles.actions}>
+            <Pressable onPress={tour.stop} accessibilityRole="button" hitSlop={8}>
+              <ThemedText type="smallBold" themeColor="textSecondary">
+                Skip tour
+              </ThemedText>
+            </Pressable>
+            <View style={styles.flex} />
+            {current.index > 0 && (
+              <Pressable
+                onPress={tour.back}
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.button,
+                  { backgroundColor: theme.backgroundSelected },
+                  pressed && styles.pressed,
+                ]}>
+                <ThemedText type="smallBold">Back</ThemedText>
+              </Pressable>
+            )}
             <Pressable
-              onPress={tour.back}
+              onPress={tour.next}
               accessibilityRole="button"
               style={({ pressed }) => [
                 styles.button,
-                { backgroundColor: theme.backgroundSelected },
+                { backgroundColor: theme.primary },
                 pressed && styles.pressed,
               ]}>
-              <ThemedText type="smallBold">Back</ThemedText>
+              <ThemedText style={[styles.buttonText, { color: theme.onPrimary }]}>
+                {last ? 'Done' : 'Next'}
+              </ThemedText>
             </Pressable>
-          )}
-          <Pressable
-            onPress={tour.next}
-            accessibilityRole="button"
-            style={({ pressed }) => [
-              styles.button,
-              { backgroundColor: theme.primary },
-              pressed && styles.pressed,
-            ]}>
-            <ThemedText style={[styles.buttonText, { color: theme.onPrimary }]}>
-              {last ? 'Done' : 'Next'}
-            </ThemedText>
-          </Pressable>
-        </View>
-      </View>
+          </View>
+        </Animated.View>
+      )}
     </View>
   );
 }

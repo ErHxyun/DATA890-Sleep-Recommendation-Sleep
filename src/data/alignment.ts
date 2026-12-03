@@ -1,4 +1,7 @@
+import { behaviorsFromCheckIn, LATE_EXERCISE_HOURS, type NightWorkout } from './habit-definitions';
 import type { Answer } from './journal-questions';
+import { dayKey, type DayCheckIns } from './journal-store';
+import type { NightsSource } from './source';
 import {
   asleepMinutes,
   formatClock,
@@ -34,9 +37,29 @@ function signedCount(count: number) {
   return `${count > 0 ? '+' : '−'}${Math.abs(count)}`;
 }
 
+/** Last evening's check-in answer about late exercise and the watch's last workout before bed. */
+export type LateExerciseInput = {
+  ticked: boolean | undefined;
+  workout: NightWorkout | null | undefined;
+};
+
+/** For the night that just ended: what yesterday's evening check-in said and what the watch saw. */
+export function lastNightExercise(
+  source: NightsSource,
+  log: Record<string, DayCheckIns>,
+): LateExerciseInput {
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  return {
+    ticked: behaviorsFromCheckIn(log[dayKey(yesterday)]?.evening?.answers).lateExercise,
+    workout: source.nights[source.nights.length - 1]?.lastWorkout,
+  };
+}
+
 export function alignMorningCheckIn(
   answers: Record<string, Answer>,
   night: NightSummary,
+  exercise?: LateExerciseInput,
 ): AlignmentRow[] {
   // The device's own wake count, which leaves out the brief blips people don't notice.
   const watchWakings = night.wakings;
@@ -99,6 +122,24 @@ export function alignMorningCheckIn(
       self: formatDuration(nightWaking.minutes),
       watch: formatDuration(watchAwakeMinutes),
       difference: agrees ? '' : formatSignedMinutes(diff),
+      agrees,
+    });
+  }
+
+  // Hard exercise close to bed: last evening's check-in vs the watch's workouts, by the same
+  // definition (habit-definitions.ts). Only when both exist (the demo has no workouts).
+  if (exercise && exercise.ticked !== undefined && exercise.workout !== undefined) {
+    const w = exercise.workout;
+    const watchLate = Boolean(w && !w.light && w.hoursBeforeBed <= LATE_EXERCISE_HOURS);
+    const agrees = watchLate === exercise.ticked;
+    rows.push({
+      id: 'lateExercise',
+      label: `Hard exercise in the ${LATE_EXERCISE_HOURS} h before bed`,
+      self: exercise.ticked ? 'Yes' : 'No',
+      watch: !w
+        ? 'No workout'
+        : `${watchLate ? 'Yes' : 'No'}, ended ${formatClock(w.end)}${w.light ? ' (light)' : ''}`,
+      difference: agrees ? '' : exercise.ticked ? 'said yes' : 'said no',
       agrees,
     });
   }

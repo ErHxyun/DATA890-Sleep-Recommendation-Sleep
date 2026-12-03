@@ -1,3 +1,5 @@
 node_modules/
 logs/
 .env
+.azure-app
+.selector-access-key

@@ -1,13 +1,13 @@
-# Sleep by Science — Web Interface
+# SleepScience
 
 Front-end prototype for the DATA 890 project: an evidence-based sleep coaching app that combines
 Apple Watch data with a self-reported sleep journal.
 
-Built with [Expo](https://expo.dev) (React Native + TypeScript), so it runs on the web for demos
-and can be built for iPhone without a Mac using EAS Build.
+Built with [Expo](https://expo.dev) (React Native + TypeScript): the same code runs on the web
+for demos and as an iPhone app that reads Apple Health.
 
-> Nothing is read from HealthKit yet. The app runs on a demo user built from two public
-> datasets (see [Demo data](#demo-data)).
+On the web (and until someone connects Apple Health on iPhone) the app runs on a demo user built
+from two public datasets (see [Demo data](#demo-data)).
 
 ## Run it
 
@@ -19,8 +19,25 @@ npm run web
 Then open http://localhost:8081. In the browser's dev tools, switch to a phone-sized viewport
 for the intended layout.
 
-To try it on an iPhone, install **Expo Go**, run `npx expo start`, and scan the QR code
-(phone and computer on the same Wi-Fi).
+## Run it on iPhone (Apple Health)
+
+Apple Health only works in a native build (not the web, not Expo Go). On a Mac with Xcode
+(opened once so it installs the iOS platform) and CocoaPods:
+
+```bash
+npx expo run:ios                 # iOS Simulator
+npx expo run:ios --device        # your iPhone, connected by cable
+```
+
+The first run generates `ios/` (gitignored) from `app.json`, installs pods and builds. For a
+real iPhone, Xcode needs your Apple ID under Settings → Accounts; a free account works for your
+own phone (re-sign every 7 days), TestFlight needs a paid Apple Developer account.
+
+On the Today tab, **Connect Apple Health** shows Apple's permission sheet (read-only: sleep, HRV,
+resting heart rate, breathing rate, wrist temperature, workouts). With at least 7 nights of sleep
+data the app switches from the demo to those nights, and loads them automatically on later
+launches. In the Simulator, add sleep samples in the Health app first.
+How nights are built from Health samples: `src/data/healthkit-nights.ts`.
 
 **Live demo:** https://erhxyun.github.io/DATA890-Sleep-Recommendation-Sleep/ — rebuilt and
 redeployed automatically on every push to `Xiyun-Web-Interface`
@@ -57,7 +74,10 @@ src/
   data/
     types.ts               Data shapes, named after the HealthKit types they mirror
     demo.ts, demo/         Demo user (generated JSON) and which dataset each field came from
-    history.ts             The nights the app works with: demo nights + today's check-in
+    source.ts              Where nights come from: demo user or Apple Health
+    healthkit.ios.ts       Apple Health queries (healthkit.ts: web/Android stand-in)
+    healthkit-nights.ts    Turns Health samples into nights (sources, naps, missing vitals)
+    history.ts             The nights the app works with: current source + today's check-in
     recommend.ts           Rules that pick today's focus (first version of the rule engine)
     selector.ts            Packs the fired rules + evidence for the selector, checks its answer
     tips.ts, tips.json     Clinical tips library (generated from knowledge-graph/tips.csv)
@@ -71,6 +91,7 @@ src/
 pipeline/
   build_demo_user.py   Builds src/data/demo/demo-user.json from the public datasets
 server/                AI recommendation selector service (see server/README.md)
+eval/                  Selector evaluation: rules vs heuristic vs model (see eval/README.md)
 scripts/
   build-knowledge.mjs  Builds src/data/tips.json and kg.json from knowledge-graph/ (npm run knowledge)
 knowledge-graph/       Clinical knowledge map as tables (nodes, edges, recommendations)

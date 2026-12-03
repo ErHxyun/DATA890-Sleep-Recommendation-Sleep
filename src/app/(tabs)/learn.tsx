@@ -7,53 +7,21 @@ import { IconCircle } from '@/components/icon-circle';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { Palette, Spacing } from '@/constants/theme';
-import { buildHistory } from '@/data/history';
-import { useCheckIns } from '@/data/journal-store';
 import { LEARN_TOPICS, type LearnTopic } from '@/data/learn';
-import { evaluateRules } from '@/data/recommend';
+import { useRecommendationPlan } from '@/hooks/use-recommendation-plan';
 import { useTheme } from '@/hooks/use-theme';
 
 /** Topics as a two-column grid; each opens its own page with the video and full text. */
 export default function LearnScreen() {
-  const theme = useTheme();
-  const checkIns = useCheckIns();
-  const fired = new Set(
-    evaluateRules(buildHistory(checkIns.morning?.answers), {
-      morning: checkIns.morning?.answers,
-      evening: checkIns.evening?.answers,
-    })
-      .filter((e) => e.status === 'fired')
-      .map((e) => e.id),
-  );
+  // The same rule results as Today and Coach.
+  const { evaluations } = useRecommendationPlan();
+  const fired = new Set(evaluations.filter((e) => e.status === 'fired').map((e) => e.id));
   const forYou = LEARN_TOPICS.filter((t) => t.rules.some((rule) => fired.has(rule)));
   const rest = LEARN_TOPICS.filter((t) => !forYou.includes(t));
 
   return (
     <Screen title="Learn" subtitle="How sleep works">
-      <Pressable
-        onPress={() => router.push('/guide')}
-        accessibilityRole="button"
-        style={({ pressed }) => pressed && styles.pressed}>
-        <Card style={styles.guideCard}>
-          <IconCircle
-            icon={{ ios: 'questionmark', android: 'question_mark', web: 'question_mark' }}
-            background={theme.primary}
-            color={theme.onPrimary}
-            size={40}
-          />
-          <View style={styles.flex}>
-            <ThemedText type="smallBold">New here? How to use Sleep by Science</ThemedText>
-            <ThemedText type="small" themeColor="textSecondary">
-              Getting started, how to track, and what each screen does.
-            </ThemedText>
-          </View>
-          <SymbolView
-            name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
-            size={16}
-            tintColor={theme.textSecondary}
-          />
-        </Card>
-      </Pressable>
+      {/* The guide stays one tap away: the ? button in the header. */}
 
       {forYou.length > 0 && (
         <>
@@ -126,11 +94,6 @@ function TopicTile({ topic, highlighted }: { topic: LearnTopic; highlighted: boo
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
-  },
-  guideCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.three,
   },
   sectionTitle: {
     marginTop: Spacing.two,

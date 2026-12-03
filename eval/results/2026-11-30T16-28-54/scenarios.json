@@ -1,0 +1,5455 @@
+[
+  {
+    "id": "s01",
+    "nights": 23,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T03:30:00.000Z",
+        "outOfBed": "2026-11-30T12:15:00.000Z",
+        "fellAsleep": "afterSomeTime",
+        "nightWaking": {
+          "times": 3,
+          "minutes": 30
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 6
+        },
+        "disturbances": [
+          "noise",
+          "light"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "morning"
+        ],
+        "caffeineAmount": {
+          "drinks": 2
+        },
+        "exercise": [
+          "evening"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "slight",
+        "mood": "unpleasant",
+        "stress": "very",
+        "mealTimes": "usual",
+        "nicotine": "day",
+        "beforeBed": [
+          "alcohol"
+        ],
+        "routine": [
+          "reading",
+          "screens",
+          "bath",
+          "relaxation"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r10": "down"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 23,
+        "lastWeek": {
+          "averageSleepMinutes": 362,
+          "averageDeepMinutes": 71,
+          "bedtimeSpreadMinutes": 112
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "afterSomeTime",
+          "wokeFeeling": "refreshed",
+          "stress": "very",
+          "mood": "unpleasant",
+          "dozeOff": "slight"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r07",
+          "title": "Make your bedroom cooler, darker and quieter",
+          "action": "Tonight, turn off the TV and other noisy appliances in the bedroom.",
+          "why": "You said noise and light disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try setting temperature to no higher than 72 F.",
+            "Try setting temp to no higher than 68.",
+            "Try setting temp to no higher than 65."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r15",
+          "title": "Calm your mind before bed",
+          "action": "Tonight, try a calming bedtime routine with a few minutes of meditation or slow breathing.",
+          "why": "You said you felt very stressed today. Stress keeps the body alert, which makes it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Stress (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r10",
+          "title": "Dim screens in the last hour",
+          "action": "Tonight, limit light and screens during the hour before bed.",
+          "why": "You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "down"
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 17,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 26,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 14,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.8,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r04",
+        "r07",
+        "r15",
+        "r10",
+        "r12",
+        "r14"
+      ]
+    }
+  },
+  {
+    "id": "s02",
+    "nights": 14,
+    "answers": {
+      "evening": {
+        "caffeineTiming": [
+          "afternoon",
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 2
+        },
+        "exercise": [
+          "afternoon",
+          "evening"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "high",
+        "mood": "veryPleasant",
+        "stress": "very",
+        "mealTimes": "irregular",
+        "nicotine": "no",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 14,
+        "lastWeek": {
+          "averageSleepMinutes": 375,
+          "averageDeepMinutes": 71,
+          "bedtimeSpreadMinutes": 29
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "stress": "very",
+          "mood": "veryPleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 29 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r15",
+          "title": "Calm your mind before bed",
+          "action": "Tonight, try a calming bedtime routine with a few minutes of meditation or slow breathing.",
+          "why": "You said you felt very stressed today. Stress keeps the body alert, which makes it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Stress (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:45 PM, at least 8 hours before your usual 11:59 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 4,
+            "nightsWithout": 10,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 24.6,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 14.9,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r13",
+          "title": "Eat at regular times",
+          "action": "Try to eat regular meals at about the same times each day.",
+          "why": "You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Meals / diet (associated_with) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r04",
+        "r01",
+        "r15",
+        "r09",
+        "r12",
+        "r13"
+      ]
+    }
+  },
+  {
+    "id": "s03",
+    "nights": 22,
+    "answers": {
+      "evening": {
+        "caffeineTiming": [
+          "afternoon"
+        ],
+        "caffeineAmount": {
+          "drinks": 0
+        },
+        "exercise": [
+          "none"
+        ],
+        "nap": {
+          "minutes": 5
+        },
+        "dozeOff": "high",
+        "mood": "veryUnpleasant",
+        "stress": "notAtAll",
+        "mealTimes": "irregular",
+        "nicotine": "no",
+        "beforeBed": [
+          "alcohol"
+        ],
+        "routine": [
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r04": "up"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 22,
+        "lastWeek": {
+          "averageSleepMinutes": 360,
+          "averageDeepMinutes": 74,
+          "bedtimeSpreadMinutes": 112
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "stress": "notAtAll",
+          "mood": "veryUnpleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "up"
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:42 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 16,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 26.2,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 12.7,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.7,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r13",
+          "title": "Eat at regular times",
+          "action": "Try to eat regular meals at about the same times each day.",
+          "why": "You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Meals / diet (associated_with) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r04",
+        "r09",
+        "r12",
+        "r13"
+      ]
+    }
+  },
+  {
+    "id": "s04",
+    "nights": 14,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T03:15:00.000Z",
+        "outOfBed": "2026-11-30T12:45:00.000Z",
+        "fellAsleep": "easily",
+        "nightWaking": {
+          "times": 1,
+          "minutes": 5
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 7.25
+        },
+        "disturbances": [
+          "bed"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "morning",
+          "afternoon",
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 1
+        },
+        "exercise": [
+          "evening"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "high",
+        "mood": "pleasant",
+        "stress": "aLittle",
+        "mealTimes": "usual",
+        "nicotine": "day",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "reading"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r04": "up",
+      "r09": "up",
+      "r12": "down"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 14,
+        "lastWeek": {
+          "averageSleepMinutes": 375,
+          "averageDeepMinutes": 71,
+          "bedtimeSpreadMinutes": 29
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "easily",
+          "wokeFeeling": "refreshed",
+          "stress": "aLittle",
+          "mood": "pleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "up"
+        },
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 29 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r11",
+          "title": "Make your bedroom a sleep sanctuary",
+          "action": "Check that your mattress and pillow are comfortable and supportive; a memory-foam topper or pillow is an inexpensive upgrade.",
+          "why": "You said an uncomfortable bed or pillow disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:45 PM, at least 8 hours before your usual 11:59 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": "up"
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 4,
+            "nightsWithout": 10,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 24.6,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 14.9,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": "down"
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r04",
+        "r01",
+        "r11",
+        "r09",
+        "r12",
+        "r14"
+      ]
+    }
+  },
+  {
+    "id": "s05",
+    "nights": 27,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T05:15:00.000Z",
+        "outOfBed": "2026-11-30T12:00:00.000Z",
+        "fellAsleep": "easily",
+        "nightWaking": {
+          "times": 3,
+          "minutes": 5
+        },
+        "clockChecking": "clock",
+        "totalSleep": {
+          "hours": 5.25
+        },
+        "disturbances": [
+          "stress"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 4
+        },
+        "exercise": [
+          "afternoon"
+        ],
+        "nap": {
+          "minutes": 15
+        },
+        "dozeOff": "high",
+        "mood": "unpleasant",
+        "stress": "very",
+        "mealTimes": "usual",
+        "nicotine": "day",
+        "beforeBed": [
+          "exercise"
+        ],
+        "routine": [
+          "work",
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 27,
+        "lastWeek": {
+          "averageSleepMinutes": 396,
+          "averageDeepMinutes": 80,
+          "bedtimeSpreadMinutes": 49
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 6,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "easily",
+          "wokeFeeling": "refreshed",
+          "stress": "very",
+          "mood": "unpleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 9:17 PM to 11:50 PM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 2h 7m, from 9:17 PM to 11:24 PM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r15",
+          "title": "Calm your mind before bed",
+          "action": "Tonight, try a calming bedtime routine with a few minutes of meditation or slow breathing.",
+          "why": "You said you felt very stressed today. Stress keeps the body alert, which makes it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Stress (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:15 PM, at least 8 hours before your usual 11:24 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r17",
+          "title": "Cut back on caffeine",
+          "action": "Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.",
+          "why": "You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink).",
+            "Try no more than 1 regular cup of coffee (or 100mg).",
+            "Try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r16",
+          "title": "Stop checking the time at night",
+          "action": "Use an alarm clock with dim red or amber numbers, and try not to check it during the night.",
+          "why": "You looked at the clock when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Additional habits (e.g. clock watching) (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Finish workouts earlier",
+          "action": "Next time, stop strenuous exercise at least 3 hours before bed, and light exercise at least 1 hour before.",
+          "why": "You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 21,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 15.9,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 9.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.9,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r02",
+          "title": "Give yourself a wind-down hour",
+          "action": "Stop work an hour before bed and switch to something calm, like reading or a shower.",
+          "why": "You plan to work or study in the hour before bed.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Routine / consistency (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r04",
+        "r15",
+        "r09",
+        "r17",
+        "r16",
+        "r12",
+        "r14",
+        "r02"
+      ]
+    }
+  },
+  {
+    "id": "s06",
+    "nights": 15,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T03:15:00.000Z",
+        "outOfBed": "2026-11-30T13:30:00.000Z",
+        "fellAsleep": "withDifficulty",
+        "nightWaking": {
+          "times": 2,
+          "minutes": 15
+        },
+        "clockChecking": "phone",
+        "totalSleep": {
+          "hours": 6
+        },
+        "disturbances": [
+          "noise",
+          "devices"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "somewhatRefreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "morning",
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 1
+        },
+        "exercise": [
+          "none"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "high",
+        "mood": "unpleasant",
+        "stress": "aLittle",
+        "mealTimes": "irregular",
+        "nicotine": "evening",
+        "beforeBed": [
+          "heavyMeal"
+        ],
+        "routine": [
+          "bath"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 15,
+        "lastWeek": {
+          "averageSleepMinutes": 378,
+          "averageDeepMinutes": 80,
+          "bedtimeSpreadMinutes": 29
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 4,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "withDifficulty",
+          "wokeFeeling": "somewhatRefreshed",
+          "stress": "aLittle",
+          "mood": "unpleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 29 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r07",
+          "title": "Make your bedroom cooler, darker and quieter",
+          "action": "Tonight, turn off the TV and other noisy appliances in the bedroom.",
+          "why": "You said noise disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try setting temperature to no higher than 72 F.",
+            "Try setting temp to no higher than 68.",
+            "Try setting temp to no higher than 65."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r11",
+          "title": "Make your bedroom a sleep sanctuary",
+          "action": "Move the TV, laptop and other non-sleep activities out of the bedroom, or as far from the bed as you can.",
+          "why": "You said phones, TV or other devices disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:40 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r16",
+          "title": "Stop checking the time at night",
+          "action": "Tonight, try leaving your phone outside the bedroom while you sleep.",
+          "why": "You picked up your phone when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Additional habits (e.g. clock watching) (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r13",
+          "title": "Finish heavy meals earlier",
+          "action": "Tomorrow, finish heavy meals at least 2 to 3 hours before bed.",
+          "why": "You had a heavy meal in the 2–3 hours before bed. Meal timing is one of the signals your body clock follows.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Meals / diet (associated_with) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r03",
+          "title": "If you can’t sleep, get up",
+          "action": "If you’re still awake after about 20 minutes, get up and do something calm in dim light, then return when sleepy.",
+          "why": "You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r04",
+        "r01",
+        "r07",
+        "r11",
+        "r09",
+        "r16",
+        "r13",
+        "r14",
+        "r03"
+      ]
+    }
+  },
+  {
+    "id": "s07",
+    "nights": 16,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T04:15:00.000Z",
+        "outOfBed": "2026-11-30T11:45:00.000Z",
+        "fellAsleep": "easily",
+        "nightWaking": {
+          "times": 3,
+          "minutes": 25
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 7.25
+        },
+        "disturbances": [
+          "nothing"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "somewhatRefreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "none"
+        ],
+        "caffeineAmount": {
+          "drinks": 0
+        },
+        "exercise": [
+          "morning",
+          "afternoon"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "slight",
+        "mood": "veryPleasant",
+        "stress": "notAtAll",
+        "mealTimes": "usual",
+        "nicotine": "evening",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "relaxation"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 16,
+        "lastWeek": {
+          "averageSleepMinutes": 379,
+          "averageDeepMinutes": 83,
+          "bedtimeSpreadMinutes": 28
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 4,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "easily",
+          "wokeFeeling": "somewhatRefreshed",
+          "stress": "notAtAll",
+          "mood": "veryPleasant",
+          "dozeOff": "slight"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r06",
+          "title": "Give alcohol a buffer before bed",
+          "action": "If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.",
+          "why": "On the 6 nights after you logged alcohol: total sleep −13m versus the 10 nights without.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Alcohol (increases) → Sleep drive (increases) → Sleep",
+            "Alcohol (disrupts) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 6,
+            "nightsWithout": 10,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": -13.2,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 1.8,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Limit drinking to at least 1 hour prior to bedtime (no more than 1-2 drinks/day).",
+            "Limit to no more than 1 drink/day, and no later than 3 hours prior to bedtime.",
+            "Try no drinking at all."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r06",
+        "r04",
+        "r01",
+        "r14"
+      ]
+    }
+  },
+  {
+    "id": "s08",
+    "nights": 22,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T04:45:00.000Z",
+        "outOfBed": "2026-11-30T12:45:00.000Z",
+        "fellAsleep": "withDifficulty",
+        "nightWaking": {
+          "times": 4,
+          "minutes": 0
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 6.5
+        },
+        "disturbances": [
+          "nothing"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "afternoon"
+        ],
+        "caffeineAmount": {
+          "drinks": 4
+        },
+        "exercise": [
+          "none"
+        ],
+        "nap": {
+          "minutes": 50
+        },
+        "dozeOff": "slight",
+        "mood": "pleasant",
+        "stress": "aLittle",
+        "mealTimes": "usual",
+        "nicotine": "evening",
+        "beforeBed": [
+          "caffeine",
+          "exercise"
+        ],
+        "routine": [
+          "relaxation",
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 22,
+        "lastWeek": {
+          "averageSleepMinutes": 360,
+          "averageDeepMinutes": 74,
+          "bedtimeSpreadMinutes": 112
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "withDifficulty",
+          "wokeFeeling": "refreshed",
+          "stress": "aLittle",
+          "mood": "pleasant",
+          "dozeOff": "slight"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:42 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r17",
+          "title": "Cut back on caffeine",
+          "action": "Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.",
+          "why": "You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink).",
+            "Try no more than 1 regular cup of coffee (or 100mg).",
+            "Try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Finish workouts earlier",
+          "action": "Next time, stop strenuous exercise at least 3 hours before bed, and light exercise at least 1 hour before.",
+          "why": "You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 16,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 26.2,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 12.7,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.7,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r05",
+          "title": "Keep naps short",
+          "action": "If you nap, set an alarm for 20 minutes or less, and nap no later than 3 PM.",
+          "why": "You napped for 50m today. Long naps use up the sleep pressure you need at night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Naps (decreases) → Sleep drive (increases) → Sleep",
+            "Naps (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Less than or equal to 20 minutes.",
+            "10-15 minutes.",
+            "Try 30 minutes.",
+            "No naps."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r03",
+          "title": "If you can’t sleep, get up",
+          "action": "If you’re still awake after about 20 minutes, get up and do something calm in dim light, then return when sleepy.",
+          "why": "You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r12",
+        "r14",
+        "r05",
+        "r03"
+      ]
+    }
+  },
+  {
+    "id": "s09",
+    "nights": 20,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T04:15:00.000Z",
+        "outOfBed": "2026-11-30T12:30:00.000Z",
+        "fellAsleep": "easily",
+        "nightWaking": {
+          "times": 0,
+          "minutes": 15
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 6.5
+        },
+        "disturbances": [
+          "temperature"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "somewhatRefreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "morning",
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 2
+        },
+        "exercise": [
+          "none"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "slight",
+        "mood": "veryUnpleasant",
+        "stress": "quite",
+        "mealTimes": "usual",
+        "nicotine": "no",
+        "beforeBed": [
+          "exercise"
+        ],
+        "routine": [
+          "bath"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 20,
+        "lastWeek": {
+          "averageSleepMinutes": 339,
+          "averageDeepMinutes": 76,
+          "bedtimeSpreadMinutes": 91
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 6,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "easily",
+          "wokeFeeling": "somewhatRefreshed",
+          "stress": "quite",
+          "mood": "veryUnpleasant",
+          "dozeOff": "slight"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r06",
+          "title": "Give alcohol a buffer before bed",
+          "action": "If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.",
+          "why": "On the 10 nights after you logged alcohol: total sleep −16m versus the 10 nights without.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Alcohol (increases) → Sleep drive (increases) → Sleep",
+            "Alcohol (disrupts) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 10,
+            "nightsWithout": 10,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": -15.7,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 3.8,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": 0.8,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Limit drinking to at least 1 hour prior to bedtime (no more than 1-2 drinks/day).",
+            "Limit to no more than 1 drink/day, and no later than 3 hours prior to bedtime.",
+            "Try no drinking at all."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 11:31 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 3h 49m, from 12:13 AM to 4:02 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r07",
+          "title": "Make your bedroom cooler, darker and quieter",
+          "action": "Tonight, try setting the thermostat no higher than 72 °F.",
+          "why": "You said temperature disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try setting temperature to no higher than 72 F.",
+            "Try setting temp to no higher than 68.",
+            "Try setting temp to no higher than 65."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r15",
+          "title": "Calm your mind before bed",
+          "action": "Tonight, try a calming bedtime routine with a few minutes of meditation or slow breathing.",
+          "why": "You said you felt quite stressed today. Stress keeps the body alert, which makes it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Stress (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:42 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Finish workouts earlier",
+          "action": "Next time, stop strenuous exercise at least 3 hours before bed, and light exercise at least 1 hour before.",
+          "why": "You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 15,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 26.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 15.3,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.6,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r06",
+        "r01",
+        "r04",
+        "r07",
+        "r15",
+        "r09",
+        "r12"
+      ]
+    }
+  },
+  {
+    "id": "s10",
+    "nights": 17,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T03:45:00.000Z",
+        "outOfBed": "2026-11-30T11:45:00.000Z",
+        "fellAsleep": "withDifficulty",
+        "nightWaking": {
+          "times": 3,
+          "minutes": 5
+        },
+        "clockChecking": "notAwake",
+        "totalSleep": {
+          "hours": 6.5
+        },
+        "disturbances": [
+          "partnerOrPets",
+          "stress",
+          "devices"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "afternoon"
+        ],
+        "caffeineAmount": {
+          "drinks": 2
+        },
+        "exercise": [
+          "evening"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "high",
+        "mood": "pleasant",
+        "stress": "aLittle",
+        "mealTimes": "usual",
+        "nicotine": "no",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "reading"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r04": "down",
+      "r11": "down"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 17,
+        "lastWeek": {
+          "averageSleepMinutes": 377,
+          "averageDeepMinutes": 82,
+          "bedtimeSpreadMinutes": 28
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 4,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "withDifficulty",
+          "wokeFeeling": "refreshed",
+          "stress": "aLittle",
+          "mood": "pleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "down"
+        },
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r11",
+          "title": "Make your bedroom a sleep sanctuary",
+          "action": "Move the TV, laptop and other non-sleep activities out of the bedroom, or as far from the bed as you can.",
+          "why": "You said phones, TV or other devices disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "down"
+        },
+        {
+          "id": "r15",
+          "title": "Calm your mind before bed",
+          "action": "Tonight, try a calming bedtime routine with a few minutes of meditation or slow breathing.",
+          "why": "You said stress or worry disturbed your sleep last night. Stress keeps the body alert, which makes it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Stress (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:40 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 12,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 22.4,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 18.2,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r03",
+          "title": "If you can’t sleep, get up",
+          "action": "If you’re still awake after about 20 minutes, get up and do something calm in dim light, then return when sleepy.",
+          "why": "You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r04",
+        "r01",
+        "r11",
+        "r15",
+        "r09",
+        "r12",
+        "r03"
+      ]
+    }
+  },
+  {
+    "id": "s11",
+    "nights": 20,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T04:30:00.000Z",
+        "outOfBed": "2026-11-30T13:00:00.000Z",
+        "fellAsleep": "afterSomeTime",
+        "nightWaking": {
+          "times": 0,
+          "minutes": 0
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 7.5
+        },
+        "disturbances": [
+          "partnerOrPets",
+          "devices",
+          "shiftWork"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "somewhatRefreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "afternoon",
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 0
+        },
+        "exercise": [
+          "morning"
+        ],
+        "nap": {
+          "minutes": 5
+        },
+        "dozeOff": "slight",
+        "mood": "unpleasant",
+        "stress": "very",
+        "mealTimes": "usual",
+        "nicotine": "no",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "reading",
+          "relaxation"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 20,
+        "lastWeek": {
+          "averageSleepMinutes": 339,
+          "averageDeepMinutes": 76,
+          "bedtimeSpreadMinutes": 91
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 6,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "afterSomeTime",
+          "wokeFeeling": "somewhatRefreshed",
+          "stress": "very",
+          "mood": "unpleasant",
+          "dozeOff": "slight"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r06",
+          "title": "Give alcohol a buffer before bed",
+          "action": "If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.",
+          "why": "On the 10 nights after you logged alcohol: total sleep −16m versus the 10 nights without.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Alcohol (increases) → Sleep drive (increases) → Sleep",
+            "Alcohol (disrupts) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 10,
+            "nightsWithout": 10,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": -15.7,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 3.8,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": 0.8,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Limit drinking to at least 1 hour prior to bedtime (no more than 1-2 drinks/day).",
+            "Limit to no more than 1 drink/day, and no later than 3 hours prior to bedtime.",
+            "Try no drinking at all."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 11:31 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 3h 49m, from 12:13 AM to 4:02 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r11",
+          "title": "Make your bedroom a sleep sanctuary",
+          "action": "Move the TV, laptop and other non-sleep activities out of the bedroom, or as far from the bed as you can.",
+          "why": "You said phones, TV or other devices disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r15",
+          "title": "Calm your mind before bed",
+          "action": "Tonight, try a calming bedtime routine with a few minutes of meditation or slow breathing.",
+          "why": "You said you felt very stressed today. Stress keeps the body alert, which makes it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Stress (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:42 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 15,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 26.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 15.3,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.6,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r06",
+        "r01",
+        "r04",
+        "r11",
+        "r15",
+        "r09",
+        "r12"
+      ]
+    }
+  },
+  {
+    "id": "s12",
+    "nights": 24,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T05:45:00.000Z",
+        "outOfBed": "2026-11-30T13:45:00.000Z",
+        "fellAsleep": "easily",
+        "nightWaking": {
+          "times": 2,
+          "minutes": 20
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 5
+        },
+        "disturbances": [
+          "noise",
+          "bed",
+          "shiftWork"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      }
+    },
+    "feedback": {
+      "r01": "down"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 24,
+        "lastWeek": {
+          "averageSleepMinutes": 357,
+          "averageDeepMinutes": 69,
+          "bedtimeSpreadMinutes": 112
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "easily",
+          "wokeFeeling": "refreshed"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "down"
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r07",
+          "title": "Make your bedroom cooler, darker and quieter",
+          "action": "Tonight, turn off the TV and other noisy appliances in the bedroom.",
+          "why": "You said noise disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try setting temperature to no higher than 72 F.",
+            "Try setting temp to no higher than 68.",
+            "Try setting temp to no higher than 65."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r11",
+          "title": "Make your bedroom a sleep sanctuary",
+          "action": "Check that your mattress and pillow are comfortable and supportive; a memory-foam topper or pillow is an inexpensive upgrade.",
+          "why": "You said an uncomfortable bed or pillow disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 18,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 26.6,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 14.7,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.8,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r04",
+        "r07",
+        "r11",
+        "r12"
+      ]
+    }
+  },
+  {
+    "id": "s13",
+    "nights": 18,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T04:00:00.000Z",
+        "outOfBed": "2026-11-30T12:00:00.000Z",
+        "fellAsleep": "withDifficulty",
+        "nightWaking": {
+          "times": 3,
+          "minutes": 5
+        },
+        "clockChecking": "notAwake",
+        "totalSleep": {
+          "hours": 5.25
+        },
+        "disturbances": [
+          "nothing"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "morning",
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 4
+        },
+        "exercise": [
+          "morning",
+          "afternoon"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "high",
+        "mood": "unpleasant",
+        "stress": "notAtAll",
+        "mealTimes": "irregular",
+        "nicotine": "no",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "reading",
+          "bath",
+          "relaxation"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r01": "down",
+      "r09": "up"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 18,
+        "lastWeek": {
+          "averageSleepMinutes": 372,
+          "averageDeepMinutes": 83,
+          "bedtimeSpreadMinutes": 22
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "withDifficulty",
+          "wokeFeeling": "refreshed",
+          "stress": "notAtAll",
+          "mood": "unpleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 22 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "down"
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:42 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": "up"
+        },
+        {
+          "id": "r17",
+          "title": "Cut back on caffeine",
+          "action": "Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.",
+          "why": "You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink).",
+            "Try no more than 1 regular cup of coffee (or 100mg).",
+            "Try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 13,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 21.6,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 15.4,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r13",
+          "title": "Eat at regular times",
+          "action": "Try to eat regular meals at about the same times each day.",
+          "why": "You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Meals / diet (associated_with) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r03",
+          "title": "If you can’t sleep, get up",
+          "action": "If you’re still awake after about 20 minutes, get up and do something calm in dim light, then return when sleepy.",
+          "why": "You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r09",
+        "r17",
+        "r12",
+        "r13",
+        "r03"
+      ]
+    }
+  },
+  {
+    "id": "s14",
+    "nights": 16,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T03:30:00.000Z",
+        "outOfBed": "2026-11-30T13:15:00.000Z",
+        "fellAsleep": "afterSomeTime",
+        "nightWaking": {
+          "times": 0,
+          "minutes": 5
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 5
+        },
+        "disturbances": [
+          "nothing"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "somewhatRefreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "morning",
+          "afternoon",
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 0
+        },
+        "exercise": [
+          "morning"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "high",
+        "mood": "veryUnpleasant",
+        "stress": "notAtAll",
+        "mealTimes": "usual",
+        "nicotine": "no",
+        "beforeBed": [
+          "exercise"
+        ],
+        "routine": [
+          "reading",
+          "screens",
+          "work"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 16,
+        "lastWeek": {
+          "averageSleepMinutes": 379,
+          "averageDeepMinutes": 83,
+          "bedtimeSpreadMinutes": 28
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 4,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "afterSomeTime",
+          "wokeFeeling": "somewhatRefreshed",
+          "stress": "notAtAll",
+          "mood": "veryUnpleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r06",
+          "title": "Give alcohol a buffer before bed",
+          "action": "If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.",
+          "why": "On the 6 nights after you logged alcohol: total sleep −13m versus the 10 nights without.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Alcohol (increases) → Sleep drive (increases) → Sleep",
+            "Alcohol (disrupts) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 6,
+            "nightsWithout": 10,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": -13.2,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 1.8,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Limit drinking to at least 1 hour prior to bedtime (no more than 1-2 drinks/day).",
+            "Limit to no more than 1 drink/day, and no later than 3 hours prior to bedtime.",
+            "Try no drinking at all."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:40 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r10",
+          "title": "Dim screens in the last hour",
+          "action": "Tonight, limit light and screens during the hour before bed.",
+          "why": "You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Finish workouts earlier",
+          "action": "Next time, stop strenuous exercise at least 3 hours before bed, and light exercise at least 1 hour before.",
+          "why": "You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 11,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 24.6,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 18.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": 0,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r02",
+          "title": "Give yourself a wind-down hour",
+          "action": "Stop work an hour before bed and switch to something calm, like reading or a shower.",
+          "why": "You plan to work or study in the hour before bed.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Routine / consistency (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r06",
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r12",
+        "r02"
+      ]
+    }
+  },
+  {
+    "id": "s15",
+    "nights": 16,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T04:45:00.000Z",
+        "outOfBed": "2026-11-30T12:30:00.000Z",
+        "fellAsleep": "easily",
+        "nightWaking": {
+          "times": 1,
+          "minutes": 20
+        },
+        "clockChecking": "phone",
+        "totalSleep": {
+          "hours": 6.5
+        },
+        "disturbances": [
+          "light"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "none"
+        ],
+        "caffeineAmount": {
+          "drinks": 4
+        },
+        "exercise": [
+          "morning",
+          "afternoon"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "moderate",
+        "mood": "unpleasant",
+        "stress": "aLittle",
+        "mealTimes": "usual",
+        "nicotine": "evening",
+        "beforeBed": [
+          "exercise"
+        ],
+        "routine": [
+          "reading",
+          "screens"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r12": "up"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 16,
+        "lastWeek": {
+          "averageSleepMinutes": 379,
+          "averageDeepMinutes": 83,
+          "bedtimeSpreadMinutes": 28
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 4,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "easily",
+          "wokeFeeling": "refreshed",
+          "stress": "aLittle",
+          "mood": "unpleasant",
+          "dozeOff": "moderate"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r06",
+          "title": "Give alcohol a buffer before bed",
+          "action": "If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.",
+          "why": "On the 6 nights after you logged alcohol: total sleep −13m versus the 10 nights without.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Alcohol (increases) → Sleep drive (increases) → Sleep",
+            "Alcohol (disrupts) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 6,
+            "nightsWithout": 10,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": -13.2,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 1.8,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Limit drinking to at least 1 hour prior to bedtime (no more than 1-2 drinks/day).",
+            "Limit to no more than 1 drink/day, and no later than 3 hours prior to bedtime.",
+            "Try no drinking at all."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r07",
+          "title": "Make your bedroom cooler, darker and quieter",
+          "action": "Tonight, make sure all lights are out in and next to the bedroom, night lights too.",
+          "why": "You said light disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try setting temperature to no higher than 72 F.",
+            "Try setting temp to no higher than 68.",
+            "Try setting temp to no higher than 65."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r17",
+          "title": "Cut back on caffeine",
+          "action": "Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.",
+          "why": "You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink).",
+            "Try no more than 1 regular cup of coffee (or 100mg).",
+            "Try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r10",
+          "title": "Dim screens in the last hour",
+          "action": "Tonight, limit light and screens during the hour before bed.",
+          "why": "You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r16",
+          "title": "Stop checking the time at night",
+          "action": "Tonight, try leaving your phone outside the bedroom while you sleep.",
+          "why": "You picked up your phone when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Additional habits (e.g. clock watching) (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Finish workouts earlier",
+          "action": "Next time, stop strenuous exercise at least 3 hours before bed, and light exercise at least 1 hour before.",
+          "why": "You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 11,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 24.6,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 18.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": 0,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": "up"
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r06",
+        "r04",
+        "r01",
+        "r07",
+        "r17",
+        "r10",
+        "r16",
+        "r12",
+        "r14"
+      ]
+    }
+  },
+  {
+    "id": "s16",
+    "nights": 20,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T04:15:00.000Z",
+        "outOfBed": "2026-11-30T13:15:00.000Z",
+        "fellAsleep": "easily",
+        "nightWaking": {
+          "times": 0,
+          "minutes": 15
+        },
+        "clockChecking": "phone",
+        "totalSleep": {
+          "hours": 6.75
+        },
+        "disturbances": [
+          "nothing"
+        ],
+        "nightSymptoms": [
+          "snoring"
+        ],
+        "wokeFeeling": "refreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "none"
+        ],
+        "caffeineAmount": {
+          "drinks": 5
+        },
+        "exercise": [
+          "morning"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "slight",
+        "mood": "veryPleasant",
+        "stress": "aLittle",
+        "mealTimes": "irregular",
+        "nicotine": "no",
+        "beforeBed": [
+          "alcohol",
+          "exercise"
+        ],
+        "routine": [
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r13": "down",
+      "r16": "up"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 20,
+        "lastWeek": {
+          "averageSleepMinutes": 339,
+          "averageDeepMinutes": 76,
+          "bedtimeSpreadMinutes": 91
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 6,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "easily",
+          "wokeFeeling": "refreshed",
+          "stress": "aLittle",
+          "mood": "veryPleasant",
+          "dozeOff": "slight"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r06",
+          "title": "Give alcohol a buffer before bed",
+          "action": "If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.",
+          "why": "On the 10 nights after you logged alcohol: total sleep −16m versus the 10 nights without.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Alcohol (increases) → Sleep drive (increases) → Sleep",
+            "Alcohol (disrupts) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 10,
+            "nightsWithout": 10,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": -15.7,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 3.8,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": 0.8,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Limit drinking to at least 1 hour prior to bedtime (no more than 1-2 drinks/day).",
+            "Limit to no more than 1 drink/day, and no later than 3 hours prior to bedtime.",
+            "Try no drinking at all."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 11:31 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 3h 49m, from 12:13 AM to 4:02 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r17",
+          "title": "Cut back on caffeine",
+          "action": "Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.",
+          "why": "You had 5 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink).",
+            "Try no more than 1 regular cup of coffee (or 100mg).",
+            "Try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r16",
+          "title": "Stop checking the time at night",
+          "action": "Tonight, try leaving your phone outside the bedroom while you sleep.",
+          "why": "You picked up your phone when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Additional habits (e.g. clock watching) (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "up"
+        },
+        {
+          "id": "r12",
+          "title": "Finish workouts earlier",
+          "action": "Next time, stop strenuous exercise at least 3 hours before bed, and light exercise at least 1 hour before.",
+          "why": "You did hard exercise in the 2–3 hours before bed. Hard exercise raises heart rate and body temperature, which can make it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 15,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 26.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 15.3,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.6,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r13",
+          "title": "Eat at regular times",
+          "action": "Try to eat regular meals at about the same times each day.",
+          "why": "You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Meals / diet (associated_with) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "down"
+        }
+      ],
+      "ruleOrder": [
+        "r06",
+        "r01",
+        "r04",
+        "r17",
+        "r16",
+        "r12",
+        "r13"
+      ]
+    }
+  },
+  {
+    "id": "s17",
+    "nights": 27,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T05:45:00.000Z",
+        "outOfBed": "2026-11-30T11:45:00.000Z",
+        "fellAsleep": "afterSomeTime",
+        "nightWaking": {
+          "times": 3,
+          "minutes": 10
+        },
+        "clockChecking": "clock",
+        "totalSleep": {
+          "hours": 6
+        },
+        "disturbances": [
+          "devices"
+        ],
+        "nightSymptoms": [
+          "gasping"
+        ],
+        "wokeFeeling": "somewhatRefreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "afternoon"
+        ],
+        "caffeineAmount": {
+          "drinks": 1
+        },
+        "exercise": [
+          "none"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "high",
+        "mood": "unpleasant",
+        "stress": "notAtAll",
+        "mealTimes": "usual",
+        "nicotine": "evening",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "reading",
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 27,
+        "lastWeek": {
+          "averageSleepMinutes": 396,
+          "averageDeepMinutes": 80,
+          "bedtimeSpreadMinutes": 49
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 6,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "afterSomeTime",
+          "wokeFeeling": "somewhatRefreshed",
+          "stress": "notAtAll",
+          "mood": "unpleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 9:17 PM to 11:50 PM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 2h 7m, from 9:17 PM to 11:24 PM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r11",
+          "title": "Make your bedroom a sleep sanctuary",
+          "action": "Move the TV, laptop and other non-sleep activities out of the bedroom, or as far from the bed as you can.",
+          "why": "You said phones, TV or other devices disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:15 PM, at least 8 hours before your usual 11:24 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r16",
+          "title": "Stop checking the time at night",
+          "action": "Use an alarm clock with dim red or amber numbers, and try not to check it during the night.",
+          "why": "You looked at the clock when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Additional habits (e.g. clock watching) (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 21,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 15.9,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 9.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.9,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine in the evening today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r04",
+        "r11",
+        "r09",
+        "r16",
+        "r12",
+        "r14"
+      ]
+    }
+  },
+  {
+    "id": "s18",
+    "nights": 17,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T05:00:00.000Z",
+        "outOfBed": "2026-11-30T12:00:00.000Z",
+        "fellAsleep": "withDifficulty",
+        "nightWaking": {
+          "times": 2,
+          "minutes": 0
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 7.25
+        },
+        "disturbances": [
+          "nothing"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "somewhatRefreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "morning",
+          "afternoon",
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 1
+        },
+        "exercise": [
+          "none"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "slight",
+        "mood": "veryPleasant",
+        "stress": "aLittle",
+        "mealTimes": "usual",
+        "nicotine": "day",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "screens",
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 17,
+        "lastWeek": {
+          "averageSleepMinutes": 377,
+          "averageDeepMinutes": 82,
+          "bedtimeSpreadMinutes": 28
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 4,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "withDifficulty",
+          "wokeFeeling": "somewhatRefreshed",
+          "stress": "aLittle",
+          "mood": "veryPleasant",
+          "dozeOff": "slight"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 28 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:40 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r10",
+          "title": "Dim screens in the last hour",
+          "action": "Tonight, limit light and screens during the hour before bed.",
+          "why": "You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 12,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 22.4,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 18.2,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r03",
+          "title": "If you can’t sleep, get up",
+          "action": "If you’re still awake after about 20 minutes, get up and do something calm in dim light, then return when sleepy.",
+          "why": "You said falling asleep was difficult last night. This keeps your bed linked with sleep rather than lying awake.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Bed associations (supports) → Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r12",
+        "r14",
+        "r03"
+      ]
+    }
+  },
+  {
+    "id": "s19",
+    "nights": 21,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T04:45:00.000Z",
+        "outOfBed": "2026-11-30T11:45:00.000Z",
+        "fellAsleep": "afterSomeTime",
+        "nightWaking": {
+          "times": 2,
+          "minutes": 10
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 6.25
+        },
+        "disturbances": [
+          "nothing"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "fatigued"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "afternoon"
+        ],
+        "caffeineAmount": {
+          "drinks": 4
+        },
+        "exercise": [
+          "morning"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "slight",
+        "mood": "unpleasant",
+        "stress": "aLittle",
+        "mealTimes": "irregular",
+        "nicotine": "day",
+        "beforeBed": [
+          "heavyMeal"
+        ],
+        "routine": [
+          "relaxation",
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {},
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 21,
+        "lastWeek": {
+          "averageSleepMinutes": 362,
+          "averageDeepMinutes": 73,
+          "bedtimeSpreadMinutes": 112
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "afterSomeTime",
+          "wokeFeeling": "fatigued",
+          "stress": "aLittle",
+          "mood": "unpleasant",
+          "dozeOff": "slight"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:42 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r17",
+          "title": "Cut back on caffeine",
+          "action": "Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.",
+          "why": "You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink).",
+            "Try no more than 1 regular cup of coffee (or 100mg).",
+            "Try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 1 of the last 6 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 15,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 26.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 15.3,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.6,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r13",
+          "title": "Finish heavy meals earlier",
+          "action": "Tomorrow, finish heavy meals at least 2 to 3 hours before bed.",
+          "why": "You had a heavy meal in the 2–3 hours before bed. Meal timing is one of the signals your body clock follows.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Meals / diet (associated_with) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r14",
+          "title": "Cut down on nicotine",
+          "action": "Try reducing your nicotine use, and don’t smoke or vape in your bedroom. A doctor or pharmacist can help with medicines to quit.",
+          "why": "You used nicotine earlier today. Nicotine is a stimulant and can make it harder to fall and stay asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Nicotine / other substances (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r12",
+        "r13",
+        "r14"
+      ]
+    }
+  },
+  {
+    "id": "s20",
+    "nights": 27,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T05:30:00.000Z",
+        "outOfBed": "2026-11-30T11:45:00.000Z",
+        "fellAsleep": "easily",
+        "nightWaking": {
+          "times": 0,
+          "minutes": 15
+        },
+        "clockChecking": "no",
+        "totalSleep": {
+          "hours": 5.75
+        },
+        "disturbances": [
+          "nothing"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "somewhatRefreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "afternoon"
+        ],
+        "caffeineAmount": {
+          "drinks": 5
+        },
+        "exercise": [
+          "none"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "high",
+        "mood": "veryUnpleasant",
+        "stress": "quite",
+        "mealTimes": "usual",
+        "nicotine": "no",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "reading",
+          "screens",
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r17": "down",
+      "r12": "down"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 27,
+        "lastWeek": {
+          "averageSleepMinutes": 396,
+          "averageDeepMinutes": 80,
+          "bedtimeSpreadMinutes": 49
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 6,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "easily",
+          "wokeFeeling": "somewhatRefreshed",
+          "stress": "quite",
+          "mood": "veryUnpleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 9:17 PM to 11:50 PM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 2h 7m, from 9:17 PM to 11:24 PM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r15",
+          "title": "Calm your mind before bed",
+          "action": "Tonight, try a calming bedtime routine with a few minutes of meditation or slow breathing.",
+          "why": "You said you felt quite stressed today. Stress keeps the body alert, which makes it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Stress (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:15 PM, at least 8 hours before your usual 11:24 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r17",
+          "title": "Cut back on caffeine",
+          "action": "Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.",
+          "why": "You had 5 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink).",
+            "Try no more than 1 regular cup of coffee (or 100mg).",
+            "Try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)."
+          ],
+          "feedback": "down"
+        },
+        {
+          "id": "r10",
+          "title": "Dim screens in the last hour",
+          "action": "Tonight, limit light and screens during the hour before bed.",
+          "why": "You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 21,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 15.9,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 9.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.9,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": "down"
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r04",
+        "r15",
+        "r09",
+        "r17",
+        "r10",
+        "r12"
+      ]
+    }
+  },
+  {
+    "id": "s21",
+    "nights": 26,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T05:30:00.000Z",
+        "outOfBed": "2026-11-30T12:45:00.000Z",
+        "fellAsleep": "afterSomeTime",
+        "nightWaking": {
+          "times": 2,
+          "minutes": 5
+        },
+        "clockChecking": "notAwake",
+        "totalSleep": {
+          "hours": 7.5
+        },
+        "disturbances": [
+          "stress"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      }
+    },
+    "feedback": {
+      "r15": "down"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 26,
+        "lastWeek": {
+          "averageSleepMinutes": 371,
+          "averageDeepMinutes": 72,
+          "bedtimeSpreadMinutes": 112
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "afterSomeTime",
+          "wokeFeeling": "refreshed"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep the same bedtime every night",
+          "action": "This week, aim to get into bed within 30 minutes of the same time each night.",
+          "why": "Over the last 7 nights you went to bed anywhere from 9:17 PM to 4:02 AM. Shifting bedtimes make it harder for your body clock to know when to get sleepy.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 6h 45m, from 4:02 AM to 9:17 PM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r15",
+          "title": "Calm your mind before bed",
+          "action": "Tonight, try a calming bedtime routine with a few minutes of meditation or slow breathing.",
+          "why": "You said stress or worry disturbed your sleep last night. Stress keeps the body alert, which makes it harder to fall asleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Stress (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "down"
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 0 of the last 6 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 20,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 19.4,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 11.3,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.9,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r04",
+        "r15",
+        "r12"
+      ]
+    }
+  },
+  {
+    "id": "s22",
+    "nights": 14,
+    "answers": {
+      "evening": {
+        "caffeineTiming": [
+          "evening"
+        ],
+        "caffeineAmount": {
+          "drinks": 4
+        },
+        "exercise": [
+          "evening"
+        ],
+        "nap": {
+          "minutes": 55
+        },
+        "dozeOff": "moderate",
+        "mood": "unpleasant",
+        "stress": "aLittle",
+        "mealTimes": "irregular",
+        "nicotine": "no",
+        "beforeBed": [
+          "none"
+        ],
+        "routine": [
+          "reading",
+          "screens",
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r01": "down"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 14,
+        "lastWeek": {
+          "averageSleepMinutes": 375,
+          "averageDeepMinutes": 71,
+          "bedtimeSpreadMinutes": 29
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "stress": "aLittle",
+          "mood": "unpleasant",
+          "dozeOff": "moderate"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r04",
+          "title": "Move your bedtime gradually",
+          "action": "If you need a new schedule, shift your bedtime by an hour or less per night.",
+          "why": "Your bedtime jumped by 1h 18m, from 11:05 PM to 12:23 AM. Big jumps work like jet lag for your body clock.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 29 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "down"
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:45 PM, at least 8 hours before your usual 11:59 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r17",
+          "title": "Cut back on caffeine",
+          "action": "Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.",
+          "why": "You had 4 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink).",
+            "Try no more than 1 regular cup of coffee (or 100mg).",
+            "Try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r10",
+          "title": "Dim screens in the last hour",
+          "action": "Tonight, limit light and screens during the hour before bed.",
+          "why": "You plan to use your phone or TV in the hour before bed. Evening light can push back the time your body starts releasing melatonin.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sunlight / blue light (regulates) → Circadian rhythm (regulates) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 4,
+            "nightsWithout": 10,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 24.6,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 14.9,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r13",
+          "title": "Eat at regular times",
+          "action": "Try to eat regular meals at about the same times each day.",
+          "why": "You ate at irregular times or skipped meals today. Meal timing is one of the signals your body clock follows.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Meals / diet (associated_with) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r05",
+          "title": "Keep naps short",
+          "action": "If you nap, set an alarm for 20 minutes or less, and nap no later than 3 PM.",
+          "why": "You napped for 55m today. Long naps use up the sleep pressure you need at night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Naps (decreases) → Sleep drive (increases) → Sleep",
+            "Naps (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Less than or equal to 20 minutes.",
+            "10-15 minutes.",
+            "Try 30 minutes.",
+            "No naps."
+          ],
+          "feedback": null
+        }
+      ],
+      "ruleOrder": [
+        "r04",
+        "r01",
+        "r09",
+        "r17",
+        "r10",
+        "r12",
+        "r13",
+        "r05"
+      ]
+    }
+  },
+  {
+    "id": "s23",
+    "nights": 19,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T03:30:00.000Z",
+        "outOfBed": "2026-11-30T12:15:00.000Z",
+        "fellAsleep": "afterSomeTime",
+        "nightWaking": {
+          "times": 2,
+          "minutes": 0
+        },
+        "clockChecking": "clock",
+        "totalSleep": {
+          "hours": 6.25
+        },
+        "disturbances": [
+          "devices",
+          "shiftWork"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      }
+    },
+    "feedback": {
+      "r12": "down"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 19,
+        "lastWeek": {
+          "averageSleepMinutes": 357,
+          "averageDeepMinutes": 79,
+          "bedtimeSpreadMinutes": 20
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 6,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "afterSomeTime",
+          "wokeFeeling": "refreshed"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 20 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r11",
+          "title": "Make your bedroom a sleep sanctuary",
+          "action": "Move the TV, laptop and other non-sleep activities out of the bedroom, or as far from the bed as you can.",
+          "why": "You said phones, TV or other devices disturbed your sleep last night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Sleep sanctuary (supports) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Sleep sanctuary (supports) → Environment (supports) → Sleep",
+            "Environment (supports) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r16",
+          "title": "Stop checking the time at night",
+          "action": "Use an alarm clock with dim red or amber numbers, and try not to check it during the night.",
+          "why": "You looked at the clock when you were awake last night. Watching the minutes go by makes it harder to relax back to sleep.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Additional habits (e.g. clock watching) (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 14,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 19.9,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 14.5,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.3,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": "down"
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r11",
+        "r16",
+        "r12"
+      ]
+    }
+  },
+  {
+    "id": "s24",
+    "nights": 18,
+    "answers": {
+      "morning": {
+        "bedtime": "2026-11-30T05:15:00.000Z",
+        "outOfBed": "2026-11-30T12:30:00.000Z",
+        "fellAsleep": "afterSomeTime",
+        "nightWaking": {
+          "times": 4,
+          "minutes": 15
+        },
+        "clockChecking": "notAwake",
+        "totalSleep": {
+          "hours": 5.5
+        },
+        "disturbances": [
+          "nothing"
+        ],
+        "nightSymptoms": [
+          "none"
+        ],
+        "wokeFeeling": "refreshed"
+      },
+      "evening": {
+        "caffeineTiming": [
+          "morning"
+        ],
+        "caffeineAmount": {
+          "drinks": 5
+        },
+        "exercise": [
+          "evening"
+        ],
+        "nap": {
+          "minutes": 0
+        },
+        "dozeOff": "high",
+        "mood": "unpleasant",
+        "stress": "notAtAll",
+        "mealTimes": "irregular",
+        "nicotine": "no",
+        "beforeBed": [
+          "heavyMeal",
+          "caffeine"
+        ],
+        "routine": [
+          "other"
+        ],
+        "medications": ""
+      }
+    },
+    "feedback": {
+      "r09": "up",
+      "r13": "up"
+    },
+    "input": {
+      "version": 1,
+      "context": {
+        "nightsTracked": 18,
+        "lastWeek": {
+          "averageSleepMinutes": 372,
+          "averageDeepMinutes": 83,
+          "bedtimeSpreadMinutes": 22
+        },
+        "goal": {
+          "title": "Keep a steady bedtime",
+          "nightsOnTarget": 5,
+          "ofNights": 7
+        },
+        "todaysCheckIns": {
+          "fellAsleep": "afterSomeTime",
+          "wokeFeeling": "refreshed",
+          "stress": "notAtAll",
+          "mood": "unpleasant",
+          "dozeOff": "high"
+        }
+      },
+      "candidates": [
+        {
+          "id": "r01",
+          "title": "Keep your steady bedtime going",
+          "action": "You’ve kept a regular bedtime this week. Try to hold it, including on weekends.",
+          "why": "Your bedtime has stayed within about 22 minutes over the last 7 nights. Earlier this month it ranged from 9:04 PM to 2:56 AM.",
+          "sources": [
+            "watch"
+          ],
+          "mechanisms": [
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Melatonin (supports) → Sleep",
+            "Routine / consistency (supports) → Circadian rhythm (regulates) → Sleep",
+            "Circadian rhythm (regulates) → Melatonin (supports) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": null
+        },
+        {
+          "id": "r09",
+          "title": "Stop caffeine 6–8 hours before bed",
+          "action": "Tomorrow, have your last caffeine by about 3:30 PM, at least 8 hours before your usual 11:42 PM bedtime.",
+          "why": "You had caffeine in the afternoon or evening today. Caffeine blocks the “sleep pressure” signal for hours after you drink it.",
+          "sources": [
+            "journal",
+            "watch"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Stop at least 6-8 hours prior to intended bedtime.",
+            "Try no caffeine after lunchtime.",
+            "Try no later than 10am."
+          ],
+          "feedback": "up"
+        },
+        {
+          "id": "r17",
+          "title": "Cut back on caffeine",
+          "action": "Tomorrow, try keeping to 2 regular-size cups of coffee or fewer.",
+          "why": "You had 5 caffeinated drinks today. The more caffeine, the longer it keeps blocking sleep pressure.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Caffeine (decreases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Caffeine (decreases) → Sleep drive (increases) → Sleep",
+            "Caffeine (disrupts) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [
+            "Try limiting to 2 regular size cups of coffee (or 1 low-caffeine energy drink).",
+            "Try no more than 1 regular cup of coffee (or 100mg).",
+            "Try no more than 50mg (e.g. 1/2 size cup of coffee, or 1 cup black tea)."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r12",
+          "title": "Move more during the day",
+          "action": "Aim for regular moderate exercise on 3–6 days a week.",
+          "why": "You exercised on 2 of the last 7 days logged. Daytime activity builds sleep pressure for the night.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Exercise (increases) → Adenosine (increases) → Sleep drive (increases) → Sleep",
+            "Exercise (associated_with) → Environment (supports) → Melatonin (supports) → Sleep",
+            "Exercise (increases) → Sleep drive (increases) → Sleep"
+          ],
+          "personalPattern": {
+            "nightsWith": 5,
+            "nightsWithout": 13,
+            "tooFewNights": false,
+            "differences": [
+              {
+                "outcome": "Total sleep",
+                "difference": 21.6,
+                "unit": "min"
+              },
+              {
+                "outcome": "Deep sleep",
+                "difference": 15.4,
+                "unit": "min"
+              },
+              {
+                "outcome": "Resting heart rate",
+                "difference": -0.1,
+                "unit": "bpm"
+              }
+            ]
+          },
+          "steps": [
+            "Stop all exercise at least 2-3 hours prior to bedtime.",
+            "Try exercising no later than lunchtime.",
+            "Try exercising in the morning only."
+          ],
+          "feedback": null
+        },
+        {
+          "id": "r13",
+          "title": "Finish heavy meals earlier",
+          "action": "Tomorrow, finish heavy meals at least 2 to 3 hours before bed.",
+          "why": "You had a heavy meal in the 2–3 hours before bed. Meal timing is one of the signals your body clock follows.",
+          "sources": [
+            "journal"
+          ],
+          "mechanisms": [
+            "Meals / diet (associated_with) → Sleep"
+          ],
+          "personalPattern": null,
+          "steps": [],
+          "feedback": "up"
+        }
+      ],
+      "ruleOrder": [
+        "r01",
+        "r09",
+        "r17",
+        "r12",
+        "r13"
+      ]
+    }
+  }
+]

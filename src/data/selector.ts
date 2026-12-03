@@ -20,6 +20,7 @@ import type { CheckInAnswers, RuleEvaluation } from './recommend';
 import { rankRecommendations } from './recommend';
 import { clockMinutes } from './sleep-math';
 import { tipsForRecommendation, tipText } from './tips';
+import type { Profile } from './profile';
 import type { Recommendation } from './types';
 
 export const SELECTOR_VERSION = 1;
@@ -41,12 +42,20 @@ export type SelectorCandidate = {
     nightsWith: number;
     nightsWithout: number;
     tooFewNights: boolean;
-    differences: { outcome: string; difference: number; unit: string }[];
+    differences: {
+      outcome: string;
+      difference: number;
+      unit: string;
+      /** False when the difference is within the person's usual night-to-night variation. */
+      beyondUsualVariation: boolean;
+    }[];
   } | null;
   /** The clinical tip ladder for this recommendation, mildest first. Empty when it has none. */
   steps: string[];
   /** The user's thumbs up / down on this recommendation, if any. */
   feedback: 'up' | 'down' | null;
+  /** The person's goals this recommendation helps with (empty if none). */
+  servesGoals: string[];
 };
 
 export type SelectorInput = {
@@ -60,6 +69,10 @@ export type SelectorInput = {
     };
     goal: { title: string; nightsOnTarget: number; ofNights: number };
     todaysCheckIns: Record<string, string>;
+    /** Individual factors from the profile (never the name); null before sign-up. */
+    profile: Pick<Profile, 'chronotype' | 'schedule'> | null;
+    /** Goals the person chose from the sleep journal, with days met out of days checked in. */
+    userGoals: { goal: string; metDays: number; checkInDays: number }[];
   };
   candidates: SelectorCandidate[];
   /** The fixed rule order, best first: the baseline and the fallback. */
@@ -122,7 +135,11 @@ export function mechanismPaths(ruleId: string): string[] {
     }
     if (path.length >= MAX_PATH_EDGES) return;
     for (const edge of causal.filter((e) => e.source === node && !seen.has(e.target))) {
-      walk(edge.target, [...path, `${label(node)} (${edge.relation})`], new Set([...seen, edge.target]));
+      walk(
+        edge.target,
+        [...path, `${label(node)} (${edge.relation})`],
+        new Set([...seen, edge.target]),
+      );
     }
   };
   for (const target of targets) walk(target, [], new Set([target]));
@@ -153,6 +170,7 @@ function personalPattern(ruleId: string, nights: NightRecord[]) {
       outcome: OUTCOMES[o.outcome].label,
       difference: Math.round(o.difference * 10) / 10,
       unit: OUTCOMES[o.outcome].unit,
+      beyondUsualVariation: o.clear,
     })),
   };
 }
@@ -165,9 +183,17 @@ function spread(values: number[]) {
   return Math.round(Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length));
 }
 
-/** Coach-level recommendations that fired, in the fixed rule order. */
-export function candidatesOf(evaluations: RuleEvaluation[]) {
-  const { focus, others } = rankRecommendations(evaluations);
+/** A goal the person chose, with its progress over the last week (goals.ts). */
+export type UserGoalContext = {
+  label: string;
+  metDays: number;
+  answeredDays: number;
+  recommendations: string[];
+};
+
+/** Coach-level recommendations that fired, goal-related first, then the fixed rule order. */
+export function candidatesOf(evaluations: RuleEvaluation[], goalRules: string[] = []) {
+  const { focus, others } = rankRecommendations(evaluations, goalRules);
   return focus.id === 'none' ? [] : [focus, ...others];
 }
 
@@ -176,8 +202,11 @@ export function buildSelectorInput(
   nights: NightRecord[],
   answers: CheckInAnswers,
   feedback: Record<string, 'up' | 'down'>,
+  profile: Profile | null = null,
+  userGoals: UserGoalContext[] = [],
 ): SelectorInput {
-  const recommendations = candidatesOf(evaluations);
+  const goalRules = [...new Set(userGoals.flatMap((g) => g.recommendations))];
+  const recommendations = candidatesOf(evaluations, goalRules);
   const week = nights.slice(-7);
   const goal = bedtimeGoal(nights);
   const todaysCheckIns = Object.fromEntries(
@@ -197,6 +226,12 @@ export function buildSelectorInput(
       },
       goal: { title: goal.title, nightsOnTarget: goal.onTarget, ofNights: goal.days.length },
       todaysCheckIns,
+      profile: profile ? { chronotype: profile.chronotype, schedule: profile.schedule } : null,
+      userGoals: userGoals.map((g) => ({
+        goal: g.label,
+        metDays: g.metDays,
+        checkInDays: g.answeredDays,
+      })),
     },
     candidates: recommendations.map((r) => ({
       id: r.id,
@@ -208,6 +243,7 @@ export function buildSelectorInput(
       personalPattern: personalPattern(r.id, nights),
       steps: stepsFor(r).map(tipText),
       feedback: feedback[r.id] ?? null,
+      servesGoals: userGoals.filter((g) => g.recommendations.includes(r.id)).map((g) => g.label),
     })),
     ruleOrder: recommendations.map((r) => r.id),
   };
@@ -217,9 +253,12 @@ export function buildSelectorInput(
 
 const MAX_EXPLANATION = 600;
 
-/** The plan in the fixed rule order: what the app shows without a selector. */
-export function rulePlan(evaluations: RuleEvaluation[], problems?: string[]): RecommendationPlan {
-  const { focus, others } = rankRecommendations(evaluations);
+/** The plan in the rule order (goal-related first): what the app shows without a selector. */
+export function rulePlan(
+  evaluations: RuleEvaluation[],
+  { goalRules = [], problems }: { goalRules?: string[]; problems?: string[] } = {},
+): RecommendationPlan {
+  const { focus, others } = rankRecommendations(evaluations, goalRules);
   return { focus, others, source: 'rules', problems };
 }
 
@@ -230,11 +269,15 @@ export function rulePlan(evaluations: RuleEvaluation[], problems?: string[]): Re
 export function applySelection(
   evaluations: RuleEvaluation[],
   output: SelectorOutput,
+  goalRules: string[] = [],
 ): RecommendationPlan {
-  const candidates = candidatesOf(evaluations);
+  const candidates = candidatesOf(evaluations, goalRules);
   const byId = new Map(candidates.map((r) => [r.id, r]));
   if (!byId.has(output.focusId)) {
-    return rulePlan(evaluations, [`focus "${output.focusId}" is not a candidate`]);
+    return rulePlan(evaluations, {
+      goalRules,
+      problems: [`focus "${output.focusId}" is not a candidate`],
+    });
   }
   const problems: string[] = [];
 

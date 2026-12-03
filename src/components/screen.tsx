@@ -14,7 +14,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ScrollContainerContext, TourTarget } from '@/components/tour/tour-context';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { setColorScheme, useColorScheme } from '@/hooks/use-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
 
 type ScreenProps = PropsWithChildren<{
@@ -28,7 +27,6 @@ type ScreenProps = PropsWithChildren<{
 export function Screen({ title, subtitle, helpTourId, children }: ScreenProps) {
   const safeAreaInsets = useSafeAreaInsets();
   const theme = useTheme();
-  const scheme = useColorScheme();
   const insets = {
     ...safeAreaInsets,
     bottom: safeAreaInsets.bottom + BottomTabInset + Spacing.three,
@@ -82,24 +80,26 @@ export function Screen({ title, subtitle, helpTourId, children }: ScreenProps) {
           scrollY.current = e.nativeEvent.contentOffset.y;
         }}
         scrollEventThrottle={32}
+        // Keep text fields (Ask your coach) above the keyboard.
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
         style={[styles.scrollView, { backgroundColor: theme.background }]}
         contentInset={insets}
         contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
         <View style={styles.container}>
           <View style={styles.header}>
             <View style={styles.headerRow}>
-              <View style={[styles.logo, { borderColor: theme.backgroundSelected }]}>
-                <SymbolView
-                  name={{ ios: 'moon.fill', android: 'bedtime', web: 'bedtime' }}
-                  size={18}
-                  tintColor={theme.text}
-                />
-              </View>
-              {subtitle && (
-                <ThemedText type="smallBold" themeColor="textSecondary" style={styles.flex}>
-                  {subtitle}
-                </ThemedText>
-              )}
+              {/* The subtitle takes the free space, so the buttons stay on the right. */}
+              <ThemedText
+                type="smallBold"
+                themeColor="textSecondary"
+                style={styles.flex}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}>
+                {subtitle ?? ''}
+              </ThemedText>
               {helpTourId ? (
                 <TourTarget id={helpTourId} style={styles.toggle}>
                   {helpButton}
@@ -108,28 +108,29 @@ export function Screen({ title, subtitle, helpTourId, children }: ScreenProps) {
                 <View style={styles.toggle}>{helpButton}</View>
               )}
               <Pressable
-                onPress={() => setColorScheme(scheme === 'dark' ? 'light' : 'dark')}
+                onPress={() => router.push('/settings')}
                 accessibilityRole="button"
-                accessibilityLabel={
-                  scheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-                }
+                accessibilityLabel="Settings"
                 style={({ pressed }) => [
                   styles.logo,
                   { borderColor: theme.backgroundSelected },
                   pressed && styles.pressed,
                 ]}>
                 <SymbolView
-                  name={
-                    scheme === 'dark'
-                      ? { ios: 'sun.max.fill', android: 'light_mode', web: 'light_mode' }
-                      : { ios: 'moon.stars', android: 'dark_mode', web: 'dark_mode' }
-                  }
+                  name={{ ios: 'gearshape', android: 'settings', web: 'settings' }}
                   size={18}
                   tintColor={theme.text}
                 />
               </Pressable>
             </View>
-            <ThemedText type="subtitle">{title}</ThemedText>
+            {/* One line: long titles like "Good evening, <name>" shrink to fit instead of wrapping. */}
+            <ThemedText
+              type="subtitle"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.6}>
+              {title}
+            </ThemedText>
           </View>
           {children}
         </View>

@@ -1,0 +1,3685 @@
+{
+  "model": "gpt-6.1-sol",
+  "seed": 890,
+  "runs": 3,
+  "results": [
+    {
+      "scenario": "s01",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r15",
+        "r07",
+        "r14",
+        "r10"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r15",
+          "r07",
+          "r14",
+          "r10"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you averaged 26 minutes more sleep and 14 minutes more deep sleep than on your 17 nights without it. You logged no exercise on the last 6 days, so moving more tomorrow is a concrete place to start.",
+        "auditNote": "Exercise takes priority because it has the only adequately supported personal comparison, though the association does not establish causation. Bedtime consistency and gradual shifts remain high because of the stated goal and large observed bedtime jump. Very high stress and delayed sleep onset move calming slightly above the bedroom suggestion. Screen advice ranks last given down feedback and no stronger personal evidence. Both ladders start at step 1 because the input does not establish that either first step is already met."
+      },
+      "ms": 10988,
+      "promptTokens": 2034,
+      "completionTokens": 467
+    },
+    {
+      "scenario": "s01",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r07",
+        "r15",
+        "r14",
+        "r10"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r07",
+          "r15",
+          "r14",
+          "r10"
+        ],
+        "steps": [
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "You logged exercise on 0 of the last 6 days. Across your 5 nights with exercise, you had 26 minutes more total sleep and 14 minutes more deep sleep than across your 17 nights without it. This makes moving more during the day a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 first because it has the only supported personal outcome pattern, outweighing the bedtime goal and today's stress for this focus. Kept bedtime consistency and gradual shifts next because of the goal and large recorded shift, otherwise preserving rule order except moving down-rated r10 last. Both ladders start at step 1; no temperature or exercise-timing data establishes that those steps are already met."
+      },
+      "ms": 11905,
+      "promptTokens": 2034,
+      "completionTokens": 489
+    },
+    {
+      "scenario": "s01",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r15",
+        "r07",
+        "r14",
+        "r10"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r15",
+          "r07",
+          "r14",
+          "r10"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          }
+        ],
+        "explanation": "Across your 5 nights with exercise, you had 26 minutes more total sleep and 14 minutes more deep sleep than across your 17 nights without it. You logged exercise on 0 of the last 6 days, making daytime movement a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 first for the strongest personal-pattern evidence, while treating the association as non-causal. Kept bedtime consistency and gradual shifts next because of the stated goal and observed variability. Today's very high stress and direct sleep mechanism put r15 ahead of r07; moved r10 last given down feedback and no stronger personal evidence. Both ladders start at step 1 because today's data does not establish that their first steps are already met."
+      },
+      "ms": 12182,
+      "promptTokens": 2034,
+      "completionTokens": 469
+    },
+    {
+      "scenario": "s02",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r01",
+        "r15",
+        "r09",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r01",
+          "r15",
+          "r09",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 4 nights with exercise, you logged 24.6 minutes more total sleep and 14.9 minutes more deep sleep than on your 10 nights without it. You exercised on 2 of the last 7 days logged, making regular daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 ahead of the default order because it has the only measured personal sleep pattern, with sufficient nights and meaningful differences, though this does not establish causation. Retained the remaining default order, balancing the recent bedtime jump and steady-bedtime goal against today's stress and late caffeine. Started both ladders at step 1 because today's data does not show either first step is already met."
+      },
+      "ms": 8487,
+      "promptTokens": 1824,
+      "completionTokens": 396
+    },
+    {
+      "scenario": "s02",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r01",
+        "r15",
+        "r09",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r01",
+          "r15",
+          "r09",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "Across your 4 nights with exercise, you logged 24.6 more minutes of sleep and 14.9 more minutes of deep sleep than across your 10 nights without it. You exercised on 2 of the last 7 days logged, so make regular moderate exercise your focus tomorrow.",
+        "auditNote": "Moved r12 first because it has the only measured personal pattern, with meaningful sleep differences across 14 nights and no too-few-nights flag. This outweighs the bedtime goal and today's stress for focus selection; preserved ruleOrder for the remaining candidates, keeping the recent bedtime jump next. Selected step 1 for both ladders because today's data does not establish that either first step is already met."
+      },
+      "ms": 8823,
+      "promptTokens": 1824,
+      "completionTokens": 386
+    },
+    {
+      "scenario": "s02",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r01",
+        "r15",
+        "r09",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r01",
+          "r15",
+          "r09",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "Across your 4 nights with exercise and 10 without, exercise nights were associated with 24.6 minutes more total sleep and 14.9 minutes more deep sleep. You exercised on 2 of the last 7 days logged, so moving more during the day gives you a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 from fifth to first because it has the only measured personal sleep pattern, with tooFewNights false, and a direct sleep-pressure mechanism. This outweighs the bedtime goal and today's bedtime jump, stress, and late caffeine; retained ruleOrder for the remaining candidates. Both ladders start at step 1 because today's data does not establish that either first step is already met; r12's ladder addresses timing rather than its frequency target."
+      },
+      "ms": 8347,
+      "promptTokens": 1824,
+      "completionTokens": 330
+    },
+    {
+      "scenario": "s03",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r09",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r09",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "You recorded 26.2 minutes more total sleep and 12.7 minutes more deep sleep on your 5 nights with exercise than on your 16 nights without it. You’ve logged no exercise on your last 6 days, making daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 first because it has the only supported personal pattern, spanning 21 nights, alongside a recent activity gap. Kept r01 next for the bedtime goal and observed variability, followed by r04 for the large bedtime jump and positive feedback. Caffeine has a direct mechanism and a trigger today; meal timing has weaker support. Used step 1 for both ladders because today’s data does not establish that either timing cutoff is already met."
+      },
+      "ms": 11067,
+      "promptTokens": 1702,
+      "completionTokens": 481
+    },
+    {
+      "scenario": "s03",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r09",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r09",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you averaged 26.2 minutes more sleep and 12.7 minutes more deep sleep than on your 16 nights without it. You logged no exercise on the last 6 days, making daytime movement a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 ahead of the default order because it has the only established personal pattern, covering 21 nights, plus a recent activity gap and a sleep-pressure mechanism. Kept r01 and r04 next because of the bedtime goal and large observed shift; r04's positive feedback adds mild support. Caffeine follows for today's exposure and direct mechanism, with meals last because evidence is less direct. Used step 1 for both ladders because today's data does not establish that their timing steps are already met."
+      },
+      "ms": 11739,
+      "promptTokens": 1702,
+      "completionTokens": 426
+    },
+    {
+      "scenario": "s03",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r09",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r09",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "Your tracked nights with exercise had 26.2 minutes more total sleep and 12.7 minutes more deep sleep than nights without exercise. You logged no exercise on the last 6 days, making daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 first because it has the strongest personal evidence: 5 nights with exercise versus 16 without, with meaningful sleep differences and tooFewNights=false. This is an association, not proof of causation. Bedtime consistency remains second for the stated goal; the 6h 45m jump and positive feedback keep gradual shifts third. Caffeine follows for today's exposure and direct sleep-drive mechanism, ahead of meal timing. Both ladders start at step 1 because no timing data establishes that a stricter step is warranted."
+      },
+      "ms": 13214,
+      "promptTokens": 1702,
+      "completionTokens": 489
+    },
+    {
+      "scenario": "s04",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r12",
+        "r01",
+        "r11",
+        "r09",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r12",
+          "r01",
+          "r11",
+          "r09",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1h 18m, which makes this especially relevant to your goal of keeping a steady bedtime. If you need to change your schedule, keep each bedtime shift to an hour or less.",
+        "auditNote": "Kept r04 first for the recent bedtime jump, direct circadian relevance, goal alignment and positive feedback. Elevated r12 to second because its 4-versus-10-night pattern shows 24.6 minutes more total sleep and 14.9 minutes more deep sleep; negative feedback and the more immediate bedtime issue kept it from focus. Preserved the remaining default order. Used step 1 for both ladders because today's data does not establish that either timing target is already met."
+      },
+      "ms": 9027,
+      "promptTokens": 1901,
+      "completionTokens": 404
+    },
+    {
+      "scenario": "s04",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r01",
+        "r12",
+        "r11",
+        "r09",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r01",
+          "r12",
+          "r11",
+          "r09",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1 hour 18 minutes, and keeping a steady bedtime is your goal. If you need to change your schedule, keeping each shift to an hour or less supports that goal.",
+        "auditNote": "Prioritized r04 for the recent bedtime jump, goal alignment, positive feedback, and a concrete next-night action; r01 reinforces the same goal. Promoted r12 above the remaining candidates because its 4-versus-10-night pattern shows 24.6 minutes more total sleep and 14.9 minutes more deep sleep, but negative feedback kept it from focus. Otherwise retained rule order, weighing reported bed discomfort and caffeine use despite easy sleep onset and feeling refreshed. Both ladders start at step 1 because no logged timing establishes that either first step is already met."
+      },
+      "ms": 11573,
+      "promptTokens": 1901,
+      "completionTokens": 475
+    },
+    {
+      "scenario": "s04",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r12",
+        "r01",
+        "r11",
+        "r09",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r12",
+          "r01",
+          "r11",
+          "r09",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1h 18m, and your goal is to keep a steady bedtime. If you need to change your schedule, shifting by an hour or less per night helps you work toward that goal.",
+        "auditNote": "Kept r04 first for the recent bedtime jump, direct circadian relevance, goal alignment, and positive feedback. Moved r12 to second because its personal pattern across 4 exercise and 10 non-exercise nights showed 24.6 minutes more total sleep and 14.9 minutes more deep sleep; this association did not outweigh its negative feedback and r04's immediate goal relevance for focus. Retained the remaining relative rule order. Both ladders start at step 1 because no timing data shows those steps are already met."
+      },
+      "ms": 11300,
+      "promptTokens": 1901,
+      "completionTokens": 447
+    },
+    {
+      "scenario": "s05",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r02",
+        "r15",
+        "r04",
+        "r09",
+        "r17",
+        "r16",
+        "r14",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r02",
+          "r15",
+          "r04",
+          "r09",
+          "r17",
+          "r16",
+          "r14",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "You met your bedtime goal on 6 of 7 nights, but your bedtimes still ranged from 9:17 PM to 11:50 PM. Aiming to get into bed within 30 minutes of the same time each night directly supports your goal of keeping a steady bedtime.",
+        "auditNote": "Kept r01 first for goal alignment and observed bedtime variation. Raised r02 because planned work in the bedtime hour and very high stress make it actionable tonight; r15 follows for stress, despite easy sleep onset and feeling refreshed. Retained caffeine timing before quantity. Lowered r12 because its personal pattern shows more total and deep sleep with late exercise, not clear support for moving it earlier. Started r12 at step 2 because the reported 2–3-hour exercise interval already meets the mildest step; caffeine steps remain at 1."
+      },
+      "ms": 13479,
+      "promptTokens": 2458,
+      "completionTokens": 510
+    },
+    {
+      "scenario": "s05",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r02",
+        "r15",
+        "r04",
+        "r09",
+        "r17",
+        "r16",
+        "r12",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r02",
+          "r15",
+          "r04",
+          "r09",
+          "r17",
+          "r16",
+          "r12",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "You kept your bedtime on target on 6 of 7 nights, but your bedtimes ranged from 9:17 PM to 11:50 PM. Aiming to get into bed within 30 minutes of the same time tonight directly supports your goal of keeping a steady bedtime.",
+        "auditNote": "Kept r01 first for goal alignment and observed bedtime variation. Raised r02 because planned work before bed offers a concrete action tonight, especially with very high stress; retained r15 ahead of the remaining suggestions. Easy sleep onset and feeling refreshed temper urgency. The exercise pattern shows more total and deep sleep with late exercise, so it does not support elevating earlier workouts. Started r12 at step 2 because exercise 2–3 hours before bed already meets step 1; caffeine steps remain at 1."
+      },
+      "ms": 11468,
+      "promptTokens": 2458,
+      "completionTokens": 454
+    },
+    {
+      "scenario": "s05",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r04",
+        "r15",
+        "r02",
+        "r09",
+        "r17",
+        "r16",
+        "r14",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r04",
+          "r15",
+          "r02",
+          "r09",
+          "r17",
+          "r16",
+          "r14",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "You met your bedtime goal on 6 of 7 nights, but your bedtimes still ranged from 9:17 PM to 11:50 PM. Aiming to get into bed within 30 minutes of the same time tonight keeps the focus on your goal of a steady bedtime.",
+        "auditNote": "Kept bedtime consistency and gradual shifts first because of the stated goal and recorded variability. Promoted wind-down alongside stress calming because work is planned in the hour before bed; otherwise largely retained rule order. Demoted exercise timing because its modest personal differences do not clearly show worse sleep, and today's easy sleep onset reduces its urgency. Exercise starts at step 2 because the logged 2–3-hour interval already meets step 1; neither caffeine step 1 is met."
+      },
+      "ms": 11555,
+      "promptTokens": 2458,
+      "completionTokens": 444
+    },
+    {
+      "scenario": "s06",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r01",
+        "r07",
+        "r11",
+        "r09",
+        "r16",
+        "r14",
+        "r03",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r01",
+          "r07",
+          "r11",
+          "r09",
+          "r16",
+          "r14",
+          "r03",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1 hour 18 minutes, from 11:05 PM to 12:23 AM. Keeping any needed bedtime shift to an hour or less per night supports your goal of keeping a steady bedtime.",
+        "auditNote": "No candidate has personal-pattern evidence or feedback. Kept the leading rule order: the measured bedtime jump and stated consistency goal favor r04, followed by maintaining the recent routine and addressing reported bedroom disturbances. Moved nicotine and difficulty-falling-asleep suggestions ahead of heavy meals because their mechanisms are more directly linked to sleep than the meal association. Both ladders start at step 1 because today's data does not show that step is already met."
+      },
+      "ms": 9051,
+      "promptTokens": 2257,
+      "completionTokens": 379
+    },
+    {
+      "scenario": "s06",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r01",
+        "r07",
+        "r11",
+        "r09",
+        "r16",
+        "r14",
+        "r03",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r01",
+          "r07",
+          "r11",
+          "r09",
+          "r16",
+          "r14",
+          "r03",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1 hour 18 minutes, from 11:05 PM to 12:23 AM, while your goal is to keep a steady bedtime. If you need to change your schedule, shifting by an hour or less per night fits that goal.",
+        "auditNote": "No candidate has personal-pattern evidence or feedback. Kept the default focus because the measured bedtime jump directly matches the consistency goal, and largely preserved rule order. Moved nicotine and the response to difficulty falling asleep above heavy-meal timing because they have more direct sleep mechanisms and current relevance. Both ladders start at step 1 because there is no evidence those steps are already met."
+      },
+      "ms": 12355,
+      "promptTokens": 2257,
+      "completionTokens": 434
+    },
+    {
+      "scenario": "s06",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r01",
+        "r07",
+        "r11",
+        "r09",
+        "r16",
+        "r14",
+        "r03",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r01",
+          "r07",
+          "r11",
+          "r09",
+          "r16",
+          "r14",
+          "r03",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1 hour 18 minutes, from 11:05 PM to 12:23 AM. Since your goal is a steady bedtime, keeping any needed schedule change to an hour or less per night comes first today.",
+        "auditNote": "No candidates have personal-pattern evidence or feedback. Retained the default lead because the measured bedtime jump directly relates to the user's goal, followed by maintaining consistency and addressing reported disturbances. Moved nicotine and the difficulty-falling-asleep response ahead of heavy meals, whose mechanism is only associative. Used step 1 for both ladders because today's data does not establish that either first step is already met."
+      },
+      "ms": 11499,
+      "promptTokens": 2257,
+      "completionTokens": 395
+    },
+    {
+      "scenario": "s07",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r06",
+        "r01",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r06",
+          "r01",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1 hour 18 minutes, which makes this a useful focus for your goal of keeping a steady bedtime. If you need to change your schedule, shift your bedtime by an hour or less per night.",
+        "auditNote": "Moved r04 ahead of the default leader because the recent bedtime jump directly matches the user's goal and offers a concrete action. Kept r06 second for its personal association across 6 alcohol and 10 non-alcohol nights, though the sleep difference is modest. Retained the remaining default order; easy sleep onset today reduces the urgency of nicotine's sleep-onset mechanism. Alcohol starts at step 1 because today's data does not show that it is already met."
+      },
+      "ms": 7906,
+      "promptTokens": 1496,
+      "completionTokens": 316
+    },
+    {
+      "scenario": "s07",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r06",
+        "r01",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r06",
+          "r01",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1 hour 18 minutes, from 11:05 PM to 12:23 AM. To support your goal of keeping a steady bedtime, keep any needed shift to an hour or less per night.",
+        "auditNote": "Moved r04 ahead of the default because the recent bedtime jump directly relates to the person's goal and offers a concrete action. Kept the remaining default order: r06 has a modest sleep-duration association across 16 nights, r01 reinforces recent consistency, and r14 addresses today's nicotine use but has no personal outcome pattern. Start r06 at step 1 because today's data does not show it is already met."
+      },
+      "ms": 8174,
+      "promptTokens": 1496,
+      "completionTokens": 329
+    },
+    {
+      "scenario": "s07",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r06",
+        "r01",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r06",
+          "r01",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1 hour 18 minutes, which makes this a useful focus for your goal of keeping a steady bedtime. If you need to change your schedule, keep each bedtime shift to an hour or less.",
+        "auditNote": "Moved r04 ahead of the default leader because the recent bedtime jump directly relates to the stated goal and offers a concrete action. Alcohol has the only comparative personal pattern, but the total-sleep difference is modest (−13.2 minutes across 6 versus 10 nights). Retained the default order for the remainder; evening nicotine is relevant today, but falling asleep easily provides less reason to elevate it. Alcohol starts at step 1 because no current intake or timing shows that step is already met."
+      },
+      "ms": 8439,
+      "promptTokens": 1496,
+      "completionTokens": 347
+    },
+    {
+      "scenario": "s08",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r03",
+        "r12",
+        "r14",
+        "r05"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r04",
+          "r09",
+          "r17",
+          "r03",
+          "r12",
+          "r14",
+          "r05"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          },
+          {
+            "id": "r05",
+            "step": 1
+          }
+        ],
+        "explanation": "Your goal is to keep a steady bedtime, but your bedtimes ranged from 9:17 PM to 4:02 AM over the last 7 nights. Tonight, focus on getting into bed within 30 minutes of the same time to help your body clock know when to get sleepy.",
+        "auditNote": "Kept bedtime consistency first for its observed variability, direct circadian mechanism and goal alignment. Preserved most of ruleOrder, moving r03 ahead of r12 because difficulty falling asleep makes it immediately actionable. Exercise has a 5-versus-16-night comparison, but the positive sleep differences do not clearly support harm from late exercise. Started r12 at step 2 because today's reported 2–3-hour exercise timing meets its first rung; other ladders start at step 1."
+      },
+      "ms": 15179,
+      "promptTokens": 2408,
+      "completionTokens": 572
+    },
+    {
+      "scenario": "s08",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r14",
+        "r05",
+        "r03",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r04",
+          "r09",
+          "r17",
+          "r14",
+          "r05",
+          "r03",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          },
+          {
+            "id": "r05",
+            "step": 1
+          }
+        ],
+        "explanation": "Your bedtimes ranged from 9:17 PM to 4:02 AM over the last 7 nights, and you reported difficulty falling asleep. Aiming to get into bed within 30 minutes of the same time tonight directly supports your goal of keeping a steady bedtime.",
+        "auditNote": "Kept bedtime consistency first for its observed variability, alignment with the goal, and concrete action tonight. Retained the remaining default order except for exercise: its personal pattern shows more total and deep sleep, not evidence that late exercise worsened sleep, so it ranks last despite today's timing concern. Exercise starts at step 2 because the logged 2–3-hour interval already meets step 1; other ladders start at step 1."
+      },
+      "ms": 10736,
+      "promptTokens": 2408,
+      "completionTokens": 468
+    },
+    {
+      "scenario": "s08",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r14",
+        "r05",
+        "r03",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r04",
+          "r09",
+          "r17",
+          "r14",
+          "r05",
+          "r03",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r05",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "Your goal is a steady bedtime, but your bedtimes over the last 7 nights ranged from 9:17 PM to 4:02 AM. Aim to get into bed within 30 minutes of the same time each night to help your body clock know when to get sleepy.",
+        "auditNote": "Kept bedtime consistency first for its direct goal alignment and observed timing variation, retaining the default relative order of the other candidates except exercise. The exercise comparison covers 5 nights with and 16 without, but its positive sleep differences do not clearly support prioritizing earlier workouts. Started exercise at step 2 because today's workout was already 2–3 hours before bed; other ladders start at step 1."
+      },
+      "ms": 12662,
+      "promptTokens": 2408,
+      "completionTokens": 501
+    },
+    {
+      "scenario": "s09",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r06",
+        "r01",
+        "r04",
+        "r07",
+        "r15",
+        "r09",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r06",
+        "ranking": [
+          "r06",
+          "r01",
+          "r04",
+          "r07",
+          "r15",
+          "r09",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "You slept about 16 minutes less on the 10 nights with alcohol than on the 10 nights without it. If you drink tonight, focus on finishing at least 1 hour before bed and keeping it to 1–2 drinks.",
+        "auditNote": "Retained the default order: alcohol has a balanced 10-versus-10-night adverse sleep pattern and a direct disruption pathway. Bedtime consistency and gradual shifts follow because they match the goal and recorded schedule changes. Temperature disturbance and today's stress and caffeine remain relevant. Exercise stays last because its personal pattern shows more total and deep sleep, and falling asleep was easy. Start other ladders at step 1; exercise starts at step 2 because the logged 2–3-hour buffer already matches step 1."
+      },
+      "ms": 13038,
+      "promptTokens": 2291,
+      "completionTokens": 544
+    },
+    {
+      "scenario": "s09",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r06",
+        "r01",
+        "r04",
+        "r07",
+        "r15",
+        "r09",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r06",
+        "ranking": [
+          "r06",
+          "r01",
+          "r04",
+          "r07",
+          "r15",
+          "r09",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "You slept 16 minutes less on the 10 nights with alcohol than on the 10 nights without it. If you drink tonight, focus on finishing at least 1 hour before bed and keeping it to 1–2 drinks.",
+        "auditNote": "Retained rule order: alcohol has modest but balanced personal evidence across all 20 nights. Bedtime consistency and gradual shifts remain next because of the stated goal and large observed shifts. Temperature disturbance and current stress support actionable alternatives; easy sleep onset reduces urgency for caffeine and exercise timing. Exercise ranks last because its personal associations favor sleep rather than show harm. Started exercise at step 2 because the logged 2–3-hour timing already meets the mildest ladder step; other ladders start at step 1."
+      },
+      "ms": 15678,
+      "promptTokens": 2291,
+      "completionTokens": 544
+    },
+    {
+      "scenario": "s09",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r06",
+        "r04",
+        "r07",
+        "r15",
+        "r09",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r06",
+          "r04",
+          "r07",
+          "r15",
+          "r09",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "Your goal is to keep a steady bedtime, but your bedtimes over the last 7 nights ranged from 11:31 PM to 4:02 AM. Tonight, focus on getting into bed within 30 minutes of the same time each night.",
+        "auditNote": "Moved bedtime consistency ahead of alcohol because it directly matches the goal, addresses substantial observed timing variation, and is actionable tonight. Alcohol remains second: its balanced 10-versus-10-night comparison supports a modest sleep-duration difference. Otherwise retained rule order. Exercise stays last because its personal pattern favors more total and deep sleep, and falling asleep was easy. Selected exercise step 2 because today's exercise already occurred 2–3 hours before bed, matching step 1; other ladders start at step 1."
+      },
+      "ms": 14340,
+      "promptTokens": 2291,
+      "completionTokens": 565
+    },
+    {
+      "scenario": "s10",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r15",
+        "r09",
+        "r03",
+        "r04",
+        "r11"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r15",
+          "r09",
+          "r03",
+          "r04",
+          "r11"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "Your nights with exercise were associated with 22.4 minutes more total sleep and 18.2 minutes more deep sleep than nights without it. You exercised on 2 of the last 7 days logged, so focus on regular moderate exercise on 3–6 days a week.",
+        "auditNote": "Prioritized r12 for the strongest personal evidence: 5 exercise nights versus 12 without, with meaningful sleep differences and no too-few-nights flag. Kept r01 next for goal alignment, followed by stress, caffeine and difficulty falling asleep. Moved the two down-rated suggestions below those alternatives despite their recent triggers. Used step 1 for both ladders because no exercise timing or exact caffeine cutoff establishes that either first step is already met."
+      },
+      "ms": 10577,
+      "promptTokens": 2110,
+      "completionTokens": 436
+    },
+    {
+      "scenario": "s10",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r15",
+        "r09",
+        "r03",
+        "r04",
+        "r11"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r15",
+          "r09",
+          "r03",
+          "r04",
+          "r11"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you slept 22.4 minutes longer and had 18.2 minutes more deep sleep than on your 12 nights without exercise. You exercised on 2 of the last 7 days logged, so moving more during the day is a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 ahead of ruleOrder because it has the only adequately supported personal pattern, with meaningful sleep differences across 17 nights. Kept r01 next for the steady-bedtime goal; retained r15 before r09, with both relevant to reported difficulty falling asleep. Elevated r03 above the down-rated r04 and r11, whose evidence does not clearly outweigh the alternatives. Started both ladders at step 1 because no exercise or caffeine timing shows that step is already met."
+      },
+      "ms": 10011,
+      "promptTokens": 2110,
+      "completionTokens": 437
+    },
+    {
+      "scenario": "s10",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r09",
+        "r03",
+        "r15",
+        "r04",
+        "r11"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r09",
+          "r03",
+          "r15",
+          "r04",
+          "r11"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you logged 22.4 minutes more total sleep and 18.2 minutes more deep sleep than on your 12 nights without it. You exercised on 2 of the last 7 days logged, making regular daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 ahead of ruleOrder because it has the only measured personal pattern, with adequate nights and meaningful sleep differences; this is an association, not proof of causation. Kept r01 next for the bedtime goal. Today's caffeine and difficulty falling asleep support r09 and r03 ahead of r15, with current stress only a little. Lowered both down-rated suggestions despite their recent triggers, retaining r04 ahead of r11 for goal relevance and default order. Both ladders start at step 1 because no timing data shows those steps are already met."
+      },
+      "ms": 10317,
+      "promptTokens": 2110,
+      "completionTokens": 484
+    },
+    {
+      "scenario": "s11",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r12",
+        "r06",
+        "r04",
+        "r15",
+        "r11",
+        "r09"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r12",
+          "r06",
+          "r04",
+          "r15",
+          "r11",
+          "r09"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "Your goal is a steady bedtime, but your bedtimes ranged from 11:31 PM to 4:02 AM over the last 7 nights. Tonight, focus on getting into bed within 30 minutes of the same time.",
+        "auditNote": "Prioritized the explicit bedtime goal and documented variability despite 6 of 7 nights on target. Exercise ranks next for larger total- and deep-sleep associations, though only 5 exercise nights limits confidence; alcohol has a smaller association but a balanced 10/10 comparison. Gradual schedule changes remain high for the documented jump. Today's very high stress moves calming ahead of bedroom changes; caffeine remains actionable tomorrow. All ladder candidates start at step 1 because no supplied data establishes that it is already met."
+      },
+      "ms": 12092,
+      "promptTokens": 2250,
+      "completionTokens": 484
+    },
+    {
+      "scenario": "s11",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r06",
+        "r01",
+        "r04",
+        "r15",
+        "r11",
+        "r09"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r06",
+          "r01",
+          "r04",
+          "r15",
+          "r11",
+          "r09"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you slept 26.5 minutes longer and had 15.3 minutes more deep sleep than on your 15 nights without. You exercised on 2 of the last 7 days logged, so moderate daytime exercise tomorrow is a concrete place to start.",
+        "auditNote": "Moved exercise first for the larger favorable personal sleep differences, while recognizing its smaller exposed sample and that association does not establish causation. Alcohol remains second for its balanced 10-versus-10-night evidence. Bedtime consistency and gradual shifts remain high for goal alignment and observed variability; today's very high stress moves calming ahead of bedroom changes. All ladders start at step 1 because no logged timing or quantity establishes that the first step is already met."
+      },
+      "ms": 11193,
+      "promptTokens": 2250,
+      "completionTokens": 482
+    },
+    {
+      "scenario": "s11",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r06",
+        "r01",
+        "r04",
+        "r11",
+        "r15",
+        "r09"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r06",
+          "r01",
+          "r04",
+          "r11",
+          "r15",
+          "r09"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On the 5 nights with exercise, you slept 26.5 minutes longer and had 15.3 minutes more deep sleep than on the 15 nights without. You exercised on 2 of the last 7 days logged, so working toward regular moderate exercise on 3–6 days a week gives you a concrete focus for tomorrow.",
+        "auditNote": "Moved exercise from last to first for its larger favorable personal sleep differences, while noting the uneven 5/15-night comparison and that association does not establish causation. Alcohol remains second for its balanced 10/10-night evidence, though its sleep difference is smaller. Preserved the remaining default order, with bedtime consistency next for goal alignment. Today's stress, late caffeine and device disturbance are relevant but lack comparative personal patterns. Used step 1 for all ladders because today's data does not establish that any first step is already met."
+      },
+      "ms": 11144,
+      "promptTokens": 2250,
+      "completionTokens": 446
+    },
+    {
+      "scenario": "s12",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r07",
+        "r11",
+        "r01"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r07",
+          "r11",
+          "r01"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          }
+        ],
+        "explanation": "Your 5 nights with exercise had 26.6 minutes more total sleep and 14.7 minutes more deep sleep than your 18 nights without it. You logged no exercise on the last 6 days, so moving more during the day is a concrete habit to focus on tomorrow.",
+        "auditNote": "Prioritized r12 over ruleOrder because it has the only supported personal pattern, a direct sleep-drive pathway, and a recent activity gap. Placed r04 next for the 6h 45m bedtime jump and bedtime-consistency goal, followed by the reported noise and bedding disturbances in default order. Easy sleep onset and feeling refreshed temper their urgency. Demoted r01 because of down feedback and no stronger personal-pattern evidence. Both ladders start at step 1 because no temperature or exercise-timing data shows those steps are already met."
+      },
+      "ms": 8548,
+      "promptTokens": 1699,
+      "completionTokens": 389
+    },
+    {
+      "scenario": "s12",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r07",
+        "r11",
+        "r01"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r07",
+          "r11",
+          "r01"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          }
+        ],
+        "explanation": "On your logged nights with exercise, you had 26.6 minutes more total sleep and 14.7 minutes more deep sleep than on nights without it. You logged no exercise on the last 6 days, making daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 ahead of rule order because it has the only supported personal pattern: 5 nights with exercise versus 18 without, with tooFewNights false. Placed r04 next for the 6h 45m bedtime jump and steady-bedtime goal, then the reported noise and bedding disturbances in default order. Demoted r01 because of down feedback and no stronger personal-pattern evidence. Today's easy sleep onset and refreshed waking temper urgency. Used step 1 for both ladders because today's exercise timing and bedroom temperature are not provided."
+      },
+      "ms": 9608,
+      "promptTokens": 1699,
+      "completionTokens": 401
+    },
+    {
+      "scenario": "s12",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r07",
+        "r11",
+        "r01"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r07",
+          "r11",
+          "r01"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          }
+        ],
+        "explanation": "On nights with exercise, you slept 26.6 minutes longer and had 14.7 minutes more deep sleep than on nights without it. You logged no exercise on the last 6 days, so moderate daytime exercise gives you a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 first for the strongest personal evidence: 5 nights with exercise versus 18 without, meaningful sleep differences, and a recent activity gap. Ranked r04 next for the 6h 45m bedtime jump and bedtime-consistency goal. Kept noise and comfort actions in their default relative order; demoted r01 despite goal alignment because of down feedback and no comparative personal pattern. Easy sleep onset and feeling refreshed reduce urgency. Used step 1 for both ladders because today's data does not establish that either first step is already met."
+      },
+      "ms": 13032,
+      "promptTokens": 1699,
+      "completionTokens": 540
+    },
+    {
+      "scenario": "s13",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r09",
+        "r17",
+        "r03",
+        "r13",
+        "r01"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r09",
+          "r17",
+          "r03",
+          "r13",
+          "r01"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "You logged 21.6 minutes more total sleep and 15.4 minutes more deep sleep on your 5 nights with exercise than on your 13 nights without it. You exercised on 2 of the last 7 days, making daytime activity a useful habit to focus on tomorrow.",
+        "auditNote": "Moved exercise ahead of rule order because it has the only non-sparse personal pattern, with meaningful sleep differences across 18 nights. Caffeine timing and amount follow because of today's late caffeine and 4 drinks; timing also has positive feedback. Difficulty falling asleep puts r03 ahead of meal regularity. Bedtime maintenance remains relevant to the goal but ranks last because bedtime is already steady and feedback is down. All ladders start at step 1 because no data shows those steps are already met."
+      },
+      "ms": 8651,
+      "promptTokens": 2011,
+      "completionTokens": 421
+    },
+    {
+      "scenario": "s13",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r09",
+        "r17",
+        "r03",
+        "r13",
+        "r01"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r09",
+          "r17",
+          "r03",
+          "r13",
+          "r01"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you averaged 21.6 minutes more sleep and 15.4 minutes more deep sleep than on your 13 nights without it. You exercised on 2 of the last 7 days logged, making daytime activity a concrete habit to focus on tomorrow.",
+        "auditNote": "Exercise moves ahead of ruleOrder because it has the only supported personal pattern, across all 18 nights. Caffeine timing follows for its direct sleep-pressure mechanism, today's late caffeine, and positive feedback; quantity follows given 4 drinks. Difficulty falling asleep moves r03 above meal regularity. Bedtime maintenance remains relevant to the goal but ranks last because consistency is already strong and feedback is down. All ladders start at step 1 because the input does not establish that those steps are already met."
+      },
+      "ms": 10642,
+      "promptTokens": 2011,
+      "completionTokens": 458
+    },
+    {
+      "scenario": "s13",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r09",
+        "r17",
+        "r03",
+        "r13",
+        "r01"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r09",
+          "r17",
+          "r03",
+          "r13",
+          "r01"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you slept 21.6 minutes longer and had 15.4 minutes more deep sleep than on your 13 nights without exercise. You exercised on 2 of the last 7 days logged, making daytime activity a concrete habit to focus on tomorrow.",
+        "auditNote": "Exercise leads because it has the only measured personal pattern, with adequate nights and positive sleep differences. Caffeine timing and amount follow given today's late caffeine, 4 drinks, and difficulty falling asleep; timing also has positive feedback. The get-up suggestion moves ahead of meal timing because it directly addresses the reported difficulty. Bedtime maintenance is last despite goal alignment because bedtime is already steady and feedback is negative. All ladders start at step 1 because no data establishes that those steps are already met."
+      },
+      "ms": 9265,
+      "promptTokens": 2011,
+      "completionTokens": 438
+    },
+    {
+      "scenario": "s14",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r06",
+        "r01",
+        "r09",
+        "r10",
+        "r02",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r06",
+          "r01",
+          "r09",
+          "r10",
+          "r02",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1 hour 18 minutes, and your goal is to keep a steady bedtime. If you need to change your schedule, shifting by an hour or less per night keeps that change gradual.",
+        "auditNote": "Moved r04 ahead of the default focus because the observed bedtime jump directly matches the user's goal. Kept r06 next: its 6-versus-10-night comparison supports a modest sleep loss. Otherwise retained default order except moving r12 last: its personal pattern shows more total and deep sleep, not the expected harm. Started r12 at step 2 because today's exercise timing of 2–3 hours before bed meets step 1."
+      },
+      "ms": 10844,
+      "promptTokens": 2316,
+      "completionTokens": 460
+    },
+    {
+      "scenario": "s14",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r06",
+        "r01",
+        "r09",
+        "r10",
+        "r02",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r06",
+          "r01",
+          "r09",
+          "r10",
+          "r02",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "Your bedtime jumped by 1 hour 18 minutes, and your goal is to keep a steady bedtime. If you need to change your schedule, shifting by an hour or less per night directly supports that goal.",
+        "auditNote": "Prioritized the observed bedtime jump and explicit consistency goal over alcohol’s modest negative association across 6 versus 10 nights. Otherwise retained the default order, except moving exercise last: its personal pattern shows more total and deep sleep, not less. Started exercise at step 2 because the logged 2–3-hour timing already matches step 1; other ladders start at step 1."
+      },
+      "ms": 13344,
+      "promptTokens": 2316,
+      "completionTokens": 516
+    },
+    {
+      "scenario": "s14",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r06",
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r02",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r06",
+        "ranking": [
+          "r06",
+          "r04",
+          "r01",
+          "r09",
+          "r10",
+          "r02",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "You slept about 13 minutes less on the 6 nights you logged alcohol than on the 10 nights without it. If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.",
+        "auditNote": "Kept alcohol first for its personal sleep-loss pattern across 16 nights and direct sleep-disruption mechanism, while recognizing the difference is modest and tonight's action is conditional. Bedtime suggestions follow because of the recent jump and steady-bedtime goal. Otherwise retained the default order, except moving exercise last: its personal pattern shows more total and deep sleep, not less. Exercise starts at step 2 because today's 2–3-hour buffer already meets step 1; other ladders start at step 1."
+      },
+      "ms": 13173,
+      "promptTokens": 2316,
+      "completionTokens": 531
+    },
+    {
+      "scenario": "s15",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r06",
+        "r01",
+        "r07",
+        "r17",
+        "r10",
+        "r16",
+        "r14",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r06",
+          "r01",
+          "r07",
+          "r17",
+          "r10",
+          "r16",
+          "r14",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "Your bedtime moved by 1 hour 18 minutes, and your goal is to keep a steady bedtime. If you need to change your schedule, keeping each shift to an hour or less directly supports that goal.",
+        "auditNote": "Prioritized the observed bedtime jump and explicit consistency goal over alcohol's modest adverse pattern across 6 versus 10 nights. Otherwise largely retained rule order. Placed exercise last despite positive feedback: its personal pattern shows more total and deep sleep, and today's check-in reports easy sleep onset. Exercise starts at step 2 because the logged 2–3-hour buffer already meets step 1; this ladder selection is not evidence that further restriction will improve sleep. Other ladders start at step 1."
+      },
+      "ms": 13879,
+      "promptTokens": 2651,
+      "completionTokens": 537
+    },
+    {
+      "scenario": "s15",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r04",
+        "r06",
+        "r01",
+        "r07",
+        "r17",
+        "r10",
+        "r16",
+        "r14",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r04",
+        "ranking": [
+          "r04",
+          "r06",
+          "r01",
+          "r07",
+          "r17",
+          "r10",
+          "r16",
+          "r14",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "Your bedtime moved by 1 hour 18 minutes, from 11:05 PM to 12:23 AM, and your goal is to keep a steady bedtime. If you need to change your schedule, keeping each shift to an hour or less directly supports that goal.",
+        "auditNote": "Prioritized the recent bedtime jump and explicit goal over alcohol's modest association with 13 minutes less sleep across 6 versus 10 nights. Otherwise largely retained rule order. Moved exercise last despite positive feedback: its personal pattern shows more total and deep sleep, and the user fell asleep easily, weakening the case for earlier workouts. Started its ladder at step 2 because today's exercise was already 2–3 hours before bed; other ladders start at step 1."
+      },
+      "ms": 11706,
+      "promptTokens": 2651,
+      "completionTokens": 523
+    },
+    {
+      "scenario": "s15",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r06",
+        "r04",
+        "r01",
+        "r07",
+        "r17",
+        "r10",
+        "r16",
+        "r14",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r06",
+        "ranking": [
+          "r06",
+          "r04",
+          "r01",
+          "r07",
+          "r17",
+          "r10",
+          "r16",
+          "r14",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r07",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "You slept 13 minutes less on the 6 nights with alcohol than on the 10 nights without it. If you drink tonight, keep it to 1–2 drinks and finish at least 1 hour before bed.",
+        "auditNote": "Kept alcohol first: its modest adverse association across 16 nights supports the default priority and a concrete action tonight. Bedtime suggestions remain next given the steady-bedtime goal and 78-minute jump. Moved exercise below nicotine because its personal pattern shows more total and deep sleep, and today's easy sleep onset weakens the timing concern despite positive feedback. Exercise starts at step 2 because the logged 2–3-hour buffer already meets step 1; other ladders start at step 1."
+      },
+      "ms": 13455,
+      "promptTokens": 2651,
+      "completionTokens": 479
+    },
+    {
+      "scenario": "s16",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r06",
+        "r01",
+        "r04",
+        "r17",
+        "r16",
+        "r12",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r06",
+        "ranking": [
+          "r06",
+          "r01",
+          "r04",
+          "r17",
+          "r16",
+          "r12",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "You slept about 16 minutes less on the 10 nights after logging alcohol than on the 10 nights without it. If you drink tonight, finish at least 1 hour before bed and keep it to 1–2 drinks.",
+        "auditNote": "Kept the default order: alcohol has a balanced personal comparison supporting a concrete action, while bedtime consistency and gradual shifts directly support the stated goal despite 6 of 7 nights on target. Five caffeinated drinks make caffeine reduction relevant; positive feedback modestly supports the phone suggestion. Exercise timing stays low because the personal pattern shows more total and deep sleep, and today's check-in reports easy sleep onset. Meal timing has indirect support and down feedback. Started alcohol and caffeine at step 1; exercise at step 2 because today's 2–3-hour buffer already meets step 1."
+      },
+      "ms": 10006,
+      "promptTokens": 2241,
+      "completionTokens": 427
+    },
+    {
+      "scenario": "s16",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r06",
+        "r04",
+        "r17",
+        "r16",
+        "r12",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r06",
+          "r04",
+          "r17",
+          "r16",
+          "r12",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "Your bedtimes ranged from 11:31 PM to 4:02 AM over the last 7 nights. Keeping bedtime within 30 minutes of the same time directly supports your goal of a steady bedtime and gives you one concrete focus tonight.",
+        "auditNote": "Moved r01 ahead of r06 because the observed bedtime variability directly matches the person's goal, despite 6 of 7 nights on target. Kept r06 second for its balanced 10-versus-10-night association with less total sleep, then retained the default order. Caffeine has a concrete five-drink trigger; phone checking has positive feedback. Exercise remains low because its personal pattern shows more, not less, sleep and today's sleep-onset check-in was favorable. Meal timing remains last with down feedback. Started alcohol and caffeine at step 1; exercise at step 2 because the logged 2–3-hour timing already meets step 1."
+      },
+      "ms": 10608,
+      "promptTokens": 2241,
+      "completionTokens": 460
+    },
+    {
+      "scenario": "s16",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r06",
+        "r01",
+        "r04",
+        "r17",
+        "r16",
+        "r12",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r06",
+        "ranking": [
+          "r06",
+          "r01",
+          "r04",
+          "r17",
+          "r16",
+          "r12",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r06",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 2
+          }
+        ],
+        "explanation": "You slept 16 minutes less on the 10 nights you logged alcohol than on the 10 nights without it. If you drink tonight, focus on finishing at least 1 hour before bed and keeping it to 1–2 drinks.",
+        "auditNote": "Retained ruleOrder: alcohol has the clearest adverse personal comparison across all 20 nights. Bedtime consistency and gradual shifts follow because of the stated goal and observed variability, then today's 5 caffeinated drinks and phone use with positive feedback. Exercise stays low because its personal pattern is favorable and falling asleep was easy; irregular meals remain last given weaker evidence and down feedback. Exercise starts at step 2 because today's 2–3-hour timing already meets step 1; alcohol and caffeine start at step 1."
+      },
+      "ms": 11458,
+      "promptTokens": 2241,
+      "completionTokens": 463
+    },
+    {
+      "scenario": "s17",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r11",
+        "r09",
+        "r16",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r11",
+          "r09",
+          "r16",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you got 15.9 minutes more total sleep and 9.5 minutes more deep sleep than on your 21 nights without it. You logged no exercise on the last 6 days, making daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Elevated exercise because it has the only measured personal pattern, with tooFewNights false, and a recent activity gap. The differences are modest and the groups unequal, but this outweighs the bedtime goal for today's focus, especially with 6 of 7 nights on target. Kept the remaining rule order, preserving bedtime consistency and gradual shifts next. Started both ladders at step 1; no exercise timing is documented to establish an existing timing habit."
+      },
+      "ms": 12948,
+      "promptTokens": 2070,
+      "completionTokens": 553
+    },
+    {
+      "scenario": "s17",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r11",
+        "r09",
+        "r16",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r11",
+          "r09",
+          "r16",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On nights with exercise, you logged 15.9 more minutes of sleep and 9.5 more minutes of deep sleep than on nights without it. You exercised on 0 of your last 6 logged days, making daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 first because it has the only personal outcome pattern, comparing 5 nights with exercise against 21 without, plus a recent activity gap. The differences are modest and observational, but support prioritizing it over bedtime consistency despite that being the stated goal. Retained ruleOrder for the remaining candidates. Both ladders start at step 1 because today's data does not establish that either timing cutoff is already met."
+      },
+      "ms": 12419,
+      "promptTokens": 2070,
+      "completionTokens": 543
+    },
+    {
+      "scenario": "s17",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r11",
+        "r09",
+        "r16",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r11",
+          "r09",
+          "r16",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On nights when you exercised, you logged 15.9 minutes more total sleep and 9.5 minutes more deep sleep. You exercised on 0 of the last 6 days logged, making daytime movement a concrete focus for tomorrow.",
+        "auditNote": "Elevated r12 because it has the only personal outcome pattern, comparing 5 nights with exercise against 21 without, plus a recent activity gap. The differences are modest and observational, but support an actionable focus. Kept bedtime consistency next for the stated goal and retained the remaining default order. Used step 1 for both ladders because no current timing data establishes that either first step is already met."
+      },
+      "ms": 10496,
+      "promptTokens": 2070,
+      "completionTokens": 457
+    },
+    {
+      "scenario": "s18",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r14",
+        "r03"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r01",
+          "r09",
+          "r10",
+          "r14",
+          "r03"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "You logged exercise on 2 of the last 7 days. Your 5 nights with exercise had 22.4 minutes more total sleep and 18.2 minutes more deep sleep than your 12 nights without it, making daytime activity a useful focus today.",
+        "auditNote": "Moved exercise first because it has the only supported personal pattern, with differences in both total and deep sleep across 17 nights. This outweighs the bedtime goal and today's bedtime jump, though the association does not establish causation. Kept the remaining rule order, with bedtime suggestions next. Both ladders start at step 1 because no data shows those steps are already met."
+      },
+      "ms": 9220,
+      "promptTokens": 2146,
+      "completionTokens": 388
+    },
+    {
+      "scenario": "s18",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r14",
+        "r03"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r01",
+          "r09",
+          "r10",
+          "r14",
+          "r03"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "On your exercise nights, you logged 22.4 minutes more total sleep and 18.2 minutes more deep sleep than on nights without exercise. You exercised on 2 of the last 7 days logged, making regular daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 first because it has the only measured personal sleep pattern, covering 5 exercise nights and 12 without exercise and not flagged as too few nights. This association outweighed the bedtime goal and today's 1h 18m bedtime jump; retained ruleOrder for the remaining candidates. Both ladders start at step 1 because no exercise timing or exact caffeine time establishes that the first step is already met."
+      },
+      "ms": 9209,
+      "promptTokens": 2146,
+      "completionTokens": 414
+    },
+    {
+      "scenario": "s18",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r14",
+        "r03"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r01",
+          "r09",
+          "r10",
+          "r14",
+          "r03"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          }
+        ],
+        "explanation": "Your nights with exercise had 22.4 minutes more total sleep and 18.2 minutes more deep sleep than nights without it. You exercised on 2 of the last 7 logged days, so aim for regular moderate exercise on 3–6 days a week.",
+        "auditNote": "Moved r12 first because its personal pattern across 5 nights with exercise and 12 without provides stronger evidence than the other candidates, though it does not establish causation. This outweighed r04’s recent bedtime jump and closer alignment with the steady-bedtime goal; retained ruleOrder for the remaining candidates. Both ladders start at step 1 because today’s data does not show either timing limit is already met."
+      },
+      "ms": 10611,
+      "promptTokens": 2146,
+      "completionTokens": 456
+    },
+    {
+      "scenario": "s19",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r13",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r09",
+          "r17",
+          "r13",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "You exercised on 1 of the last 6 days logged. In your own data, nights with exercise had 26.5 minutes more total sleep and 15.3 minutes more deep sleep than nights without exercise, making daytime activity a useful focus for you.",
+        "auditNote": "Moved r12 first because it has the only personal outcome pattern: 5 nights with exercise versus 15 without, with tooFewNights false. This association and recent low activity outweighed bedtime consistency's closer alignment with the goal. Kept the remaining rule order, with bedtime suggestions next given the large shifts. Used step 1 for all ladders because today's data does not show those steps are already met."
+      },
+      "ms": 10166,
+      "promptTokens": 2126,
+      "completionTokens": 446
+    },
+    {
+      "scenario": "s19",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r13",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r09",
+          "r17",
+          "r13",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "Across your 5 nights with exercise, you averaged 26.5 minutes more sleep and 15.3 minutes more deep sleep than across your 15 nights without it. You exercised on only 1 of the last 6 days logged, making daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 ahead of the default order because it has the only personal pattern, with meaningful sleep differences across 20 nights and tooFewNights=false. This association is not proof of causation, but outweighs bedtime suggestions for today's focus; those remain next because of the steady-bedtime goal and large timing shifts. Kept the remaining default order. Used step 1 for every ladder because today's data does not establish that its first step is already met."
+      },
+      "ms": 7972,
+      "promptTokens": 2126,
+      "completionTokens": 415
+    },
+    {
+      "scenario": "s19",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r13",
+        "r14"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r09",
+          "r17",
+          "r13",
+          "r14"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you had 26.5 minutes more total sleep and 15.3 minutes more deep sleep than on your 15 nights without it. You exercised on 1 of the last 6 days logged, making daytime movement a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 ahead of the default order because it has the only personal comparison, covering 20 nights with meaningful sleep differences and no too-few-nights flag. Kept r01 and r04 next for the steady-bedtime goal and large bedtime shifts, then preserved the remaining default order. This prioritizes personal evidence over goal alignment today. All ladders start at step 1 because today's data does not show those steps are already met."
+      },
+      "ms": 9791,
+      "promptTokens": 2126,
+      "completionTokens": 462
+    },
+    {
+      "scenario": "s20",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r04",
+        "r15",
+        "r09",
+        "r10",
+        "r12",
+        "r17"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r04",
+          "r15",
+          "r09",
+          "r10",
+          "r12",
+          "r17"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "You met your bedtime goal on 6 of 7 nights, but your bedtimes ranged from 9:17 PM to 11:50 PM. Aiming to get into bed within 30 minutes of the same time tonight directly supports your goal of keeping a steady bedtime.",
+        "auditNote": "Kept bedtime consistency and gradual shifts first because of the stated goal and observed variability. Today's stress and late caffeine support the next priorities. Moved caffeine reduction below screens and exercise because of down feedback; exercise also received down feedback, but has a modest personal association across 5 exercise and 21 non-exercise nights. That association was not clearly strong enough to make exercise the focus. Used step 1 where steps exist; no timing data establishes that a caffeine or exercise cutoff is already met."
+      },
+      "ms": 13427,
+      "promptTokens": 2178,
+      "completionTokens": 530
+    },
+    {
+      "scenario": "s20",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r04",
+        "r15",
+        "r09",
+        "r12",
+        "r10",
+        "r17"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r04",
+          "r15",
+          "r09",
+          "r12",
+          "r10",
+          "r17"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "Your goal is a steady bedtime, but your bedtimes ranged from 9:17 PM to 11:50 PM over the last 7 nights. Aim to get into bed within 30 minutes of the same time each night this week.",
+        "auditNote": "Kept bedtime consistency first for goal alignment and observed variation, followed by gradual shifts given the 2h 7m jump. Today's stress and late caffeine support the next priorities. Exercise moves above screens because its personal pattern shows 15.9 minutes more total sleep and 9.5 minutes more deep sleep across 5 versus 21 nights; its down feedback and modest differences keep it from focus. Caffeine reduction moves last because of down feedback and no personal-pattern evidence. Used step 1 throughout: five drinks exceed the caffeine limit, late caffeine supports the timing step, and no exercise timing is reported to justify advancing its ladder."
+      },
+      "ms": 12195,
+      "promptTokens": 2178,
+      "completionTokens": 500
+    },
+    {
+      "scenario": "s20",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r04",
+        "r15",
+        "r09",
+        "r10",
+        "r12",
+        "r17"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r04",
+          "r15",
+          "r09",
+          "r10",
+          "r12",
+          "r17"
+        ],
+        "steps": [
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "You met your bedtime goal on 6 of 7 nights, but your bedtimes still ranged from 9:17 PM to 11:50 PM. Aiming to get into bed within 30 minutes of the same time tonight directly supports your goal of keeping a steady bedtime.",
+        "auditNote": "Kept bedtime consistency first for goal alignment and observed variation, followed by the documented bedtime jump. Today's stress and late caffeine support the next priorities. Exercise has the only personal sleep-outcome pattern, but the modest differences across 5 exercise nights versus 21 non-exercise nights and down feedback did not justify making it the focus. Moved screen dimming ahead of down-rated caffeine reduction, and exercise ahead of caffeine reduction for its personal evidence. Used step 1 throughout; today's data does not establish that any first-step target is already met."
+      },
+      "ms": 14860,
+      "promptTokens": 2178,
+      "completionTokens": 492
+    },
+    {
+      "scenario": "s21",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r01",
+        "r12",
+        "r04",
+        "r15"
+      ],
+      "output": {
+        "focusId": "r01",
+        "ranking": [
+          "r01",
+          "r12",
+          "r04",
+          "r15"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "Your goal is to keep a steady bedtime, but your bedtimes ranged from 9:17 PM to 4:02 AM over the last 7 nights. Aiming to get into bed within 30 minutes of the same time gives you a concrete focus tonight.",
+        "auditNote": "Kept r01 first because the large recent bedtime variation directly matches the person's goal. Promoted r12 to second for its personal pattern across 5 exercise nights and 20 non-exercise nights, with 19.4 minutes more total sleep and 11.3 minutes more deep sleep. Kept gradual shifting next and placed r15 last given down feedback and no stronger personal evidence. Used r12 step 1 because no exercise-timing data establishes that it is already met."
+      },
+      "ms": 10393,
+      "promptTokens": 1466,
+      "completionTokens": 399
+    },
+    {
+      "scenario": "s21",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r15"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r15"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "You logged no exercise on your last 6 days. Across 5 nights with exercise and 20 without, you averaged 19.4 minutes more total sleep and 11.3 minutes more deep sleep on nights with exercise, making daytime movement a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 ahead of the default order because it has the only measured personal sleep pattern, with tooFewNights false, plus a recent activity gap. This outweighs r01's closer alignment with the bedtime goal; retained r01 ahead of r04 for its ongoing consistency focus. Placed r15 last because of down feedback and no stronger personal evidence. Used step 1 for r12 because no exercise timing data establishes that it is already met."
+      },
+      "ms": 7535,
+      "promptTokens": 1466,
+      "completionTokens": 322
+    },
+    {
+      "scenario": "s21",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r04",
+        "r15"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r04",
+          "r15"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "On your 5 nights with exercise, you had 19.4 minutes more total sleep and 11.3 minutes more deep sleep than on your 20 nights without it. You logged no exercise on the last 6 days, making daytime movement a concrete focus for tomorrow.",
+        "auditNote": "Promoted exercise for its personal sleep pattern across 5 exercise nights and 20 non-exercise nights, while recognizing the smaller exercise sample and that association does not establish causation. Kept bedtime consistency and gradual shifts next because of the steady-bedtime goal and large timing changes. Moved calming the mind last because of down feedback and no comparative personal pattern. Used exercise step 1 because no exercise-timing data establishes that it is already met."
+      },
+      "ms": 9404,
+      "promptTokens": 1466,
+      "completionTokens": 376
+    },
+    {
+      "scenario": "s22",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r09",
+        "r17",
+        "r10",
+        "r05",
+        "r13",
+        "r01"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r09",
+          "r17",
+          "r10",
+          "r05",
+          "r13",
+          "r01"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r05",
+            "step": 1
+          }
+        ],
+        "explanation": "You slept 24.6 minutes longer and had 14.9 minutes more deep sleep on the 4 nights with exercise than on the 10 without. You logged exercise on 2 of the last 7 days, making regular daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Prioritized exercise because it has the only measured personal sleep pattern, while recognizing the limited 4-night exercise sample and that association is not causation. Kept the bedtime-shift suggestion second for its relevance to the steady-bedtime goal and today's 78-minute jump. Otherwise largely retained rule order, moving naps above meals for the direct sleep-pressure mechanism and today's 55-minute nap, and placing the down-rated bedtime-maintenance suggestion last. Used step 1 throughout because no data shows those steps are already met."
+      },
+      "ms": 13665,
+      "promptTokens": 2328,
+      "completionTokens": 553
+    },
+    {
+      "scenario": "s22",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r09",
+        "r17",
+        "r10",
+        "r05",
+        "r13",
+        "r01"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r09",
+          "r17",
+          "r10",
+          "r05",
+          "r13",
+          "r01"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r05",
+            "step": 1
+          }
+        ],
+        "explanation": "Your 4 nights with exercise had 24.6 minutes more total sleep and 14.9 minutes more deep sleep than your 10 nights without it. You exercised on 2 of the last 7 days logged, making regular daytime activity a concrete habit to focus on next.",
+        "auditNote": "Moved r12 first for the only personal pattern, with meaningful sleep differences and no too-few-nights flag; this is an association, not proof of causation. Kept r04 second for the recent bedtime jump and steady-bedtime goal, then retained the relative order of caffeine and screen suggestions. Moved naps above meals for the logged 55-minute nap and direct sleep-pressure mechanism; placed r01 last because of down feedback and no stronger personal evidence. All ladder candidates start at step 1 because today's data does not establish that they already meet it."
+      },
+      "ms": 9345,
+      "promptTokens": 2328,
+      "completionTokens": 439
+    },
+    {
+      "scenario": "s22",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r04",
+        "r09",
+        "r17",
+        "r10",
+        "r05",
+        "r13",
+        "r01"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r04",
+          "r09",
+          "r17",
+          "r10",
+          "r05",
+          "r13",
+          "r01"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          },
+          {
+            "id": "r05",
+            "step": 1
+          }
+        ],
+        "explanation": "Your nights with exercise had 24.6 minutes more total sleep and 14.9 minutes more deep sleep than nights without it. You exercised on 2 of the last 7 days logged, so aim for regular moderate exercise on 3–6 days a week.",
+        "auditNote": "Moved exercise first for the clearest personal pattern: 4 nights with versus 10 without exercise, though this is observational evidence. Kept gradual bedtime shifts second because today's 1h 18m jump directly relates to the steady-bedtime goal. Retained the relative order of caffeine timing, caffeine amount and screens; moved short naps above meals for the direct sleep-pressure mechanism and today's 55-minute nap. Demoted bedtime maintenance because of down feedback and no stronger personal-pattern evidence. All available ladders start at step 1 because today's data does not show those steps are already met."
+      },
+      "ms": 10292,
+      "promptTokens": 2328,
+      "completionTokens": 490
+    },
+    {
+      "scenario": "s23",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r11",
+        "r01",
+        "r16",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r11",
+        "ranking": [
+          "r11",
+          "r01",
+          "r16",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "You said devices disturbed your sleep last night, so moving them out of the bedroom or farther from your bed gives you something concrete to change tonight. You’ve already kept your bedtime within about 20 minutes over the last 7 nights.",
+        "auditNote": "Promoted r11 over the default leader because it addresses a reported disturbance with an actionable change tonight. Kept r01 next for goal alignment, followed by last night's clock watching. Exercise has the strongest personal pattern—19.9 minutes more total sleep and 14.5 minutes more deep sleep across 5 nights with versus 14 without—but down feedback weighed against prioritizing it. Selected exercise step 1 because no exercise timing was logged to show it is already met."
+      },
+      "ms": 9739,
+      "promptTokens": 1479,
+      "completionTokens": 402
+    },
+    {
+      "scenario": "s23",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r11",
+        "r01",
+        "r16",
+        "r12"
+      ],
+      "output": {
+        "focusId": "r11",
+        "ranking": [
+          "r11",
+          "r01",
+          "r16",
+          "r12"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "You reported that phones, TV or other devices disturbed your sleep last night, so moving them away from your bed gives you something concrete to change tonight. You’re already keeping your bedtime steady, with 6 of 7 nights on target.",
+        "auditNote": "Elevated r11 for a reported disturbance last night and an actionable change tonight. Kept the remaining default order: r01 supports the stated goal, and r16 addresses clock-watching last night. Exercise shows positive sleep differences across 5 exercise nights and 14 non-exercise nights, but down feedback weighs against making it today's focus. Start r12 at step 1 because no exercise-timing data shows it is already met."
+      },
+      "ms": 9892,
+      "promptTokens": 1479,
+      "completionTokens": 412
+    },
+    {
+      "scenario": "s23",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r11",
+        "r12",
+        "r01",
+        "r16"
+      ],
+      "output": {
+        "focusId": "r11",
+        "ranking": [
+          "r11",
+          "r12",
+          "r01",
+          "r16"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          }
+        ],
+        "explanation": "You said devices disturbed your sleep last night, so moving them away from your bed gives you something concrete to focus on tonight. You’re already keeping your bedtime steady, with 6 of 7 nights on target.",
+        "auditNote": "Prioritized the reported device disturbance over reinforcing an already-steady bedtime. Exercise moves to second because its personal pattern shows 19.9 minutes more total sleep and 14.5 minutes more deep sleep across 5 exercise nights versus 14 without; down feedback weighs against making it today's focus. Kept bedtime ahead of clock checking to reflect the stated goal and default order. Exercise starts at step 1 because no exercise timing is provided."
+      },
+      "ms": 10260,
+      "promptTokens": 1479,
+      "completionTokens": 429
+    },
+    {
+      "scenario": "s24",
+      "run": 0,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r09",
+        "r17",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r09",
+          "r17",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "On nights with exercise, you logged 21.6 minutes more total sleep and 15.4 minutes more deep sleep than on nights without it. You exercised on 2 of the last 7 days logged, making regular daytime activity a useful next focus.",
+        "auditNote": "Moved r12 first because its personal pattern spans 5 nights with exercise and 13 without, with meaningful sleep differences and no too-few-nights flag. This outweighed today's caffeine triggers and positive feedback. Kept the remaining rule order, preserving bedtime maintenance next for the stated goal. Started all ladders at step 1 because today's data does not establish that those steps are already met."
+      },
+      "ms": 12284,
+      "promptTokens": 1805,
+      "completionTokens": 453
+    },
+    {
+      "scenario": "s24",
+      "run": 1,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r09",
+        "r17",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r09",
+          "r17",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "Your 5 nights with exercise showed 21.6 minutes more total sleep and 15.4 minutes more deep sleep than your 13 nights without it. You exercised on 2 of the last 7 days logged, so moving more during the day is today’s focus while you keep your bedtime steady.",
+        "auditNote": "Moved r12 first because it has the only personal outcome pattern, covering all 18 tracked nights and not flagged as too few. This outweighed today’s caffeine exposure and positive feedback for r09. Preserved ruleOrder otherwise, keeping goal-aligned bedtime maintenance second. Used step 1 for all candidates with ladders because today’s data does not establish that any first step is already met."
+      },
+      "ms": 10063,
+      "promptTokens": 1805,
+      "completionTokens": 442
+    },
+    {
+      "scenario": "s24",
+      "run": 2,
+      "problems": [],
+      "unsupported": [],
+      "ok": true,
+      "order": [
+        "r12",
+        "r01",
+        "r09",
+        "r17",
+        "r13"
+      ],
+      "output": {
+        "focusId": "r12",
+        "ranking": [
+          "r12",
+          "r01",
+          "r09",
+          "r17",
+          "r13"
+        ],
+        "steps": [
+          {
+            "id": "r12",
+            "step": 1
+          },
+          {
+            "id": "r09",
+            "step": 1
+          },
+          {
+            "id": "r17",
+            "step": 1
+          }
+        ],
+        "explanation": "Across your 5 nights with exercise and 13 without, you averaged 21.6 more minutes of sleep and 15.4 more minutes of deep sleep on exercise nights. You exercised on 2 of the last 7 days logged, making daytime activity a concrete focus for tomorrow.",
+        "auditNote": "Moved r12 ahead of the default order because it has the only measured personal pattern, with adequate nights and differences in total and deep sleep. Kept the remaining default order: r01 supports the bedtime goal, r09 has today's late caffeine and positive feedback, r17 addresses 5 caffeinated drinks, and r13 has a less direct mechanism despite positive feedback. All ladders start at step 1 because today's data does not establish that those steps are already met."
+      },
+      "ms": 10163,
+      "promptTokens": 1805,
+      "completionTokens": 470
+    }
+  ],
+  "orders": [
+    {
+      "scenario": "s01",
+      "rules": [
+        "r01",
+        "r04",
+        "r07",
+        "r15",
+        "r10",
+        "r12",
+        "r14"
+      ],
+      "heuristic": [
+        "r12",
+        "r01",
+        "r04",
+        "r07",
+        "r15",
+        "r14",
+        "r10"
+      ]
+    },
+    {
+      "scenario": "s02",
+      "rules": [
+        "r04",
+        "r01",
+        "r15",
+        "r09",
+        "r12",
+        "r13"
+      ],
+      "heuristic": [
+        "r12",
+        "r04",
+        "r01",
+        "r15",
+        "r09",
+        "r13"
+      ]
+    },
+    {
+      "scenario": "s03",
+      "rules": [
+        "r01",
+        "r04",
+        "r09",
+        "r12",
+        "r13"
+      ],
+      "heuristic": [
+        "r12",
+        "r04",
+        "r01",
+        "r09",
+        "r13"
+      ]
+    },
+    {
+      "scenario": "s04",
+      "rules": [
+        "r04",
+        "r01",
+        "r11",
+        "r09",
+        "r12",
+        "r14"
+      ],
+      "heuristic": [
+        "r04",
+        "r09",
+        "r01",
+        "r11",
+        "r14",
+        "r12"
+      ]
+    },
+    {
+      "scenario": "s05",
+      "rules": [
+        "r01",
+        "r04",
+        "r15",
+        "r09",
+        "r17",
+        "r16",
+        "r12",
+        "r14",
+        "r02"
+      ],
+      "heuristic": [
+        "r12",
+        "r01",
+        "r04",
+        "r15",
+        "r09",
+        "r17",
+        "r16",
+        "r14",
+        "r02"
+      ]
+    },
+    {
+      "scenario": "s06",
+      "rules": [
+        "r04",
+        "r01",
+        "r07",
+        "r11",
+        "r09",
+        "r16",
+        "r13",
+        "r14",
+        "r03"
+      ],
+      "heuristic": [
+        "r04",
+        "r01",
+        "r07",
+        "r11",
+        "r09",
+        "r16",
+        "r13",
+        "r14",
+        "r03"
+      ]
+    },
+    {
+      "scenario": "s07",
+      "rules": [
+        "r06",
+        "r04",
+        "r01",
+        "r14"
+      ],
+      "heuristic": [
+        "r06",
+        "r04",
+        "r01",
+        "r14"
+      ]
+    },
+    {
+      "scenario": "s08",
+      "rules": [
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r12",
+        "r14",
+        "r05",
+        "r03"
+      ],
+      "heuristic": [
+        "r12",
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r14",
+        "r05",
+        "r03"
+      ]
+    },
+    {
+      "scenario": "s09",
+      "rules": [
+        "r06",
+        "r01",
+        "r04",
+        "r07",
+        "r15",
+        "r09",
+        "r12"
+      ],
+      "heuristic": [
+        "r12",
+        "r06",
+        "r01",
+        "r04",
+        "r07",
+        "r15",
+        "r09"
+      ]
+    },
+    {
+      "scenario": "s10",
+      "rules": [
+        "r04",
+        "r01",
+        "r11",
+        "r15",
+        "r09",
+        "r12",
+        "r03"
+      ],
+      "heuristic": [
+        "r12",
+        "r01",
+        "r15",
+        "r09",
+        "r03",
+        "r04",
+        "r11"
+      ]
+    },
+    {
+      "scenario": "s11",
+      "rules": [
+        "r06",
+        "r01",
+        "r04",
+        "r11",
+        "r15",
+        "r09",
+        "r12"
+      ],
+      "heuristic": [
+        "r12",
+        "r06",
+        "r01",
+        "r04",
+        "r11",
+        "r15",
+        "r09"
+      ]
+    },
+    {
+      "scenario": "s12",
+      "rules": [
+        "r01",
+        "r04",
+        "r07",
+        "r11",
+        "r12"
+      ],
+      "heuristic": [
+        "r12",
+        "r04",
+        "r07",
+        "r11",
+        "r01"
+      ]
+    },
+    {
+      "scenario": "s13",
+      "rules": [
+        "r01",
+        "r09",
+        "r17",
+        "r12",
+        "r13",
+        "r03"
+      ],
+      "heuristic": [
+        "r12",
+        "r09",
+        "r17",
+        "r13",
+        "r03",
+        "r01"
+      ]
+    },
+    {
+      "scenario": "s14",
+      "rules": [
+        "r06",
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r12",
+        "r02"
+      ],
+      "heuristic": [
+        "r12",
+        "r06",
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r02"
+      ]
+    },
+    {
+      "scenario": "s15",
+      "rules": [
+        "r06",
+        "r04",
+        "r01",
+        "r07",
+        "r17",
+        "r10",
+        "r16",
+        "r12",
+        "r14"
+      ],
+      "heuristic": [
+        "r12",
+        "r06",
+        "r04",
+        "r01",
+        "r07",
+        "r17",
+        "r10",
+        "r16",
+        "r14"
+      ]
+    },
+    {
+      "scenario": "s16",
+      "rules": [
+        "r06",
+        "r01",
+        "r04",
+        "r17",
+        "r16",
+        "r12",
+        "r13"
+      ],
+      "heuristic": [
+        "r12",
+        "r06",
+        "r16",
+        "r01",
+        "r04",
+        "r17",
+        "r13"
+      ]
+    },
+    {
+      "scenario": "s17",
+      "rules": [
+        "r01",
+        "r04",
+        "r11",
+        "r09",
+        "r16",
+        "r12",
+        "r14"
+      ],
+      "heuristic": [
+        "r12",
+        "r01",
+        "r04",
+        "r11",
+        "r09",
+        "r16",
+        "r14"
+      ]
+    },
+    {
+      "scenario": "s18",
+      "rules": [
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r12",
+        "r14",
+        "r03"
+      ],
+      "heuristic": [
+        "r12",
+        "r04",
+        "r01",
+        "r09",
+        "r10",
+        "r14",
+        "r03"
+      ]
+    },
+    {
+      "scenario": "s19",
+      "rules": [
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r12",
+        "r13",
+        "r14"
+      ],
+      "heuristic": [
+        "r12",
+        "r01",
+        "r04",
+        "r09",
+        "r17",
+        "r13",
+        "r14"
+      ]
+    },
+    {
+      "scenario": "s20",
+      "rules": [
+        "r01",
+        "r04",
+        "r15",
+        "r09",
+        "r17",
+        "r10",
+        "r12"
+      ],
+      "heuristic": [
+        "r01",
+        "r04",
+        "r15",
+        "r09",
+        "r10",
+        "r12",
+        "r17"
+      ]
+    },
+    {
+      "scenario": "s21",
+      "rules": [
+        "r01",
+        "r04",
+        "r15",
+        "r12"
+      ],
+      "heuristic": [
+        "r12",
+        "r01",
+        "r04",
+        "r15"
+      ]
+    },
+    {
+      "scenario": "s22",
+      "rules": [
+        "r04",
+        "r01",
+        "r09",
+        "r17",
+        "r10",
+        "r12",
+        "r13",
+        "r05"
+      ],
+      "heuristic": [
+        "r12",
+        "r04",
+        "r09",
+        "r17",
+        "r10",
+        "r13",
+        "r05",
+        "r01"
+      ]
+    },
+    {
+      "scenario": "s23",
+      "rules": [
+        "r01",
+        "r11",
+        "r16",
+        "r12"
+      ],
+      "heuristic": [
+        "r01",
+        "r11",
+        "r16",
+        "r12"
+      ]
+    },
+    {
+      "scenario": "s24",
+      "rules": [
+        "r01",
+        "r09",
+        "r17",
+        "r12",
+        "r13"
+      ],
+      "heuristic": [
+        "r12",
+        "r09",
+        "r13",
+        "r01",
+        "r17"
+      ]
+    }
+  ]
+}

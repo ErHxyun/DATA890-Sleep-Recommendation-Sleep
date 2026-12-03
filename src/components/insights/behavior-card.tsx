@@ -8,7 +8,13 @@ import { InsightNote } from '@/components/insight-note';
 import { SourceBadge } from '@/components/source-badge';
 import { ThemedText } from '@/components/themed-text';
 import { FontFamily, Spacing } from '@/constants/theme';
-import { BEHAVIORS, OUTCOMES, patternTakeaway, type BehaviorPattern } from '@/data/insights';
+import {
+  BEHAVIORS,
+  isClearPattern,
+  OUTCOMES,
+  patternTakeaway,
+  type BehaviorPattern,
+} from '@/data/insights';
 import { formatDuration, formatSignedMinutes } from '@/data/sleep-math';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -64,9 +70,13 @@ export function BehaviorCard({ pattern }: { pattern: BehaviorPattern }) {
 
       <InsightNote takeaway={patternTakeaway(pattern)} />
 
-      {pattern.early && (
+      {(pattern.early || !isClearPattern(pattern)) && (
         <View style={[styles.earlyPill, { backgroundColor: theme.yellowSoft }]}>
-          <ThemedText type="smallBold">Early pattern: keep logging to see if it holds</ThemedText>
+          <ThemedText type="smallBold">
+            {pattern.early
+              ? 'Early pattern: keep logging to see if it holds'
+              : 'Could be chance: within your usual variation'}
+          </ThemedText>
         </View>
       )}
 

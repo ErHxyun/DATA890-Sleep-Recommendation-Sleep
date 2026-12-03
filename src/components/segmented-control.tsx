@@ -42,7 +42,10 @@ export function SegmentedControl<T extends string | number>({
             ]}>
             <ThemedText
               type="smallBold"
-              style={{ color: selected ? theme.onPrimary : theme.textSecondary }}>
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+              style={[styles.label, { color: selected ? theme.onPrimary : theme.textSecondary }]}>
               {option.label}
             </ThemedText>
             {option.alert && <View style={[styles.dot, { backgroundColor: theme.warning }]} />}
@@ -65,8 +68,14 @@ const styles = StyleSheet.create({
     gap: Spacing.one,
     alignItems: 'center',
     justifyContent: 'center',
-    height: 40,
+    minHeight: 44,
+    paddingVertical: Spacing.one,
+    paddingHorizontal: Spacing.one,
     borderRadius: 20,
+  },
+  label: {
+    textAlign: 'center',
+    flexShrink: 1,
   },
   dot: {
     width: 7,

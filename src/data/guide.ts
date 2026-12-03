@@ -127,7 +127,7 @@ export const PRIVACY: GuideQuestion[] = [
   {
     question: 'Is this a medical device?',
     answer:
-      'No. Sleep by Science offers behavioral sleep coaching. It doesn’t diagnose or treat conditions, and when something looks outside what coaching can address, it suggests seeing a clinician.',
+      'No. SleepScience offers behavioral sleep coaching. It doesn’t diagnose or treat conditions, and when something looks outside what coaching can address, it suggests seeing a clinician.',
   },
   {
     question: 'Where does my data go?',

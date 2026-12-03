@@ -1,21 +1,30 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Card } from '@/components/card';
+import { CrisisActions } from '@/components/crisis-actions';
 import { IconCircle } from '@/components/icon-circle';
-import { RecommendationCard } from '@/components/recommendation-card';
 import { Screen } from '@/components/screen';
 import { SegmentedControl } from '@/components/segmented-control';
 import { ThemedText } from '@/components/themed-text';
 import { FlagNotes, TipList } from '@/components/tip-list';
 import { FontFamily, Palette, Spacing, type ThemeColor } from '@/constants/theme';
-import { DEMO_PERSONA } from '@/data/demo';
+import { CHRONOTYPE_LABELS, SCHEDULE_LABELS, shiftWorkSchedule, useProfile } from '@/data/profile';
+import { useSource } from '@/data/source';
 import { useFeedback } from '@/data/feedback-store';
 import { bedtimeGoal, GOAL_WINDOW_MINUTES, type GoalProgress } from '@/data/goal';
+import {
+  goalsProgress,
+  useActiveGoals,
+  type GoalProgress as JournalGoalProgress,
+} from '@/data/goals';
+import { useCheckInLog } from '@/data/journal-store';
 import { scheduleNote, type RuleEvaluation, type RuleStatus } from '@/data/recommend';
-import { evaluateSafety, type SafetyCheck, type SafetyResult } from '@/data/safety';
+import { evaluateSafety, mentionsCrisis, type SafetyCheck, type SafetyResult } from '@/data/safety';
+import { askAvailable, askCoach, askContext, type AskAnswer } from '@/data/ask';
+
 import { formatClock } from '@/data/sleep-math';
 import { tipsForRecommendation } from '@/data/tips';
 import type { RecommendationPlan } from '@/data/selector';
@@ -23,18 +32,38 @@ import type { Recommendation } from '@/data/types';
 import { useRecommendationPlan, type SelectorStatus } from '@/hooks/use-recommendation-plan';
 import { useTheme } from '@/hooks/use-theme';
 
+type AskContext = ReturnType<typeof askContext>;
+
 export default function CoachScreen() {
+  const theme = useTheme();
+  const profile = useProfile();
+  const source = useSource();
+  const personaName = profile?.name ?? source.personaName;
+  const subtitle = personaName ? `${personaName}’s plan` : 'Your plan';
   const { history, answers, evaluations, plan, status } = useRecommendationPlan();
-  const { focus, others } = plan;
+  const { others } = plan;
   const safety = evaluateSafety(history, answers.morning);
   const goal = bedtimeGoal(history);
-  const note = scheduleNote(answers);
-  const [view, setView] = useState<'plan' | 'safety' | 'why'>('plan');
+  const { goals } = useActiveGoals();
+  const checkInLog = useCheckInLog();
+  const progress = goalsProgress(goals, history, checkInLog);
+  const note = scheduleNote(answers, shiftWorkSchedule(profile));
+  // Today's safety banner opens Coach on the Safety view.
+  const params = useLocalSearchParams<{ view?: string }>();
+  const [view, setView] = useState<'plan' | 'safety' | 'why'>(
+    params.view === 'safety' ? 'safety' : 'plan',
+  );
+  // The tab stays mounted, so a later tap on the banner arrives as a changed param.
+  const [seenView, setSeenView] = useState(params.view);
+  if (params.view !== seenView) {
+    setSeenView(params.view);
+    if (params.view === 'safety') setView('safety');
+  }
 
   // Crisis support replaces coaching entirely; no goals or suggestions alongside it.
   if (safety.level === 'urgent') {
     return (
-      <Screen title="Coach" subtitle={`${DEMO_PERSONA.name}’s plan`}>
+      <Screen title="Coach" subtitle={subtitle}>
         <CrisisCard />
         <SafetyCard safety={safety} />
       </Screen>
@@ -42,7 +71,7 @@ export default function CoachScreen() {
   }
 
   return (
-    <Screen title="Coach" subtitle={`${DEMO_PERSONA.name}’s plan`}>
+    <Screen title="Coach" subtitle={subtitle}>
       <SegmentedControl
         options={[
           { value: 'plan', label: 'Plan' },
@@ -55,7 +84,35 @@ export default function CoachScreen() {
 
       {view === 'plan' && (
         <>
-          <GoalCard goal={goal} />
+          {profile && (
+            <Pressable
+              onPress={() => router.push('/profile')}
+              accessibilityRole="button"
+              style={({ pressed }) => pressed && styles.pressed}>
+              <Card style={styles.row}>
+                <IconCircle
+                  icon={{
+                    ios: 'person.crop.circle',
+                    android: 'account_circle',
+                    web: 'account_circle',
+                  }}
+                  background={theme.backgroundSelected}
+                  color={theme.text}
+                  size={40}
+                />
+                <View style={styles.flex}>
+                  <ThemedText type="smallBold">Your profile</ThemedText>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {CHRONOTYPE_LABELS[profile.chronotype]} · {SCHEDULE_LABELS[profile.schedule]}
+                  </ThemedText>
+                </View>
+                <ThemedText type="smallBold" themeColor="accent">
+                  Edit
+                </ThemedText>
+              </Card>
+            </Pressable>
+          )}
+          {progress.length > 0 ? <GoalsCard progress={progress} /> : <GoalCard goal={goal} />}
           {note && (
             <Card>
               <ThemedText type="smallBold" themeColor="textSecondary">
@@ -64,9 +121,11 @@ export default function CoachScreen() {
               <FlagNotes flags={[note]} />
             </Card>
           )}
-          <RecommendationCard recommendation={focus} selectorReason={plan.explanation} />
+          {/* Today's focus lives on the Today tab; Coach lists the other suggestions. */}
           {others.length > 0 && <AlsoSuggested recommendations={others} />}
-          <AskCoachCard />
+          <AskCoachCard
+            context={askContext({ history, evaluations, plan, goals: progress, profile })}
+          />
         </>
       )}
 
@@ -90,7 +149,7 @@ function AlsoSuggested({ recommendations }: { recommendations: Recommendation[] 
   return (
     <Card>
       <ThemedText type="smallBold" themeColor="textSecondary">
-        Also suggested today
+        More suggestions today
       </ThemedText>
       {recommendations.map((recommendation, i) => {
         const expanded = open === recommendation.id;
@@ -211,6 +270,73 @@ function RuleList({ evaluations }: { evaluations: RuleEvaluation[] }) {
   );
 }
 
+/** The person's own goals from the sleep journal, with the last 7 days from their check-ins. */
+function GoalsCard({ progress }: { progress: JournalGoalProgress[] }) {
+  const theme = useTheme();
+  return (
+    <Card>
+      <View style={styles.row}>
+        <IconCircle
+          icon={{ ios: 'scope', android: 'track_changes', web: 'track_changes' }}
+          background={theme.greenSoft}
+          color={Palette.green}
+          size={44}
+        />
+        <View style={styles.flex}>
+          <ThemedText type="smallBold" themeColor="accent">
+            {progress.length === 1 ? 'Your goal' : 'Your goals'}
+          </ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            Last 7 days, from your check-ins and watch
+          </ThemedText>
+        </View>
+        <Pressable onPress={() => router.push('/goals')} accessibilityRole="button" hitSlop={8}>
+          <ThemedText type="smallBold" themeColor="accent">
+            Edit
+          </ThemedText>
+        </Pressable>
+      </View>
+      {progress.map((p) => (
+        <View key={p.key} style={styles.goalBlock}>
+          <View style={styles.row}>
+            <ThemedText type="smallBold" style={styles.flex}>
+              {p.type === 'outcome' ? `Target: ${p.label}` : p.label}
+            </ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              {p.answered === 0 ? 'No data yet' : `${p.met} of ${p.answered}`}
+            </ThemedText>
+          </View>
+          <View style={styles.week}>
+            {p.days.map((day) => (
+              <View key={day.day} style={styles.day}>
+                <ThemedText type="small" themeColor="textSecondary">
+                  {day.date.toLocaleDateString('en-US', { weekday: 'narrow' })}
+                </ThemedText>
+                <View
+                  style={[
+                    styles.dayDot,
+                    {
+                      backgroundColor:
+                        day.status === 'met'
+                          ? Palette.green
+                          : day.status === 'missed'
+                            ? theme.orangeSoft
+                            : theme.backgroundSelected,
+                    },
+                  ]}>
+                  {day.status === 'met' && (
+                    <ThemedText style={[styles.check, { color: '#FFFFFF' }]}>✓</ThemedText>
+                  )}
+                </View>
+              </View>
+            ))}
+          </View>
+        </View>
+      ))}
+    </Card>
+  );
+}
+
 function GoalCard({ goal }: { goal: GoalProgress }) {
   const theme = useTheme();
   return (
@@ -259,6 +385,11 @@ function GoalCard({ goal }: { goal: GoalProgress }) {
         {goal.onTarget} of the last {goal.days.length} nights on target
         {goal.streak > 1 ? ` · ${goal.streak}-night streak` : ''}
       </ThemedText>
+      <Pressable onPress={() => router.push('/goals')} accessibilityRole="button">
+        <ThemedText type="smallBold" themeColor="accent">
+          Set your own goals →
+        </ThemedText>
+      </Pressable>
     </Card>
   );
 }
@@ -349,6 +480,7 @@ function CrisisCard() {
         <ThemedText type="smallBold">988</ThemedText> (Suicide & Crisis Lifeline, US) now, or call
         your local emergency number. If you are outside the US, contact your local crisis line.
       </ThemedText>
+      <CrisisActions />
       <ThemedText type="small" style={{ color: theme.textSecondary }}>
         Sleep coaching is paused while this is showing.
       </ThemedText>
@@ -417,8 +549,42 @@ function FeedbackCard({ evaluations }: { evaluations: RuleEvaluation[] }) {
   );
 }
 
-function AskCoachCard() {
+/**
+ * Ask your coach: questions about today's plan, answered by the coach service from the person's
+ * own numbers and the knowledge graph (src/data/ask.ts, server/ask.ts). Crisis language is caught
+ * here and answered with the 988 card instead of being sent.
+ */
+function AskCoachCard({ context }: { context: AskContext }) {
   const theme = useTheme();
+  const [question, setQuestion] = useState('');
+  const [state, setState] = useState<
+    | { kind: 'idle' }
+    | { kind: 'loading'; question: string }
+    | { kind: 'answer'; question: string; answer: AskAnswer }
+    | { kind: 'error'; message: string }
+    | { kind: 'crisis' }
+  >({ kind: 'idle' });
+
+  async function send(text = question) {
+    const q = text.trim();
+    if (!q || state.kind === 'loading') return;
+    if (mentionsCrisis(q)) return setState({ kind: 'crisis' });
+    setState({ kind: 'loading', question: q });
+    try {
+      const answer = await askCoach(q, context);
+      setState({ kind: 'answer', question: q, answer });
+      setQuestion('');
+    } catch (error) {
+      setState({
+        kind: 'error',
+        message:
+          error instanceof Error && error.name === 'AbortError'
+            ? 'The coach took too long to answer. Try again in a moment.'
+            : 'The coach couldn’t answer right now. Try again in a moment.',
+      });
+    }
+  }
+
   return (
     <Card>
       <View style={styles.row}>
@@ -431,27 +597,124 @@ function AskCoachCard() {
         <View style={styles.flex}>
           <ThemedText type="heading">Ask your coach</ThemedText>
           <ThemedText type="small" themeColor="textSecondary">
-            Coming soon
+            {askAvailable
+              ? 'About your plan, your data and why it works'
+              : 'Not connected in this build'}
           </ThemedText>
         </View>
       </View>
-      <TextInput
-        editable={false}
-        placeholder="Why is a steady bedtime so important?"
-        placeholderTextColor={theme.textSecondary}
-        style={[styles.askInput, { backgroundColor: theme.background, color: theme.text }]}
-      />
+
+      {askAvailable && (
+        <>
+          <View style={styles.askChips}>
+            {ASK_SUGGESTIONS.map((s) => (
+              <Pressable
+                key={s}
+                onPress={() => void send(s)}
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.askChip,
+                  { backgroundColor: theme.backgroundSelected },
+                  pressed && styles.pressed,
+                ]}>
+                <ThemedText type="small">{s}</ThemedText>
+              </Pressable>
+            ))}
+          </View>
+          <View style={styles.askRow}>
+            <TextInput
+              value={question}
+              onChangeText={setQuestion}
+              onSubmitEditing={() => void send()}
+              returnKeyType="send"
+              maxLength={500}
+              placeholder="Why is a steady bedtime so important?"
+              placeholderTextColor={theme.textSecondary}
+              style={[
+                styles.askInput,
+                styles.flex,
+                { backgroundColor: theme.background, color: theme.text },
+              ]}
+            />
+            <Pressable
+              onPress={() => void send()}
+              disabled={!question.trim() || state.kind === 'loading'}
+              accessibilityRole="button"
+              accessibilityLabel="Send question"
+              style={({ pressed }) => [
+                styles.askSend,
+                { backgroundColor: theme.primary },
+                (!question.trim() || state.kind === 'loading') && styles.dimmed,
+                pressed && styles.pressed,
+              ]}>
+              <SymbolView
+                name={{ ios: 'arrow.up', android: 'arrow_upward', web: 'arrow_upward' }}
+                size={18}
+                tintColor={theme.onPrimary}
+              />
+            </Pressable>
+          </View>
+        </>
+      )}
+
+      {state.kind === 'loading' && (
+        <View style={styles.row}>
+          <ActivityIndicator color={theme.textSecondary} />
+          <ThemedText type="small" themeColor="textSecondary" style={styles.flex}>
+            Thinking about “{state.question}”… (the first question can take up to a minute)
+          </ThemedText>
+        </View>
+      )}
+      {state.kind === 'answer' && (
+        <View style={[styles.askAnswer, { backgroundColor: theme.background }]}>
+          <ThemedText type="smallBold" themeColor="textSecondary">
+            {state.question}
+          </ThemedText>
+          <ThemedText>{state.answer.answer}</ThemedText>
+          {state.answer.basedOn.length > 0 && (
+            <ThemedText type="small" themeColor="textSecondary">
+              Based on {state.answer.basedOn.join(', ')}
+            </ThemedText>
+          )}
+        </View>
+      )}
+      {state.kind === 'error' && (
+        <ThemedText type="small" themeColor="warning">
+          {state.message}
+        </ThemedText>
+      )}
+      {state.kind === 'crisis' && (
+        <View style={styles.askAnswer}>
+          <ThemedText type="smallBold">You don’t have to go through this alone.</ThemedText>
+          <ThemedText type="small">
+            If you are thinking about harming yourself, call or text 988 (US) or your local
+            emergency number now.
+          </ThemedText>
+          <CrisisActions />
+        </View>
+      )}
+
       <ThemedText type="small" themeColor="textSecondary">
-        Answers will explain your current suggestions using only your data and clinician-reviewed
-        content. The assistant won’t give new medical advice.
+        Answers explain your suggestions from your own numbers and clinician-reviewed content; no
+        new medical advice. Your question and your plan’s numbers go to the coach service; the
+        question isn’t stored.
       </ThemedText>
     </Card>
   );
 }
 
+const ASK_SUGGESTIONS = [
+  'Why is this my focus today?',
+  'What’s my clearest pattern?',
+  'How does this help my sleep?',
+];
+
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
+  },
+  goalBlock: {
+    gap: Spacing.two,
   },
   row: {
     flexDirection: 'row',
@@ -540,8 +803,40 @@ const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 24,
   },
+  askChips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+  },
+  askChip: {
+    borderRadius: 18,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    minHeight: 36,
+    justifyContent: 'center',
+  },
+  askRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  askSend: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  askAnswer: {
+    borderRadius: 18,
+    padding: Spacing.three,
+    gap: Spacing.two,
+  },
+  dimmed: {
+    opacity: 0.4,
+  },
   askInput: {
-    height: 48,
+    minHeight: 48,
     borderRadius: 24,
     paddingHorizontal: Spacing.three,
     fontFamily: FontFamily.medium,

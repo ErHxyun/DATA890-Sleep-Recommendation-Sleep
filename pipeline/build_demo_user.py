@@ -217,7 +217,7 @@ def main():
     root = sys.argv[1]
     here = os.path.dirname(os.path.abspath(__file__))
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
-        here, "..", "src", "data", "demo", "demo-user.json"
+        here, "..", "src", "data", "demo", "demo-user-real.json"
     )
 
     sleeps, resting, wellness, alcohol, exercise_days = load_pmdata(root)

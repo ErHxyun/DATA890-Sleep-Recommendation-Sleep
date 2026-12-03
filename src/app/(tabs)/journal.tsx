@@ -9,7 +9,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Palette, Spacing } from '@/constants/theme';
 import { buildHistory, type NightRecord } from '@/data/history';
 import { CHECK_INS, type CheckInKind } from '@/data/journal-questions';
-import { useCheckIns } from '@/data/journal-store';
+import { useCheckIns, checkInForNow } from '@/data/journal-store';
 import { formatClock } from '@/data/sleep-math';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -46,7 +46,7 @@ function pastWeek(history: NightRecord[]): [boolean, boolean][] {
 
 export default function JournalScreen() {
   const checkIns = useCheckIns();
-  const recommended: CheckInKind = new Date().getHours() < 15 ? 'morning' : 'evening';
+  const recommended: CheckInKind = checkInForNow();
 
   return (
     <Screen title="Sleep journal" subtitle="Based on the NSF sleep diary">
@@ -96,7 +96,7 @@ function CheckInCard({
 }) {
   const theme = useTheme();
   const meta = KIND_META[kind];
-  const { title, questions } = CHECK_INS[kind];
+  const { title } = CHECK_INS[kind];
   const done = completedAt !== undefined;
 
   return (
@@ -107,17 +107,20 @@ function CheckInCard({
         <IconCircle icon={meta.icon} background={meta.background} color={meta.color} size={56} />
         <View style={styles.flex}>
           <View style={styles.titleRow}>
-            <ThemedText type="heading">{title}</ThemedText>
+            <ThemedText type="heading" style={styles.shrink}>
+              {title}
+            </ThemedText>
             {recommended && !done && (
               <View style={[styles.pill, { backgroundColor: theme.orangeSoft }]}>
                 <ThemedText style={[styles.pillText, { color: theme.warning }]}>Now</ThemedText>
               </View>
             )}
           </View>
-          <ThemedText type="small" themeColor={done ? 'positive' : 'textSecondary'}>
-            {done
-              ? `✓ Done at ${formatClock(completedAt)}`
-              : `${meta.when} · ${questions.length} questions · ~1 min`}
+          <ThemedText
+            type="small"
+            themeColor={done ? 'positive' : 'textSecondary'}
+            numberOfLines={1}>
+            {done ? `✓ Done at ${formatClock(completedAt)}` : meta.when}
           </ThemedText>
         </View>
         <IconCircle
@@ -149,7 +152,7 @@ function WeekStrip({ past, today }: { past: [boolean, boolean][]; today: [boolea
 
   return (
     <Card>
-      <View style={styles.titleRow}>
+      <View style={styles.weekHeader}>
         <ThemedText type="heading">This week</ThemedText>
         <View style={styles.legend}>
           <Dot color={Palette.yellow} />
@@ -201,17 +204,22 @@ const styles = StyleSheet.create({
   flex: {
     flex: 1,
   },
+  shrink: {
+    flexShrink: 1,
+  },
   pressed: {
     opacity: 0.8,
   },
   checkIn: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: Spacing.three,
   },
+  // The "Now" tag follows the title and wraps under it on narrow screens, never under the arrow.
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    flexWrap: 'wrap',
     gap: Spacing.two,
   },
   pill: {
@@ -229,18 +237,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.one,
   },
+  weekHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.two,
+  },
+  // Seven equal columns, so the last day (today) can't run past the card's edge.
   week: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
   },
   day: {
+    flex: 1,
     alignItems: 'center',
     gap: Spacing.two,
   },
   dayCircle: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
   },

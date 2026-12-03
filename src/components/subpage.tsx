@@ -10,13 +10,15 @@ import { useTheme } from '@/hooks/use-theme';
 
 /**
  * Full-screen page opened from a tab (a topic, the guide), with a round back button.
- * `fallback` is where back goes when the page was opened directly from a link.
+ * `fallback` is where back goes when the page was opened directly from a link. `hideBack` is
+ * for pages the person must finish first, like setting up their profile.
  */
 export function Subpage({
   label,
   fallback,
+  hideBack = false,
   children,
-}: PropsWithChildren<{ label: string; fallback: Href }>) {
+}: PropsWithChildren<{ label: string; fallback: Href; hideBack?: boolean }>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
 
@@ -27,6 +29,7 @@ export function Subpage({
 
   return (
     <ScrollView
+      keyboardShouldPersistTaps="handled"
       style={{ backgroundColor: theme.background }}
       contentContainerStyle={[
         styles.content,
@@ -34,20 +37,23 @@ export function Subpage({
       ]}>
       <View style={styles.column}>
         <View style={styles.header}>
-          <Pressable
-            onPress={close}
-            accessibilityLabel="Back"
-            style={({ pressed }) => [
-              styles.back,
-              { borderColor: theme.backgroundSelected },
-              pressed && styles.pressed,
-            ]}>
-            <SymbolView
-              name={{ ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' }}
-              size={20}
-              tintColor={theme.text}
-            />
-          </Pressable>
+          {!hideBack && (
+            <Pressable
+              onPress={close}
+              accessibilityRole="button"
+              accessibilityLabel="Back"
+              style={({ pressed }) => [
+                styles.back,
+                { borderColor: theme.backgroundSelected },
+                pressed && styles.pressed,
+              ]}>
+              <SymbolView
+                name={{ ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' }}
+                size={20}
+                tintColor={theme.text}
+              />
+            </Pressable>
+          )}
           <ThemedText type="smallBold" themeColor="textSecondary">
             {label}
           </ThemedText>

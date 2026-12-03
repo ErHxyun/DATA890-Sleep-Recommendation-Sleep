@@ -1,0 +1,3858 @@
+{
+ "meta": {
+  "simulated": true,
+  "description": "Simulated demo person. Typical values come from the real demo person (PMData p06, LifeSnaps); habits and their effects are simulated along the knowledge graph's edges (pipeline/simulate_demo_user.py).",
+  "seed": 1,
+  "goal": {
+   "outcome": {
+    "id": "sleepHours",
+    "target": 7
+   },
+   "habits": [
+    {
+     "id": "caffeineCutoff"
+    }
+   ],
+   "setOffset": -14
+  },
+  "effects": {
+   "alcohol": {
+    "deep": -18,
+    "rem": -16,
+    "awake": 14,
+    "wakings": 2,
+    "asleep": -12,
+    "rhr": 4.5,
+    "hrv": -0.18,
+    "temp": 0.15
+   },
+   "exercise": {
+    "asleep": 30,
+    "deep": 12,
+    "rhr": -1.2,
+    "hrv": 0.07
+   },
+   "lateCaffeine": {
+    "latency": 22,
+    "asleep": -34,
+    "deep": -6
+   },
+   "screens": {
+    "bed": 25,
+    "asleep": -20
+   },
+   "nap": {
+    "latency": 12,
+    "asleep": -26
+   }
+  },
+  "nights": 28,
+  "hrvMetric": "SDNN",
+  "device": "Apple Watch",
+  "basedOn": "typical values of PMData participant p06",
+  "sources": {
+   "simulated": {
+    "fields": [
+     "sleep",
+     "restingHr",
+     "self",
+     "behaviors",
+     "hrvMs",
+     "respiratoryRate",
+     "wristTempDeltaC"
+    ],
+    "citation": "Simulated for the demo; typical values from PMData (Thambawita et al., 2020) and LifeSnaps (Yfantidou et al., 2022)",
+    "license": "CC BY 4.0"
+   }
+  }
+ },
+ "nights": [
+  {
+   "offset": -27,
+   "bedMin": 1.0,
+   "outMin": 476.6,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     20.5
+    ],
+    [
+     "core",
+     20.5,
+     30.4
+    ],
+    [
+     "deep",
+     51.0,
+     35.6
+    ],
+    [
+     "core",
+     86.6,
+     24.9
+    ],
+    [
+     "rem",
+     111.5,
+     4.5
+    ],
+    [
+     "core",
+     116.0,
+     30.4
+    ],
+    [
+     "deep",
+     146.5,
+     24.9
+    ],
+    [
+     "core",
+     171.4,
+     24.9
+    ],
+    [
+     "rem",
+     196.3,
+     9.1
+    ],
+    [
+     "awake",
+     205.4,
+     23.0
+    ],
+    [
+     "core",
+     228.4,
+     30.4
+    ],
+    [
+     "deep",
+     258.8,
+     15.7
+    ],
+    [
+     "core",
+     274.5,
+     24.9
+    ],
+    [
+     "rem",
+     299.4,
+     13.6
+    ],
+    [
+     "core",
+     313.1,
+     30.4
+    ],
+    [
+     "deep",
+     343.5,
+     8.2
+    ],
+    [
+     "core",
+     351.7,
+     24.9
+    ],
+    [
+     "rem",
+     376.6,
+     18.2
+    ],
+    [
+     "core",
+     394.8,
+     30.4
+    ],
+    [
+     "deep",
+     425.3,
+     2.7
+    ],
+    [
+     "core",
+     428.0,
+     24.9
+    ],
+    [
+     "rem",
+     452.9,
+     22.7
+    ]
+   ],
+   "asleepMin": 432,
+   "deepMin": 87,
+   "wakings": 1,
+   "awakeMin": 23,
+   "restingHr": 49.6,
+   "hrvMs": 30.7,
+   "respiratoryRate": 19.0,
+   "wristTempDeltaC": 0.06,
+   "self": {
+    "totalSleepMin": 420,
+    "sleepQuality": 2
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": true,
+    "alcohol": false,
+    "nap": true
+   }
+  },
+  {
+   "offset": -26,
+   "bedMin": 6.8,
+   "outMin": 429.0,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     33.6
+    ],
+    [
+     "core",
+     33.6,
+     34.7
+    ],
+    [
+     "deep",
+     68.3,
+     28.3
+    ],
+    [
+     "core",
+     96.6,
+     28.4
+    ],
+    [
+     "rem",
+     125.0,
+     5.7
+    ],
+    [
+     "awake",
+     130.7,
+     6.9
+    ],
+    [
+     "core",
+     137.6,
+     34.7
+    ],
+    [
+     "deep",
+     172.3,
+     17.8
+    ],
+    [
+     "core",
+     190.1,
+     28.4
+    ],
+    [
+     "rem",
+     218.5,
+     11.4
+    ],
+    [
+     "awake",
+     229.9,
+     6.9
+    ],
+    [
+     "core",
+     236.8,
+     34.7
+    ],
+    [
+     "deep",
+     271.5,
+     9.3
+    ],
+    [
+     "core",
+     280.8,
+     28.4
+    ],
+    [
+     "rem",
+     309.2,
+     17.1
+    ],
+    [
+     "awake",
+     326.3,
+     6.9
+    ],
+    [
+     "core",
+     333.2,
+     34.7
+    ],
+    [
+     "deep",
+     367.9,
+     3.1
+    ],
+    [
+     "core",
+     371.0,
+     28.4
+    ],
+    [
+     "rem",
+     399.4,
+     22.8
+    ]
+   ],
+   "asleepMin": 368,
+   "deepMin": 59,
+   "wakings": 3,
+   "awakeMin": 21,
+   "restingHr": 52.2,
+   "hrvMs": 25.8,
+   "respiratoryRate": 19.5,
+   "wristTempDeltaC": -0.21,
+   "self": {
+    "totalSleepMin": 360,
+    "sleepQuality": 1
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -25,
+   "bedMin": 1.3,
+   "outMin": 451.0,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     30.5
+    ],
+    [
+     "core",
+     30.5,
+     38.2
+    ],
+    [
+     "deep",
+     68.7,
+     28.7
+    ],
+    [
+     "core",
+     97.4,
+     31.2
+    ],
+    [
+     "rem",
+     128.6,
+     6.4
+    ],
+    [
+     "core",
+     135.0,
+     38.2
+    ],
+    [
+     "deep",
+     173.2,
+     18.1
+    ],
+    [
+     "core",
+     191.3,
+     31.2
+    ],
+    [
+     "rem",
+     222.5,
+     12.8
+    ],
+    [
+     "awake",
+     235.3,
+     9.2
+    ],
+    [
+     "core",
+     244.5,
+     38.2
+    ],
+    [
+     "deep",
+     282.6,
+     9.5
+    ],
+    [
+     "core",
+     292.1,
+     31.2
+    ],
+    [
+     "rem",
+     323.3,
+     19.1
+    ],
+    [
+     "awake",
+     342.4,
+     9.2
+    ],
+    [
+     "core",
+     351.7,
+     38.2
+    ],
+    [
+     "deep",
+     389.8,
+     3.1
+    ],
+    [
+     "core",
+     392.9,
+     31.2
+    ],
+    [
+     "rem",
+     424.2,
+     25.5
+    ]
+   ],
+   "asleepMin": 401,
+   "deepMin": 59,
+   "wakings": 2,
+   "awakeMin": 18,
+   "restingHr": 49.8,
+   "hrvMs": 30.8,
+   "respiratoryRate": 18.8,
+   "wristTempDeltaC": -0.09,
+   "self": {
+    "totalSleepMin": 405,
+    "sleepQuality": 3
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -24,
+   "bedMin": 18.5,
+   "outMin": 459.3,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     27.5
+    ],
+    [
+     "core",
+     27.5,
+     36.1
+    ],
+    [
+     "deep",
+     63.7,
+     28.9
+    ],
+    [
+     "core",
+     92.5,
+     29.6
+    ],
+    [
+     "rem",
+     122.1,
+     6.5
+    ],
+    [
+     "awake",
+     128.6,
+     25.7
+    ],
+    [
+     "core",
+     154.3,
+     36.1
+    ],
+    [
+     "deep",
+     190.4,
+     18.2
+    ],
+    [
+     "core",
+     208.7,
+     29.6
+    ],
+    [
+     "rem",
+     238.2,
+     13.0
+    ],
+    [
+     "core",
+     251.2,
+     36.1
+    ],
+    [
+     "deep",
+     287.4,
+     9.5
+    ],
+    [
+     "core",
+     296.9,
+     29.6
+    ],
+    [
+     "rem",
+     326.4,
+     19.5
+    ],
+    [
+     "core",
+     345.9,
+     36.1
+    ],
+    [
+     "deep",
+     382.1,
+     3.1
+    ],
+    [
+     "core",
+     385.2,
+     29.6
+    ],
+    [
+     "rem",
+     414.8,
+     26.0
+    ]
+   ],
+   "asleepMin": 388,
+   "deepMin": 60,
+   "wakings": 1,
+   "awakeMin": 26,
+   "restingHr": 49.4,
+   "hrvMs": 27.4,
+   "respiratoryRate": 18.3,
+   "wristTempDeltaC": 0.03,
+   "self": {
+    "totalSleepMin": 390,
+    "sleepQuality": 2
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -23,
+   "bedMin": -9.9,
+   "outMin": 458.8,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     36.8
+    ],
+    [
+     "core",
+     36.8,
+     31.6
+    ],
+    [
+     "deep",
+     68.4,
+     25.4
+    ],
+    [
+     "core",
+     93.7,
+     25.8
+    ],
+    [
+     "rem",
+     119.5,
+     4.0
+    ],
+    [
+     "core",
+     123.5,
+     31.6
+    ],
+    [
+     "deep",
+     155.1,
+     17.7
+    ],
+    [
+     "core",
+     172.8,
+     25.8
+    ],
+    [
+     "rem",
+     198.7,
+     7.9
+    ],
+    [
+     "awake",
+     206.6,
+     23.3
+    ],
+    [
+     "core",
+     229.9,
+     31.6
+    ],
+    [
+     "deep",
+     261.5,
+     11.2
+    ],
+    [
+     "core",
+     272.7,
+     25.8
+    ],
+    [
+     "rem",
+     298.5,
+     11.9
+    ],
+    [
+     "core",
+     310.4,
+     31.6
+    ],
+    [
+     "deep",
+     342.0,
+     5.9
+    ],
+    [
+     "core",
+     347.8,
+     25.8
+    ],
+    [
+     "rem",
+     373.7,
+     15.8
+    ],
+    [
+     "core",
+     389.5,
+     31.6
+    ],
+    [
+     "deep",
+     421.1,
+     1.9
+    ],
+    [
+     "core",
+     423.0,
+     25.8
+    ],
+    [
+     "rem",
+     448.8,
+     19.8
+    ]
+   ],
+   "asleepMin": 409,
+   "deepMin": 62,
+   "wakings": 1,
+   "awakeMin": 23,
+   "restingHr": 49.9,
+   "hrvMs": 31.6,
+   "respiratoryRate": 18.6,
+   "wristTempDeltaC": 0.01,
+   "self": {
+    "totalSleepMin": 375,
+    "sleepQuality": 2
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -22,
+   "bedMin": -9.6,
+   "outMin": 427.2,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     29.6
+    ],
+    [
+     "core",
+     29.6,
+     36.4
+    ],
+    [
+     "deep",
+     66.0,
+     28.1
+    ],
+    [
+     "core",
+     94.2,
+     29.8
+    ],
+    [
+     "rem",
+     124.0,
+     6.4
+    ],
+    [
+     "awake",
+     130.3,
+     10.1
+    ],
+    [
+     "core",
+     140.5,
+     36.4
+    ],
+    [
+     "deep",
+     176.9,
+     17.8
+    ],
+    [
+     "core",
+     194.6,
+     29.8
+    ],
+    [
+     "rem",
+     224.5,
+     12.8
+    ],
+    [
+     "core",
+     237.2,
+     36.4
+    ],
+    [
+     "deep",
+     273.6,
+     9.3
+    ],
+    [
+     "core",
+     282.9,
+     29.8
+    ],
+    [
+     "rem",
+     312.7,
+     19.1
+    ],
+    [
+     "awake",
+     331.9,
+     10.1
+    ],
+    [
+     "core",
+     342.0,
+     36.4
+    ],
+    [
+     "deep",
+     378.4,
+     3.1
+    ],
+    [
+     "core",
+     381.5,
+     29.8
+    ],
+    [
+     "rem",
+     411.3,
+     25.5
+    ]
+   ],
+   "asleepMin": 387,
+   "deepMin": 58,
+   "wakings": 2,
+   "awakeMin": 20,
+   "restingHr": 49.4,
+   "hrvMs": 28.0,
+   "respiratoryRate": 18.4,
+   "wristTempDeltaC": -0.07,
+   "self": {
+    "totalSleepMin": 360,
+    "sleepQuality": 1
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -21,
+   "bedMin": 3.1,
+   "outMin": 502.5,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     34.8
+    ],
+    [
+     "core",
+     34.8,
+     32.5
+    ],
+    [
+     "deep",
+     67.3,
+     27.2
+    ],
+    [
+     "core",
+     94.5,
+     26.6
+    ],
+    [
+     "rem",
+     121.1,
+     5.2
+    ],
+    [
+     "awake",
+     126.3,
+     8.1
+    ],
+    [
+     "core",
+     134.4,
+     32.5
+    ],
+    [
+     "deep",
+     166.9,
+     19.1
+    ],
+    [
+     "core",
+     186.0,
+     26.6
+    ],
+    [
+     "rem",
+     212.6,
+     10.4
+    ],
+    [
+     "awake",
+     223.0,
+     8.1
+    ],
+    [
+     "core",
+     231.2,
+     32.5
+    ],
+    [
+     "deep",
+     263.7,
+     12.0
+    ],
+    [
+     "core",
+     275.7,
+     26.6
+    ],
+    [
+     "rem",
+     302.3,
+     15.6
+    ],
+    [
+     "awake",
+     317.9,
+     8.1
+    ],
+    [
+     "core",
+     326.0,
+     32.5
+    ],
+    [
+     "deep",
+     358.5,
+     6.3
+    ],
+    [
+     "core",
+     364.8,
+     26.6
+    ],
+    [
+     "rem",
+     391.4,
+     20.8
+    ],
+    [
+     "core",
+     412.2,
+     32.5
+    ],
+    [
+     "deep",
+     444.7,
+     2.1
+    ],
+    [
+     "core",
+     446.8,
+     26.6
+    ],
+    [
+     "rem",
+     473.4,
+     26.0
+    ]
+   ],
+   "asleepMin": 440,
+   "deepMin": 67,
+   "wakings": 3,
+   "awakeMin": 24,
+   "restingHr": 49.9,
+   "hrvMs": 27.7,
+   "respiratoryRate": 18.6,
+   "wristTempDeltaC": 0.04,
+   "self": {
+    "totalSleepMin": 450,
+    "sleepQuality": 4
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -20,
+   "bedMin": 17.7,
+   "outMin": 435.9,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     29.6
+    ],
+    [
+     "core",
+     29.6,
+     32.1
+    ],
+    [
+     "deep",
+     61.7,
+     30.4
+    ],
+    [
+     "core",
+     92.1,
+     26.2
+    ],
+    [
+     "rem",
+     118.3,
+     7.3
+    ],
+    [
+     "awake",
+     125.6,
+     9.6
+    ],
+    [
+     "core",
+     135.2,
+     32.1
+    ],
+    [
+     "deep",
+     167.3,
+     19.2
+    ],
+    [
+     "core",
+     186.5,
+     26.2
+    ],
+    [
+     "rem",
+     212.7,
+     14.7
+    ],
+    [
+     "awake",
+     227.4,
+     9.6
+    ],
+    [
+     "core",
+     236.9,
+     32.1
+    ],
+    [
+     "deep",
+     269.0,
+     10.0
+    ],
+    [
+     "core",
+     279.0,
+     26.2
+    ],
+    [
+     "rem",
+     305.3,
+     22.0
+    ],
+    [
+     "core",
+     327.3,
+     32.1
+    ],
+    [
+     "deep",
+     359.4,
+     3.3
+    ],
+    [
+     "core",
+     362.7,
+     26.2
+    ],
+    [
+     "rem",
+     388.9,
+     29.3
+    ]
+   ],
+   "asleepMin": 369,
+   "deepMin": 63,
+   "wakings": 2,
+   "awakeMin": 19,
+   "restingHr": 50.3,
+   "hrvMs": 28.7,
+   "respiratoryRate": 19.1,
+   "wristTempDeltaC": -0.06,
+   "self": {
+    "totalSleepMin": 360,
+    "sleepQuality": 2
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -19,
+   "bedMin": -6.9,
+   "outMin": 445.3,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     37.3
+    ],
+    [
+     "core",
+     37.3,
+     36.0
+    ],
+    [
+     "deep",
+     73.3,
+     30.5
+    ],
+    [
+     "core",
+     103.7,
+     29.4
+    ],
+    [
+     "rem",
+     133.2,
+     6.7
+    ],
+    [
+     "awake",
+     139.9,
+     11.4
+    ],
+    [
+     "core",
+     151.3,
+     36.0
+    ],
+    [
+     "deep",
+     187.3,
+     19.2
+    ],
+    [
+     "core",
+     206.5,
+     29.4
+    ],
+    [
+     "rem",
+     236.0,
+     13.5
+    ],
+    [
+     "core",
+     249.4,
+     36.0
+    ],
+    [
+     "deep",
+     285.4,
+     10.1
+    ],
+    [
+     "core",
+     295.5,
+     29.4
+    ],
+    [
+     "rem",
+     324.9,
+     20.2
+    ],
+    [
+     "awake",
+     345.1,
+     11.4
+    ],
+    [
+     "core",
+     356.5,
+     36.0
+    ],
+    [
+     "deep",
+     392.5,
+     3.3
+    ],
+    [
+     "core",
+     395.8,
+     29.4
+    ],
+    [
+     "rem",
+     425.3,
+     26.9
+    ]
+   ],
+   "asleepMin": 392,
+   "deepMin": 63,
+   "wakings": 2,
+   "awakeMin": 23,
+   "restingHr": 50.0,
+   "hrvMs": 27.9,
+   "respiratoryRate": 18.6,
+   "wristTempDeltaC": -0.12,
+   "self": {
+    "totalSleepMin": 405,
+    "sleepQuality": 2
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -18,
+   "bedMin": -26.2,
+   "outMin": 453.4,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     37.9
+    ],
+    [
+     "core",
+     37.9,
+     32.0
+    ],
+    [
+     "deep",
+     69.9,
+     32.0
+    ],
+    [
+     "core",
+     101.9,
+     26.2
+    ],
+    [
+     "rem",
+     128.1,
+     3.7
+    ],
+    [
+     "awake",
+     131.8,
+     8.3
+    ],
+    [
+     "core",
+     140.1,
+     32.0
+    ],
+    [
+     "deep",
+     172.1,
+     22.4
+    ],
+    [
+     "core",
+     194.5,
+     26.2
+    ],
+    [
+     "rem",
+     220.7,
+     7.4
+    ],
+    [
+     "awake",
+     228.2,
+     8.3
+    ],
+    [
+     "core",
+     236.5,
+     32.0
+    ],
+    [
+     "deep",
+     268.5,
+     14.1
+    ],
+    [
+     "core",
+     282.6,
+     26.2
+    ],
+    [
+     "rem",
+     308.8,
+     11.1
+    ],
+    [
+     "core",
+     319.9,
+     32.0
+    ],
+    [
+     "deep",
+     351.9,
+     7.4
+    ],
+    [
+     "core",
+     359.3,
+     26.2
+    ],
+    [
+     "rem",
+     385.5,
+     14.8
+    ],
+    [
+     "core",
+     400.4,
+     32.0
+    ],
+    [
+     "deep",
+     432.4,
+     2.4
+    ],
+    [
+     "core",
+     434.8,
+     26.2
+    ],
+    [
+     "rem",
+     461.0,
+     18.6
+    ]
+   ],
+   "asleepMin": 425,
+   "deepMin": 78,
+   "wakings": 2,
+   "awakeMin": 17,
+   "restingHr": 49.6,
+   "hrvMs": 31.5,
+   "respiratoryRate": 18.6,
+   "wristTempDeltaC": 0.03,
+   "self": {
+    "totalSleepMin": 405,
+    "sleepQuality": 3
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -17,
+   "bedMin": -18.5,
+   "outMin": 411.3,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     9.2
+    ],
+    [
+     "core",
+     9.2,
+     37.5
+    ],
+    [
+     "deep",
+     46.7,
+     32.1
+    ],
+    [
+     "core",
+     78.7,
+     30.7
+    ],
+    [
+     "rem",
+     109.4,
+     6.0
+    ],
+    [
+     "awake",
+     115.5,
+     7.0
+    ],
+    [
+     "core",
+     122.5,
+     37.5
+    ],
+    [
+     "deep",
+     160.0,
+     20.2
+    ],
+    [
+     "core",
+     180.2,
+     30.7
+    ],
+    [
+     "rem",
+     210.9,
+     12.1
+    ],
+    [
+     "awake",
+     223.0,
+     7.0
+    ],
+    [
+     "core",
+     230.0,
+     37.5
+    ],
+    [
+     "deep",
+     267.5,
+     10.6
+    ],
+    [
+     "core",
+     278.1,
+     30.7
+    ],
+    [
+     "rem",
+     308.8,
+     18.1
+    ],
+    [
+     "awake",
+     326.9,
+     7.0
+    ],
+    [
+     "core",
+     333.9,
+     37.5
+    ],
+    [
+     "deep",
+     371.5,
+     3.5
+    ],
+    [
+     "core",
+     374.9,
+     30.7
+    ],
+    [
+     "rem",
+     405.6,
+     24.2
+    ]
+   ],
+   "asleepMin": 400,
+   "deepMin": 66,
+   "wakings": 3,
+   "awakeMin": 21,
+   "restingHr": 49.9,
+   "hrvMs": 30.2,
+   "respiratoryRate": 18.1,
+   "wristTempDeltaC": -0.14,
+   "self": {
+    "totalSleepMin": 390,
+    "sleepQuality": 2
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -16,
+   "bedMin": -25.0,
+   "outMin": 406.5,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     37.0
+    ],
+    [
+     "core",
+     37.0,
+     32.8
+    ],
+    [
+     "deep",
+     69.8,
+     28.7
+    ],
+    [
+     "core",
+     98.5,
+     26.8
+    ],
+    [
+     "rem",
+     125.4,
+     6.9
+    ],
+    [
+     "awake",
+     132.2,
+     14.0
+    ],
+    [
+     "core",
+     146.2,
+     32.8
+    ],
+    [
+     "deep",
+     179.0,
+     18.1
+    ],
+    [
+     "core",
+     197.1,
+     26.8
+    ],
+    [
+     "rem",
+     224.0,
+     13.7
+    ],
+    [
+     "core",
+     237.7,
+     32.8
+    ],
+    [
+     "deep",
+     270.5,
+     9.5
+    ],
+    [
+     "core",
+     280.0,
+     26.8
+    ],
+    [
+     "rem",
+     306.8,
+     20.6
+    ],
+    [
+     "awake",
+     327.4,
+     14.0
+    ],
+    [
+     "core",
+     341.4,
+     32.8
+    ],
+    [
+     "deep",
+     374.2,
+     3.1
+    ],
+    [
+     "core",
+     377.3,
+     26.8
+    ],
+    [
+     "rem",
+     404.1,
+     27.4
+    ]
+   ],
+   "asleepMin": 366,
+   "deepMin": 59,
+   "wakings": 2,
+   "awakeMin": 28,
+   "restingHr": 49.9,
+   "hrvMs": 29.4,
+   "respiratoryRate": 18.9,
+   "wristTempDeltaC": 0.09,
+   "self": {
+    "totalSleepMin": 375,
+    "sleepQuality": 1
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": true
+   }
+  },
+  {
+   "offset": -15,
+   "bedMin": 30.3,
+   "outMin": 472.4,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     3.0
+    ],
+    [
+     "core",
+     3.0,
+     31.8
+    ],
+    [
+     "deep",
+     34.8,
+     29.7
+    ],
+    [
+     "core",
+     64.4,
+     26.0
+    ],
+    [
+     "rem",
+     90.4,
+     3.0
+    ],
+    [
+     "awake",
+     93.5,
+     8.1
+    ],
+    [
+     "core",
+     101.5,
+     31.8
+    ],
+    [
+     "deep",
+     133.3,
+     20.7
+    ],
+    [
+     "core",
+     154.1,
+     26.0
+    ],
+    [
+     "rem",
+     180.1,
+     6.0
+    ],
+    [
+     "awake",
+     186.1,
+     8.1
+    ],
+    [
+     "core",
+     194.2,
+     31.8
+    ],
+    [
+     "deep",
+     226.0,
+     13.1
+    ],
+    [
+     "core",
+     239.1,
+     26.0
+    ],
+    [
+     "rem",
+     265.1,
+     9.1
+    ],
+    [
+     "awake",
+     274.1,
+     8.1
+    ],
+    [
+     "core",
+     282.2,
+     31.8
+    ],
+    [
+     "deep",
+     314.0,
+     6.8
+    ],
+    [
+     "core",
+     320.8,
+     26.0
+    ],
+    [
+     "rem",
+     346.8,
+     12.1
+    ],
+    [
+     "awake",
+     358.9,
+     8.1
+    ],
+    [
+     "core",
+     367.0,
+     31.8
+    ],
+    [
+     "deep",
+     398.8,
+     2.3
+    ],
+    [
+     "core",
+     401.0,
+     26.0
+    ],
+    [
+     "rem",
+     427.0,
+     15.1
+    ]
+   ],
+   "asleepMin": 407,
+   "deepMin": 73,
+   "wakings": 4,
+   "awakeMin": 32,
+   "restingHr": 53.7,
+   "hrvMs": 25.0,
+   "respiratoryRate": 19.3,
+   "wristTempDeltaC": 0.12,
+   "self": {
+    "totalSleepMin": 390,
+    "sleepQuality": 1
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": true,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "offset": -14,
+   "bedMin": -23.0,
+   "outMin": 463.3,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     7.9
+    ],
+    [
+     "core",
+     7.9,
+     39.5
+    ],
+    [
+     "deep",
+     47.4,
+     17.2
+    ],
+    [
+     "core",
+     64.7,
+     32.3
+    ],
+    [
+     "rem",
+     97.0,
+     2.6
+    ],
+    [
+     "awake",
+     99.6,
+     9.5
+    ],
+    [
+     "core",
+     109.1,
+     39.5
+    ],
+    [
+     "deep",
+     148.6,
+     12.0
+    ],
+    [
+     "core",
+     160.7,
+     32.3
+    ],
+    [
+     "rem",
+     193.0,
+     5.2
+    ],
+    [
+     "awake",
+     198.2,
+     9.5
+    ],
+    [
+     "core",
+     207.7,
+     39.5
+    ],
+    [
+     "deep",
+     247.2,
+     7.6
+    ],
+    [
+     "core",
+     254.8,
+     32.3
+    ],
+    [
+     "rem",
+     287.1,
+     7.8
+    ],
+    [
+     "awake",
+     294.9,
+     9.5
+    ],
+    [
+     "core",
+     304.5,
+     39.5
+    ],
+    [
+     "deep",
+     344.0,
+     4.0
+    ],
+    [
+     "core",
+     347.9,
+     32.3
+    ],
+    [
+     "rem",
+     380.2,
+     10.4
+    ],
+    [
+     "awake",
+     390.6,
+     9.5
+    ],
+    [
+     "core",
+     400.2,
+     39.5
+    ],
+    [
+     "deep",
+     439.7,
+     1.3
+    ],
+    [
+     "core",
+     441.0,
+     32.3
+    ],
+    [
+     "rem",
+     473.3,
+     13.0
+    ]
+   ],
+   "asleepMin": 440,
+   "deepMin": 42,
+   "wakings": 4,
+   "awakeMin": 38,
+   "restingHr": 54.6,
+   "hrvMs": 23.2,
+   "respiratoryRate": 18.8,
+   "wristTempDeltaC": 0.18,
+   "self": {
+    "totalSleepMin": 420,
+    "sleepQuality": 2
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "offset": -13,
+   "bedMin": -20.7,
+   "outMin": 459.9,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     20.8
+    ],
+    [
+     "core",
+     20.8,
+     33.7
+    ],
+    [
+     "deep",
+     54.5,
+     26.9
+    ],
+    [
+     "core",
+     81.4,
+     27.6
+    ],
+    [
+     "rem",
+     109.0,
+     3.6
+    ],
+    [
+     "awake",
+     112.6,
+     8.3
+    ],
+    [
+     "core",
+     120.9,
+     33.7
+    ],
+    [
+     "deep",
+     154.7,
+     18.8
+    ],
+    [
+     "core",
+     173.5,
+     27.6
+    ],
+    [
+     "rem",
+     201.1,
+     7.2
+    ],
+    [
+     "awake",
+     208.3,
+     8.3
+    ],
+    [
+     "core",
+     216.6,
+     33.7
+    ],
+    [
+     "deep",
+     250.4,
+     11.9
+    ],
+    [
+     "core",
+     262.3,
+     27.6
+    ],
+    [
+     "rem",
+     289.9,
+     10.8
+    ],
+    [
+     "awake",
+     300.7,
+     8.3
+    ],
+    [
+     "core",
+     309.0,
+     33.7
+    ],
+    [
+     "deep",
+     342.7,
+     6.2
+    ],
+    [
+     "core",
+     348.9,
+     27.6
+    ],
+    [
+     "rem",
+     376.5,
+     14.4
+    ],
+    [
+     "awake",
+     390.9,
+     8.3
+    ],
+    [
+     "core",
+     399.2,
+     33.7
+    ],
+    [
+     "deep",
+     433.0,
+     2.1
+    ],
+    [
+     "core",
+     435.0,
+     27.6
+    ],
+    [
+     "rem",
+     462.6,
+     18.0
+    ]
+   ],
+   "asleepMin": 426,
+   "deepMin": 66,
+   "wakings": 5,
+   "awakeMin": 33,
+   "restingHr": 53.3,
+   "hrvMs": 24.6,
+   "respiratoryRate": 19.1,
+   "wristTempDeltaC": 0.29,
+   "self": {
+    "totalSleepMin": 390,
+    "sleepQuality": 3
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": true,
+    "alcohol": true,
+    "nap": true
+   }
+  },
+  {
+   "offset": -12,
+   "bedMin": -20.5,
+   "outMin": 464.8,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     8.0
+    ],
+    [
+     "core",
+     8.0,
+     34.0
+    ],
+    [
+     "deep",
+     42.0,
+     30.6
+    ],
+    [
+     "core",
+     72.5,
+     27.8
+    ],
+    [
+     "rem",
+     100.3,
+     4.5
+    ],
+    [
+     "core",
+     104.8,
+     34.0
+    ],
+    [
+     "deep",
+     138.8,
+     21.4
+    ],
+    [
+     "core",
+     160.2,
+     27.8
+    ],
+    [
+     "rem",
+     188.0,
+     8.9
+    ],
+    [
+     "awake",
+     196.9,
+     8.9
+    ],
+    [
+     "core",
+     205.8,
+     34.0
+    ],
+    [
+     "deep",
+     239.8,
+     13.5
+    ],
+    [
+     "core",
+     253.3,
+     27.8
+    ],
+    [
+     "rem",
+     281.1,
+     13.4
+    ],
+    [
+     "awake",
+     294.5,
+     8.9
+    ],
+    [
+     "core",
+     303.4,
+     34.0
+    ],
+    [
+     "deep",
+     337.4,
+     7.1
+    ],
+    [
+     "core",
+     344.4,
+     27.8
+    ],
+    [
+     "rem",
+     372.2,
+     17.8
+    ],
+    [
+     "awake",
+     390.0,
+     8.9
+    ],
+    [
+     "core",
+     398.9,
+     34.0
+    ],
+    [
+     "deep",
+     432.9,
+     2.3
+    ],
+    [
+     "core",
+     435.3,
+     27.8
+    ],
+    [
+     "rem",
+     463.1,
+     22.3
+    ]
+   ],
+   "asleepMin": 451,
+   "deepMin": 75,
+   "wakings": 3,
+   "awakeMin": 27,
+   "restingHr": 47.4,
+   "hrvMs": 32.5,
+   "respiratoryRate": 18.4,
+   "wristTempDeltaC": 0.03,
+   "self": {
+    "totalSleepMin": 420,
+    "sleepQuality": 4
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -11,
+   "bedMin": -13.1,
+   "outMin": 449.1,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     10.9
+    ],
+    [
+     "core",
+     10.9,
+     34.1
+    ],
+    [
+     "deep",
+     45.0,
+     24.1
+    ],
+    [
+     "core",
+     69.0,
+     27.9
+    ],
+    [
+     "rem",
+     97.0,
+     4.2
+    ],
+    [
+     "awake",
+     101.2,
+     9.5
+    ],
+    [
+     "core",
+     110.7,
+     34.1
+    ],
+    [
+     "deep",
+     144.8,
+     16.8
+    ],
+    [
+     "core",
+     161.6,
+     27.9
+    ],
+    [
+     "rem",
+     189.6,
+     8.4
+    ],
+    [
+     "core",
+     198.0,
+     34.1
+    ],
+    [
+     "deep",
+     232.1,
+     10.6
+    ],
+    [
+     "core",
+     242.7,
+     27.9
+    ],
+    [
+     "rem",
+     270.7,
+     12.6
+    ],
+    [
+     "core",
+     283.3,
+     34.1
+    ],
+    [
+     "deep",
+     317.4,
+     5.6
+    ],
+    [
+     "core",
+     323.0,
+     27.9
+    ],
+    [
+     "rem",
+     350.9,
+     16.9
+    ],
+    [
+     "awake",
+     367.7,
+     9.5
+    ],
+    [
+     "core",
+     377.3,
+     34.1
+    ],
+    [
+     "deep",
+     411.4,
+     1.8
+    ],
+    [
+     "core",
+     413.2,
+     27.9
+    ],
+    [
+     "rem",
+     441.1,
+     21.1
+    ]
+   ],
+   "asleepMin": 432,
+   "deepMin": 59,
+   "wakings": 2,
+   "awakeMin": 19,
+   "restingHr": 51.0,
+   "hrvMs": 30.0,
+   "respiratoryRate": 18.8,
+   "wristTempDeltaC": 0.03,
+   "self": {
+    "totalSleepMin": 420,
+    "sleepQuality": 4
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -10,
+   "bedMin": -15.8,
+   "outMin": 421.8,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     6.3
+    ],
+    [
+     "core",
+     6.3,
+     29.5
+    ],
+    [
+     "deep",
+     35.8,
+     29.2
+    ],
+    [
+     "core",
+     65.0,
+     24.2
+    ],
+    [
+     "rem",
+     89.2,
+     4.5
+    ],
+    [
+     "awake",
+     93.7,
+     7.9
+    ],
+    [
+     "core",
+     101.6,
+     29.5
+    ],
+    [
+     "deep",
+     131.1,
+     20.4
+    ],
+    [
+     "core",
+     151.5,
+     24.2
+    ],
+    [
+     "rem",
+     175.7,
+     9.0
+    ],
+    [
+     "awake",
+     184.7,
+     7.9
+    ],
+    [
+     "core",
+     192.6,
+     29.5
+    ],
+    [
+     "deep",
+     222.1,
+     12.9
+    ],
+    [
+     "core",
+     235.0,
+     24.2
+    ],
+    [
+     "rem",
+     259.1,
+     13.5
+    ],
+    [
+     "awake",
+     272.7,
+     7.9
+    ],
+    [
+     "core",
+     280.6,
+     29.5
+    ],
+    [
+     "deep",
+     310.1,
+     6.7
+    ],
+    [
+     "core",
+     316.8,
+     24.2
+    ],
+    [
+     "rem",
+     341.0,
+     18.1
+    ],
+    [
+     "core",
+     359.1,
+     29.5
+    ],
+    [
+     "deep",
+     388.6,
+     2.2
+    ],
+    [
+     "core",
+     390.8,
+     24.2
+    ],
+    [
+     "rem",
+     415.0,
+     22.6
+    ]
+   ],
+   "asleepMin": 408,
+   "deepMin": 71,
+   "wakings": 3,
+   "awakeMin": 24,
+   "restingHr": 50.6,
+   "hrvMs": 27.9,
+   "respiratoryRate": 18.7,
+   "wristTempDeltaC": 0.0,
+   "self": {
+    "totalSleepMin": 390,
+    "sleepQuality": 3
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -9,
+   "bedMin": -6.9,
+   "outMin": 446.1,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     26.9
+    ],
+    [
+     "core",
+     26.9,
+     36.8
+    ],
+    [
+     "deep",
+     63.7,
+     30.1
+    ],
+    [
+     "core",
+     93.8,
+     30.1
+    ],
+    [
+     "rem",
+     123.8,
+     7.1
+    ],
+    [
+     "awake",
+     130.9,
+     12.9
+    ],
+    [
+     "core",
+     143.8,
+     36.8
+    ],
+    [
+     "deep",
+     180.5,
+     19.0
+    ],
+    [
+     "core",
+     199.5,
+     30.1
+    ],
+    [
+     "rem",
+     229.6,
+     14.1
+    ],
+    [
+     "awake",
+     243.7,
+     12.9
+    ],
+    [
+     "core",
+     256.6,
+     36.8
+    ],
+    [
+     "deep",
+     293.4,
+     9.9
+    ],
+    [
+     "core",
+     303.3,
+     30.1
+    ],
+    [
+     "rem",
+     333.4,
+     21.2
+    ],
+    [
+     "core",
+     354.6,
+     36.8
+    ],
+    [
+     "deep",
+     391.3,
+     3.3
+    ],
+    [
+     "core",
+     394.6,
+     30.1
+    ],
+    [
+     "rem",
+     424.7,
+     28.3
+    ]
+   ],
+   "asleepMin": 401,
+   "deepMin": 62,
+   "wakings": 2,
+   "awakeMin": 26,
+   "restingHr": 50.1,
+   "hrvMs": 29.2,
+   "respiratoryRate": 18.7,
+   "wristTempDeltaC": 0.14,
+   "self": null,
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -8,
+   "bedMin": -14.6,
+   "outMin": 465.3,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     10.0
+    ],
+    [
+     "core",
+     10.0,
+     33.4
+    ],
+    [
+     "deep",
+     43.4,
+     29.5
+    ],
+    [
+     "core",
+     72.9,
+     27.3
+    ],
+    [
+     "rem",
+     100.2,
+     4.4
+    ],
+    [
+     "awake",
+     104.6,
+     9.4
+    ],
+    [
+     "core",
+     114.0,
+     33.4
+    ],
+    [
+     "deep",
+     147.3,
+     20.7
+    ],
+    [
+     "core",
+     168.0,
+     27.3
+    ],
+    [
+     "rem",
+     195.3,
+     8.8
+    ],
+    [
+     "awake",
+     204.1,
+     9.4
+    ],
+    [
+     "core",
+     213.5,
+     33.4
+    ],
+    [
+     "deep",
+     246.8,
+     13.0
+    ],
+    [
+     "core",
+     259.9,
+     27.3
+    ],
+    [
+     "rem",
+     287.1,
+     13.3
+    ],
+    [
+     "core",
+     300.4,
+     33.4
+    ],
+    [
+     "deep",
+     333.8,
+     6.8
+    ],
+    [
+     "core",
+     340.6,
+     27.3
+    ],
+    [
+     "rem",
+     367.9,
+     17.7
+    ],
+    [
+     "awake",
+     385.5,
+     9.4
+    ],
+    [
+     "core",
+     394.9,
+     33.4
+    ],
+    [
+     "deep",
+     428.3,
+     2.2
+    ],
+    [
+     "core",
+     430.5,
+     27.3
+    ],
+    [
+     "rem",
+     457.8,
+     22.1
+    ]
+   ],
+   "asleepMin": 442,
+   "deepMin": 72,
+   "wakings": 3,
+   "awakeMin": 28,
+   "restingHr": 48.8,
+   "hrvMs": 32.5,
+   "respiratoryRate": 19.1,
+   "wristTempDeltaC": -0.03,
+   "self": {
+    "totalSleepMin": 420,
+    "sleepQuality": 3
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -7,
+   "bedMin": -17.6,
+   "outMin": 436.5,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     8.8
+    ],
+    [
+     "core",
+     8.8,
+     32.1
+    ],
+    [
+     "deep",
+     40.8,
+     31.1
+    ],
+    [
+     "core",
+     71.9,
+     26.2
+    ],
+    [
+     "rem",
+     98.1,
+     4.1
+    ],
+    [
+     "awake",
+     102.3,
+     7.8
+    ],
+    [
+     "core",
+     110.1,
+     32.1
+    ],
+    [
+     "deep",
+     142.1,
+     21.7
+    ],
+    [
+     "core",
+     163.9,
+     26.2
+    ],
+    [
+     "rem",
+     190.1,
+     8.3
+    ],
+    [
+     "awake",
+     198.4,
+     7.8
+    ],
+    [
+     "core",
+     206.2,
+     32.1
+    ],
+    [
+     "deep",
+     238.3,
+     13.7
+    ],
+    [
+     "core",
+     252.0,
+     26.2
+    ],
+    [
+     "rem",
+     278.2,
+     12.4
+    ],
+    [
+     "core",
+     290.7,
+     32.1
+    ],
+    [
+     "deep",
+     322.7,
+     7.2
+    ],
+    [
+     "core",
+     329.9,
+     26.2
+    ],
+    [
+     "rem",
+     356.1,
+     16.6
+    ],
+    [
+     "core",
+     372.7,
+     32.1
+    ],
+    [
+     "deep",
+     404.8,
+     2.4
+    ],
+    [
+     "core",
+     407.2,
+     26.2
+    ],
+    [
+     "rem",
+     433.4,
+     20.7
+    ]
+   ],
+   "asleepMin": 430,
+   "deepMin": 76,
+   "wakings": 2,
+   "awakeMin": 16,
+   "restingHr": 49.4,
+   "hrvMs": 27.6,
+   "respiratoryRate": 19.3,
+   "wristTempDeltaC": -0.09,
+   "self": {
+    "totalSleepMin": 405,
+    "sleepQuality": 4
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -6,
+   "bedMin": -3.4,
+   "outMin": 422.3,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     33.1
+    ],
+    [
+     "core",
+     33.1,
+     33.7
+    ],
+    [
+     "deep",
+     66.7,
+     28.5
+    ],
+    [
+     "core",
+     95.2,
+     27.6
+    ],
+    [
+     "rem",
+     122.8,
+     6.6
+    ],
+    [
+     "awake",
+     129.4,
+     7.5
+    ],
+    [
+     "core",
+     136.9,
+     33.7
+    ],
+    [
+     "deep",
+     170.6,
+     18.0
+    ],
+    [
+     "core",
+     188.6,
+     27.6
+    ],
+    [
+     "rem",
+     216.2,
+     13.2
+    ],
+    [
+     "awake",
+     229.4,
+     7.5
+    ],
+    [
+     "core",
+     236.9,
+     33.7
+    ],
+    [
+     "deep",
+     270.6,
+     9.4
+    ],
+    [
+     "core",
+     280.0,
+     27.6
+    ],
+    [
+     "rem",
+     307.5,
+     19.8
+    ],
+    [
+     "awake",
+     327.4,
+     7.5
+    ],
+    [
+     "core",
+     334.9,
+     33.7
+    ],
+    [
+     "deep",
+     368.6,
+     3.1
+    ],
+    [
+     "core",
+     371.7,
+     27.6
+    ],
+    [
+     "rem",
+     399.2,
+     26.4
+    ]
+   ],
+   "asleepMin": 370,
+   "deepMin": 59,
+   "wakings": 3,
+   "awakeMin": 22,
+   "restingHr": 50.3,
+   "hrvMs": 28.5,
+   "respiratoryRate": 18.7,
+   "wristTempDeltaC": 0.03,
+   "self": {
+    "totalSleepMin": 345,
+    "sleepQuality": 1
+   },
+   "behaviors": {
+    "lateCaffeine": true,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -5,
+   "bedMin": -28.2,
+   "outMin": 443.6,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     19.4
+    ],
+    [
+     "core",
+     19.4,
+     30.9
+    ],
+    [
+     "deep",
+     50.3,
+     33.1
+    ],
+    [
+     "core",
+     83.4,
+     25.3
+    ],
+    [
+     "rem",
+     108.7,
+     4.2
+    ],
+    [
+     "core",
+     112.9,
+     30.9
+    ],
+    [
+     "deep",
+     143.8,
+     23.1
+    ],
+    [
+     "core",
+     166.9,
+     25.3
+    ],
+    [
+     "rem",
+     192.2,
+     8.4
+    ],
+    [
+     "core",
+     200.6,
+     30.9
+    ],
+    [
+     "deep",
+     231.5,
+     14.6
+    ],
+    [
+     "core",
+     246.1,
+     25.3
+    ],
+    [
+     "rem",
+     271.4,
+     12.5
+    ],
+    [
+     "awake",
+     284.0,
+     13.8
+    ],
+    [
+     "core",
+     297.8,
+     30.9
+    ],
+    [
+     "deep",
+     328.7,
+     7.6
+    ],
+    [
+     "core",
+     336.3,
+     25.3
+    ],
+    [
+     "rem",
+     361.6,
+     16.7
+    ],
+    [
+     "awake",
+     378.4,
+     13.8
+    ],
+    [
+     "core",
+     392.1,
+     30.9
+    ],
+    [
+     "deep",
+     423.1,
+     2.5
+    ],
+    [
+     "core",
+     425.6,
+     25.3
+    ],
+    [
+     "rem",
+     450.9,
+     20.9
+    ]
+   ],
+   "asleepMin": 425,
+   "deepMin": 81,
+   "wakings": 2,
+   "awakeMin": 28,
+   "restingHr": 50.8,
+   "hrvMs": 27.5,
+   "respiratoryRate": 19.1,
+   "wristTempDeltaC": 0.0,
+   "self": {
+    "totalSleepMin": 435,
+    "sleepQuality": 2
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": true
+   }
+  },
+  {
+   "offset": -4,
+   "bedMin": 4.8,
+   "outMin": 456.7,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     7.6
+    ],
+    [
+     "core",
+     7.6,
+     31.4
+    ],
+    [
+     "deep",
+     39.1,
+     31.7
+    ],
+    [
+     "core",
+     70.8,
+     25.7
+    ],
+    [
+     "rem",
+     96.5,
+     4.1
+    ],
+    [
+     "awake",
+     100.6,
+     6.5
+    ],
+    [
+     "core",
+     107.1,
+     31.4
+    ],
+    [
+     "deep",
+     138.5,
+     22.2
+    ],
+    [
+     "core",
+     160.7,
+     25.7
+    ],
+    [
+     "rem",
+     186.4,
+     8.2
+    ],
+    [
+     "awake",
+     194.6,
+     6.5
+    ],
+    [
+     "core",
+     201.2,
+     31.4
+    ],
+    [
+     "deep",
+     232.6,
+     14.0
+    ],
+    [
+     "core",
+     246.6,
+     25.7
+    ],
+    [
+     "rem",
+     272.3,
+     12.3
+    ],
+    [
+     "awake",
+     284.6,
+     6.5
+    ],
+    [
+     "core",
+     291.1,
+     31.4
+    ],
+    [
+     "deep",
+     322.5,
+     7.3
+    ],
+    [
+     "core",
+     329.9,
+     25.7
+    ],
+    [
+     "rem",
+     355.6,
+     16.4
+    ],
+    [
+     "core",
+     372.0,
+     31.4
+    ],
+    [
+     "deep",
+     403.4,
+     2.4
+    ],
+    [
+     "core",
+     405.8,
+     25.7
+    ],
+    [
+     "rem",
+     431.5,
+     20.5
+    ]
+   ],
+   "asleepMin": 425,
+   "deepMin": 78,
+   "wakings": 3,
+   "awakeMin": 20,
+   "restingHr": 50.3,
+   "hrvMs": 26.1,
+   "respiratoryRate": 19.1,
+   "wristTempDeltaC": 0.06,
+   "self": {
+    "totalSleepMin": 405,
+    "sleepQuality": 3
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -3,
+   "bedMin": -19.9,
+   "outMin": 446.9,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     15.7
+    ],
+    [
+     "core",
+     15.7,
+     36.1
+    ],
+    [
+     "deep",
+     51.7,
+     19.6
+    ],
+    [
+     "core",
+     71.4,
+     29.5
+    ],
+    [
+     "rem",
+     100.9,
+     3.0
+    ],
+    [
+     "awake",
+     103.9,
+     10.1
+    ],
+    [
+     "core",
+     114.0,
+     36.1
+    ],
+    [
+     "deep",
+     150.0,
+     13.7
+    ],
+    [
+     "core",
+     163.8,
+     29.5
+    ],
+    [
+     "rem",
+     193.3,
+     6.0
+    ],
+    [
+     "core",
+     199.3,
+     36.1
+    ],
+    [
+     "deep",
+     235.3,
+     8.7
+    ],
+    [
+     "core",
+     244.0,
+     29.5
+    ],
+    [
+     "rem",
+     273.5,
+     9.0
+    ],
+    [
+     "awake",
+     282.5,
+     10.1
+    ],
+    [
+     "core",
+     292.6,
+     36.1
+    ],
+    [
+     "deep",
+     328.6,
+     4.5
+    ],
+    [
+     "core",
+     333.2,
+     29.5
+    ],
+    [
+     "rem",
+     362.7,
+     12.0
+    ],
+    [
+     "awake",
+     374.7,
+     10.1
+    ],
+    [
+     "core",
+     384.8,
+     36.1
+    ],
+    [
+     "deep",
+     420.8,
+     1.5
+    ],
+    [
+     "core",
+     422.3,
+     29.5
+    ],
+    [
+     "rem",
+     451.8,
+     15.0
+    ]
+   ],
+   "asleepMin": 421,
+   "deepMin": 48,
+   "wakings": 3,
+   "awakeMin": 30,
+   "restingHr": 54.1,
+   "hrvMs": 26.3,
+   "respiratoryRate": 18.6,
+   "wristTempDeltaC": 0.03,
+   "self": null,
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": true,
+    "nap": false
+   }
+  },
+  {
+   "offset": -2,
+   "bedMin": 3.3,
+   "outMin": 451.2,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     7.4
+    ],
+    [
+     "core",
+     7.4,
+     29.3
+    ],
+    [
+     "deep",
+     36.7,
+     32.1
+    ],
+    [
+     "core",
+     68.7,
+     24.0
+    ],
+    [
+     "rem",
+     92.7,
+     4.7
+    ],
+    [
+     "awake",
+     97.4,
+     8.6
+    ],
+    [
+     "core",
+     106.0,
+     29.3
+    ],
+    [
+     "deep",
+     135.3,
+     22.4
+    ],
+    [
+     "core",
+     157.7,
+     24.0
+    ],
+    [
+     "rem",
+     181.7,
+     9.3
+    ],
+    [
+     "core",
+     191.0,
+     29.3
+    ],
+    [
+     "deep",
+     220.3,
+     14.2
+    ],
+    [
+     "core",
+     234.5,
+     24.0
+    ],
+    [
+     "rem",
+     258.4,
+     14.0
+    ],
+    [
+     "awake",
+     272.4,
+     8.6
+    ],
+    [
+     "core",
+     281.0,
+     29.3
+    ],
+    [
+     "deep",
+     310.3,
+     7.4
+    ],
+    [
+     "core",
+     317.7,
+     24.0
+    ],
+    [
+     "rem",
+     341.7,
+     18.6
+    ],
+    [
+     "awake",
+     360.3,
+     8.6
+    ],
+    [
+     "core",
+     368.9,
+     29.3
+    ],
+    [
+     "deep",
+     398.2,
+     2.4
+    ],
+    [
+     "core",
+     400.7,
+     24.0
+    ],
+    [
+     "rem",
+     424.6,
+     23.3
+    ]
+   ],
+   "asleepMin": 415,
+   "deepMin": 79,
+   "wakings": 3,
+   "awakeMin": 26,
+   "restingHr": 51.4,
+   "hrvMs": 31.9,
+   "respiratoryRate": 18.7,
+   "wristTempDeltaC": 0.04,
+   "self": {
+    "totalSleepMin": 375,
+    "sleepQuality": 3
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": true,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": -1,
+   "bedMin": 24.5,
+   "outMin": 447.5,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     5.1
+    ],
+    [
+     "core",
+     5.1,
+     35.4
+    ],
+    [
+     "deep",
+     40.5,
+     31.3
+    ],
+    [
+     "core",
+     71.8,
+     28.9
+    ],
+    [
+     "rem",
+     100.7,
+     7.8
+    ],
+    [
+     "core",
+     108.5,
+     35.4
+    ],
+    [
+     "deep",
+     143.9,
+     19.8
+    ],
+    [
+     "core",
+     163.7,
+     28.9
+    ],
+    [
+     "rem",
+     192.6,
+     15.6
+    ],
+    [
+     "awake",
+     208.3,
+     17.6
+    ],
+    [
+     "core",
+     225.9,
+     35.4
+    ],
+    [
+     "deep",
+     261.3,
+     10.3
+    ],
+    [
+     "core",
+     271.6,
+     28.9
+    ],
+    [
+     "rem",
+     300.6,
+     23.5
+    ],
+    [
+     "core",
+     324.0,
+     35.4
+    ],
+    [
+     "deep",
+     359.4,
+     3.4
+    ],
+    [
+     "core",
+     362.8,
+     28.9
+    ],
+    [
+     "rem",
+     391.8,
+     31.3
+    ]
+   ],
+   "asleepMin": 400,
+   "deepMin": 65,
+   "wakings": 1,
+   "awakeMin": 18,
+   "restingHr": 51.4,
+   "hrvMs": 27.7,
+   "respiratoryRate": 18.5,
+   "wristTempDeltaC": 0.02,
+   "self": {
+    "totalSleepMin": 360,
+    "sleepQuality": 2
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": true,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  },
+  {
+   "offset": 0,
+   "bedMin": -11.0,
+   "outMin": 429.3,
+   "segments": [
+    [
+     "awake",
+     0.0,
+     3.0
+    ],
+    [
+     "core",
+     3.0,
+     32.0
+    ],
+    [
+     "deep",
+     35.0,
+     27.7
+    ],
+    [
+     "core",
+     62.7,
+     26.2
+    ],
+    [
+     "rem",
+     88.9,
+     4.0
+    ],
+    [
+     "awake",
+     92.9,
+     6.3
+    ],
+    [
+     "core",
+     99.1,
+     32.0
+    ],
+    [
+     "deep",
+     131.1,
+     19.4
+    ],
+    [
+     "core",
+     150.5,
+     26.2
+    ],
+    [
+     "rem",
+     176.7,
+     8.0
+    ],
+    [
+     "awake",
+     184.6,
+     6.3
+    ],
+    [
+     "core",
+     190.9,
+     32.0
+    ],
+    [
+     "deep",
+     222.9,
+     12.2
+    ],
+    [
+     "core",
+     235.1,
+     26.2
+    ],
+    [
+     "rem",
+     261.3,
+     12.0
+    ],
+    [
+     "core",
+     273.3,
+     32.0
+    ],
+    [
+     "deep",
+     305.3,
+     6.4
+    ],
+    [
+     "core",
+     311.6,
+     26.2
+    ],
+    [
+     "rem",
+     337.8,
+     16.0
+    ],
+    [
+     "awake",
+     353.8,
+     6.3
+    ],
+    [
+     "core",
+     360.1,
+     32.0
+    ],
+    [
+     "deep",
+     392.0,
+     2.1
+    ],
+    [
+     "core",
+     394.1,
+     26.2
+    ],
+    [
+     "rem",
+     420.3,
+     20.0
+    ]
+   ],
+   "asleepMin": 419,
+   "deepMin": 68,
+   "wakings": 3,
+   "awakeMin": 19,
+   "restingHr": 51.4,
+   "hrvMs": 28.1,
+   "respiratoryRate": 18.9,
+   "wristTempDeltaC": -0.02,
+   "self": {
+    "totalSleepMin": 405,
+    "sleepQuality": 3
+   },
+   "behaviors": {
+    "lateCaffeine": false,
+    "screens": false,
+    "exercise": false,
+    "alcohol": false,
+    "nap": false
+   }
+  }
+ ]
+}

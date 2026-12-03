@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -12,22 +12,25 @@ import {
   TimeAdjuster,
 } from '@/components/check-in/answers';
 import { AlignmentCard } from '@/components/alignment-card';
+import { Card } from '@/components/card';
 import { IconCircle } from '@/components/icon-circle';
 import { PrimaryButton } from '@/components/primary-button';
 import { ThemedText } from '@/components/themed-text';
 import { MaxContentWidth, Palette, Spacing } from '@/constants/theme';
-import { alignMorningCheckIn } from '@/data/alignment';
+import { alignMorningCheckIn, lastNightExercise } from '@/data/alignment';
 import {
   CHECK_INS,
   initialAnswer,
   isAnswered,
+  isShown,
   timeFromMinutes,
   type Answer,
   type CheckInKind,
   type Question,
 } from '@/data/journal-questions';
-import { saveCheckIn, useCheckIns } from '@/data/journal-store';
-import { lastNight } from '@/data/demo';
+import { rulesMetBy, useGoals } from '@/data/goals';
+import { saveCheckIn, useCheckInLog, useCheckIns } from '@/data/journal-store';
+import { lastNightOf, useSource } from '@/data/source';
 import { useTheme } from '@/hooks/use-theme';
 
 /** Opened from a deep link there's nothing to go back to, so fall back to Today. */
@@ -36,7 +39,12 @@ function close() {
   else router.replace('/');
 }
 
-/** One question per page, NSF sleep diary items in order. */
+/**
+ * One question per page, NSF sleep diary items in order. Pages are exactly one screen wide:
+ * swipe or tap Continue to move on, swipe back to change an answer. Swiping forward stops at
+ * the first unanswered question. Questions that don't apply (how many drinks, after "no
+ * caffeine") are skipped.
+ */
 export default function CheckInScreen() {
   const { kind: rawKind } = useLocalSearchParams<{ kind: string }>();
   const kind: CheckInKind = rawKind === 'evening' ? 'evening' : 'morning';
@@ -44,7 +52,8 @@ export default function CheckInScreen() {
 
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const [step, setStep] = useState(0);
+  const { width } = useWindowDimensions();
+  const pager = useRef<ComponentRef<typeof ScrollView>>(null);
   const previous = useCheckIns()[kind];
   const [answers, setAnswers] = useState<Record<string, Answer>>(() => {
     // Editing a saved check-in starts from its answers instead of the pre-fills.
@@ -56,19 +65,34 @@ export default function CheckInScreen() {
     }
     return initial;
   });
+  const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
 
-  const question = questions[step];
-  const isLast = step === questions.length - 1;
+  const pages = questions.filter((q) => isShown(q, answers));
+  const firstOpen = pages.findIndex((q) => !isAnswered(q, answers[q.id]));
+  // Pages you can reach: everything up to and including the first unanswered question.
+  const reachable = firstOpen === -1 ? pages.length : firstOpen + 1;
+  const current = Math.min(step, reachable - 1);
+  const question = pages[current];
+  const isLast = current === pages.length - 1;
+
+  function goTo(index: number) {
+    setStep(index);
+    pager.current?.scrollTo({ x: index * width, animated: true });
+  }
 
   function goBack() {
-    if (step > 0 && !done) setStep(step - 1);
+    if (current > 0) goTo(current - 1);
     else close();
   }
 
   function goNext() {
-    if (!isLast) return setStep(step + 1);
-    saveCheckIn({ kind, completedAt: new Date(), answers });
+    if (!isLast) return goTo(current + 1);
+    // Drop answers to questions that ended up skipped (e.g. drinks after "no caffeine").
+    const kept = Object.fromEntries(
+      Object.entries(answers).filter(([id]) => pages.some((q) => q.id === id)),
+    );
+    saveCheckIn({ kind, completedAt: new Date(), answers: kept });
     setDone(true);
   }
 
@@ -76,38 +100,36 @@ export default function CheckInScreen() {
     <View
       style={[
         styles.screen,
-        {
-          backgroundColor: theme.background,
-          paddingTop: insets.top + Spacing.three,
-        },
+        { backgroundColor: theme.background, paddingTop: insets.top + Spacing.three },
       ]}>
       <View style={styles.column}>
         <View style={styles.header}>
           <Pressable
-            onPress={goBack}
-            accessibilityLabel="Back"
+            onPress={done ? close : goBack}
+            accessibilityRole="button"
+            accessibilityLabel={done || current === 0 ? 'Close' : 'Previous question'}
             style={({ pressed }) => [
               styles.backButton,
               { borderColor: theme.backgroundSelected },
               pressed && styles.pressed,
             ]}>
             <SymbolView
-              name={{
-                ios: 'chevron.left',
-                android: 'chevron_left',
-                web: 'chevron_left',
-              }}
-              size={20}
+              name={
+                done || current === 0
+                  ? { ios: 'xmark', android: 'close', web: 'close' }
+                  : { ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' }
+              }
+              size={18}
               tintColor={theme.text}
             />
           </Pressable>
-          <ThemedText type="heading" style={styles.flex}>
+          <ThemedText type="heading" style={styles.flex} numberOfLines={1}>
             {title}
           </ThemedText>
           {!done && (
             <View style={[styles.stepPill, { backgroundColor: theme.backgroundSelected }]}>
               <ThemedText type="smallBold" themeColor="textSecondary">
-                {step + 1} OF {questions.length}
+                {current + 1} OF {pages.length}
               </ThemedText>
             </View>
           )}
@@ -120,7 +142,7 @@ export default function CheckInScreen() {
                 styles.progressFill,
                 {
                   backgroundColor: Palette.green,
-                  width: `${((step + 1) / questions.length) * 100}%`,
+                  width: `${((current + 1) / pages.length) * 100}%`,
                 },
               ]}
             />
@@ -132,39 +154,52 @@ export default function CheckInScreen() {
         <DoneView kind={kind} answers={answers} bottomInset={insets.bottom} />
       ) : (
         <>
-          <ScrollView style={styles.flex} contentContainerStyle={styles.scrollContent}>
-            <View style={[styles.column, styles.body]}>
-              <View style={styles.questionHeader}>
-                <ThemedText type="subtitle" style={styles.center}>
-                  {question.title}
-                </ThemedText>
-                {question.subtitle && (
-                  <ThemedText themeColor="textSecondary" style={styles.center}>
-                    {question.subtitle}
-                  </ThemedText>
-                )}
-              </View>
+          <ScrollView
+            ref={pager}
+            horizontal
+            pagingEnabled
+            bounces={false}
+            showsHorizontalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            onMomentumScrollEnd={(e) =>
+              setStep(Math.round(e.nativeEvent.contentOffset.x / Math.max(1, width)))
+            }
+            style={styles.pager}>
+            {pages.slice(0, reachable).map((q) => (
+              <ScrollView
+                key={q.id}
+                style={{ width }}
+                contentContainerStyle={styles.pageContent}
+                keyboardDismissMode="interactive"
+                automaticallyAdjustKeyboardInsets>
+                <View style={[styles.column, styles.body]}>
+                  <View style={styles.questionHeader}>
+                    <ThemedText type="subtitle" style={styles.questionTitle}>
+                      {q.title}
+                    </ThemedText>
+                    {q.subtitle && (
+                      <ThemedText themeColor="textSecondary" style={styles.center}>
+                        {q.subtitle}
+                      </ThemedText>
+                    )}
+                  </View>
 
-              <AnswerInput
-                key={question.id}
-                question={question}
-                value={answers[question.id]}
-                onChange={(value) =>
-                  setAnswers((current) => ({
-                    ...current,
-                    [question.id]: value,
-                  }))
-                }
-              />
+                  <AnswerInput
+                    question={q}
+                    value={answers[q.id]}
+                    onChange={(value) => setAnswers((prev) => ({ ...prev, [q.id]: value }))}
+                  />
 
-              {question.kind === 'text' && (
-                <ThemedText type="small" themeColor="textSecondary" style={styles.center}>
-                  Journal notes aren&apos;t monitored in real time. If you&apos;re in crisis or
-                  thinking about harming yourself, call or text 988 (US) or your local emergency
-                  number.
-                </ThemedText>
-              )}
-            </View>
+                  {q.kind === 'text' && (
+                    <ThemedText type="small" themeColor="textSecondary" style={styles.center}>
+                      Journal notes aren&apos;t monitored in real time. If you&apos;re in crisis or
+                      thinking about harming yourself, call or text 988 (US) or your local emergency
+                      number.
+                    </ThemedText>
+                  )}
+                </View>
+              </ScrollView>
+            ))}
           </ScrollView>
 
           <View
@@ -214,6 +249,7 @@ function AnswerInput({
           value={value instanceof Date ? value : undefined}
           start={timeFromMinutes(question.startMinutes)}
           stepMinutes={question.stepMinutes}
+          display="spinner"
           onChange={onChange}
         />
       );
@@ -249,9 +285,14 @@ function DoneView({
   answers: Record<string, Answer>;
   bottomInset: number;
 }) {
+  const source = useSource();
+  const checkInLog = useCheckInLog();
+  const lastNight = lastNightOf(source);
+  const goals = useGoals();
+  const results = rulesMetBy(goals, kind, answers, new Date());
   return (
     <>
-      <ScrollView style={styles.flex} contentContainerStyle={styles.scrollContent}>
+      <ScrollView style={styles.pager} contentContainerStyle={styles.scrollContent}>
         <View style={[styles.column, styles.doneBody]}>
           <IconCircle
             icon={{ ios: 'checkmark', android: 'check', web: 'check' }}
@@ -268,9 +309,29 @@ function DoneView({
               : 'Today’s habits will be linked to tonight’s sleep data, so you can see what helps.'}
           </ThemedText>
         </View>
+        {results.length > 0 && (
+          <View style={[styles.column, styles.alignment]}>
+            <Card>
+              <ThemedText type="heading">Your rules today</ThemedText>
+              {results.map((r) => (
+                <View key={r.label} style={styles.goalRow}>
+                  <ThemedText style={styles.goalMark}>{r.met ? '✓' : '–'}</ThemedText>
+                  <ThemedText type="small" style={styles.flex}>
+                    {r.label}
+                  </ThemedText>
+                  <ThemedText type="smallBold" themeColor={r.met ? 'positive' : 'textSecondary'}>
+                    {r.met ? 'Kept' : 'Not today'}
+                  </ThemedText>
+                </View>
+              ))}
+            </Card>
+          </View>
+        )}
         {kind === 'morning' && (
           <View style={[styles.column, styles.alignment]}>
-            <AlignmentCard rows={alignMorningCheckIn(answers, lastNight)} />
+            <AlignmentCard
+              rows={alignMorningCheckIn(answers, lastNight, lastNightExercise(source, checkInLog))}
+            />
           </View>
         )}
       </ScrollView>
@@ -282,6 +343,15 @@ function DoneView({
 }
 
 const styles = StyleSheet.create({
+  goalRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  goalMark: {
+    width: 20,
+    textAlign: 'center',
+  },
   screen: {
     flex: 1,
     alignItems: 'center',
@@ -331,6 +401,15 @@ const styles = StyleSheet.create({
   scrollContent: {
     alignItems: 'center',
   },
+  // The parent centres its children, so the pager must claim the full width explicitly;
+  // otherwise it sizes to its (unwrapped) content and pages run off the screen.
+  pager: {
+    flex: 1,
+    alignSelf: 'stretch',
+  },
+  pageContent: {
+    alignItems: 'center',
+  },
   body: {
     paddingTop: Spacing.five,
     paddingBottom: Spacing.four,
@@ -339,6 +418,9 @@ const styles = StyleSheet.create({
   questionHeader: {
     gap: Spacing.two,
     alignItems: 'center',
+  },
+  questionTitle: {
+    textAlign: 'center',
   },
   footer: {
     paddingTop: Spacing.three,

@@ -66,13 +66,11 @@ export function InterpretationPanel({ interpretation }: { interpretation: Interp
             tintColor={theme.accent}
           />
         </Pressable>
-        <ThemedText
-          type="small"
-          themeColor={interpretation.clinicalReview === 'reviewed' ? 'positive' : 'warning'}>
-          {interpretation.clinicalReview === 'reviewed'
-            ? '✓ Clinician reviewed'
-            : '● Pending clinical review'}
-        </ThemedText>
+        {interpretation.clinicalReview === 'reviewed' && (
+          <ThemedText type="small" themeColor="positive">
+            ✓ Clinician reviewed
+          </ThemedText>
+        )}
       </View>
     </View>
   );

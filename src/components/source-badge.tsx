@@ -3,12 +3,12 @@ import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { FontFamily, Spacing } from '@/constants/theme';
-import { DEVICE_LABEL } from '@/data/demo';
+import { useSource } from '@/data/source';
 import type { DataSource } from '@/data/types';
 import { useTheme } from '@/hooks/use-theme';
 
 const SOURCE_META: Record<DataSource, { label: string; icon: SymbolViewProps['name'] }> = {
-  watch: { label: DEVICE_LABEL, icon: { ios: 'applewatch', android: 'watch', web: 'watch' } },
+  watch: { label: 'Watch', icon: { ios: 'applewatch', android: 'watch', web: 'watch' } },
   journal: {
     label: 'Sleep journal',
     icon: { ios: 'book.closed', android: 'edit_note', web: 'edit_note' },
@@ -22,12 +22,14 @@ const SOURCE_META: Record<DataSource, { label: string; icon: SymbolViewProps['na
 /** Small pill that tells the user where a number came from (provenance). */
 export function SourceBadge({ source }: { source: DataSource }) {
   const theme = useTheme();
+  const device = useSource().deviceLabel;
   const meta = SOURCE_META[source];
+  const label = source === 'watch' ? device : meta.label;
   return (
     <View style={[styles.badge, { borderColor: theme.backgroundSelected }]}>
       <SymbolView name={meta.icon} size={12} tintColor={theme.textSecondary} />
       <ThemedText style={styles.label} themeColor="textSecondary">
-        {meta.label}
+        {label}
       </ThemedText>
     </View>
   );

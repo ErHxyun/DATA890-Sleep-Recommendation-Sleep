@@ -13,7 +13,9 @@ import {
   useState,
   type PropsWithChildren,
 } from 'react';
-import { Platform, View, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
+
+import { loadJson, saveJson } from '@/data/storage';
 
 export type Rect = { x: number; y: number; width: number; height: number };
 
@@ -75,8 +77,14 @@ type TourState = {
   stop: () => void;
   next: () => void;
   back: () => void;
-  /** The active step, or null when the tour isn't running. */
-  step: { index: number; count: number; data: TourStep; target: Target | undefined } | null;
+  /** The active step, or null when the tour isn't running. `run` changes each time it starts. */
+  step: {
+    run: number;
+    index: number;
+    count: number;
+    data: TourStep;
+    target: Target | undefined;
+  } | null;
 };
 
 const TourContext = createContext<TourState | null>(null);
@@ -86,26 +94,17 @@ export const ScrollContainerContext = createContext<{ scrollBy: (dy: number) => 
   null,
 );
 
-const SEEN_KEY = 'sleep-app:tour-seen';
+const SEEN_KEY = 'tour-seen';
 let seenInMemory = false;
 
-export function hasSeenTour() {
-  if (Platform.OS !== 'web') return seenInMemory;
-  try {
-    return window.localStorage.getItem(SEEN_KEY) === '1';
-  } catch {
-    return seenInMemory;
-  }
+/** Whether the tour has run before, on this device (kept across app restarts). */
+export async function hasSeenTour() {
+  return seenInMemory || (await loadJson<boolean>(SEEN_KEY)) === true;
 }
 
 function markTourSeen() {
   seenInMemory = true;
-  if (Platform.OS !== 'web') return;
-  try {
-    window.localStorage.setItem(SEEN_KEY, '1');
-  } catch {
-    // Storage unavailable; the in-memory flag covers this visit.
-  }
+  void saveJson(SEEN_KEY, true);
 }
 
 export function TourProvider({ children }: PropsWithChildren) {
@@ -113,6 +112,7 @@ export function TourProvider({ children }: PropsWithChildren) {
   // Each step with the target it points at, captured when the tour starts.
   const [steps, setSteps] = useState<{ data: TourStep; target: Target }[]>([]);
   const [index, setIndex] = useState<number | null>(null);
+  const [run, setRun] = useState(0);
 
   const register = useCallback((id: string, target: Target) => {
     targets.current.set(id, target);
@@ -131,6 +131,7 @@ export function TourProvider({ children }: PropsWithChildren) {
     });
     if (available.length === 0) return;
     setSteps(available);
+    setRun((r) => r + 1);
     setIndex(0);
   }, []);
 
@@ -151,13 +152,14 @@ export function TourProvider({ children }: PropsWithChildren) {
         index === null
           ? null
           : {
+              run,
               index,
               count: steps.length,
               data: steps[index].data,
               target: steps[index].target,
             },
     }),
-    [register, start, stop, next, back, index, steps],
+    [register, start, stop, next, back, run, index, steps],
   );
 
   return <TourContext.Provider value={value}>{children}</TourContext.Provider>;

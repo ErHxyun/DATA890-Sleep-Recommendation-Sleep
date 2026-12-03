@@ -95,7 +95,15 @@ const recommendations = table('recommendations.csv').map((r) => {
   for (const node of targets) {
     if (!ids.has(node)) throw new Error(`recommendations.csv ${r.id}: unknown node "${node}"`);
   }
-  return { id: r.id, recommendation: r.recommendation, level: r.level, targetNodes: targets };
+  // The trigger text is the contract for when a rule fires; src/data/triggers.ts holds the
+  // matching thresholds and eval/check-kg.ts checks the two agree.
+  return {
+    id: r.id,
+    recommendation: r.recommendation,
+    level: r.level,
+    targetNodes: targets,
+    trigger: r.trigger || r.suggested_trigger,
+  };
 });
 
 const write = (file, data, label) => {

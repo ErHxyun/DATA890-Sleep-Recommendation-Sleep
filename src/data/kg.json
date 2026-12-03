@@ -467,7 +467,8 @@
       "targetNodes": [
         "routine_consistency",
         "circadian_rhythm"
-      ]
+      ],
+      "trigger": "Bed or wake time varies by more than 60 min across the last 7 nights"
     },
     {
       "id": "r02",
@@ -475,7 +476,8 @@
       "level": "coach",
       "targetNodes": [
         "routine_consistency"
-      ]
+      ],
+      "trigger": "Evening check-in: work / screens in the hour before bed on most nights"
     },
     {
       "id": "r03",
@@ -484,7 +486,8 @@
       "targetNodes": [
         "bed_association",
         "routine_consistency"
-      ]
+      ],
+      "trigger": "Takes a long time to fall asleep on most nights"
     },
     {
       "id": "r04",
@@ -492,7 +495,8 @@
       "level": "coach",
       "targetNodes": [
         "circadian_rhythm"
-      ]
+      ],
+      "trigger": "Bedtime moved by more than 1 hour versus the previous night"
     },
     {
       "id": "r05",
@@ -500,7 +504,8 @@
       "level": "coach",
       "targetNodes": [
         "naps"
-      ]
+      ],
+      "trigger": "Nap longer than 20 minutes logged"
     },
     {
       "id": "r06",
@@ -508,7 +513,8 @@
       "level": "coach",
       "targetNodes": [
         "alcohol"
-      ]
+      ],
+      "trigger": "Alcohol logged and deep sleep / HRV worse on those nights"
     },
     {
       "id": "r07",
@@ -519,7 +525,8 @@
         "environment",
         "melatonin",
         "sleep_stages"
-      ]
+      ],
+      "trigger": "Noise / light / temperature selected as a disturbance"
     },
     {
       "id": "r11",
@@ -528,7 +535,8 @@
       "targetNodes": [
         "sleep_sanctuary",
         "environment"
-      ]
+      ],
+      "trigger": "Discomfort or devices / TV in the bedroom reported"
     },
     {
       "id": "r08",
@@ -536,7 +544,8 @@
       "level": "clinician",
       "targetNodes": [
         "medications"
-      ]
+      ],
+      "trigger": "Medication logged and sleep problems persist"
     },
     {
       "id": "r09",
@@ -544,7 +553,8 @@
       "level": "coach",
       "targetNodes": [
         "caffeine"
-      ]
+      ],
+      "trigger": "Afternoon or evening caffeine logged"
     },
     {
       "id": "r10",
@@ -554,7 +564,8 @@
         "sunlight_blue_light",
         "screens",
         "environment"
-      ]
+      ],
+      "trigger": "Screens in the hour before bed on most nights"
     },
     {
       "id": "r12",
@@ -562,7 +573,8 @@
       "level": "coach",
       "targetNodes": [
         "exercise"
-      ]
+      ],
+      "trigger": "Exercise on fewer than 3 of the last 7 days, or exercise within 3 hours of bedtime"
     },
     {
       "id": "r13",
@@ -570,7 +582,8 @@
       "level": "coach",
       "targetNodes": [
         "meals_diet"
-      ]
+      ],
+      "trigger": "Heavy meal within 2-3 hours of bedtime logged"
     },
     {
       "id": "r14",
@@ -578,7 +591,8 @@
       "level": "coach",
       "targetNodes": [
         "nicotine_substances"
-      ]
+      ],
+      "trigger": "Nicotine use logged"
     },
     {
       "id": "r15",
@@ -586,7 +600,8 @@
       "level": "coach",
       "targetNodes": [
         "stress_mood"
-      ]
+      ],
+      "trigger": "Stress rated high on several recent days"
     },
     {
       "id": "r16",
@@ -594,7 +609,8 @@
       "level": "coach",
       "targetNodes": [
         "additional_habits"
-      ]
+      ],
+      "trigger": "Checks the clock or phone when awake at night"
     },
     {
       "id": "r17",
@@ -602,7 +618,8 @@
       "level": "coach",
       "targetNodes": [
         "caffeine"
-      ]
+      ],
+      "trigger": "More than 2 cups of coffee (about 200 mg) logged in a day"
     }
   ]
 }
